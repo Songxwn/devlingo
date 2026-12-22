@@ -83,7 +83,7 @@ function normalizeState(raw) {
   const base = createDefaultState();
   const today = dateKey();
   const src = raw && typeof raw === 'object' ? raw : {};
-  const validLevels = ['A1', 'A2', 'B1', 'B2'];
+  const validLevels = ['A1', 'A2', 'B1', 'B2', 'C1'];
   const next = { ...base, ...src };
   next.version = 1;
   next.name = typeof src.name === 'string' && src.name.trim() ? src.name.trim().slice(0, 20) : base.name;
@@ -640,6 +640,8 @@ export function getStats() {
     correct: state.stats.correct || 0,
     totalSeconds: state.stats.totalSeconds || 0,
     b2Done: completedTaught.some((l) => l.level === 'B2'),
+    c1Done: completedTaught.some((l) => l.level === 'C1'),
+    c1MeetingsDone: completedTaught.filter((l) => l.level === 'C1' && l.unitNumber === 9).length,
     dueCount: getDueCount(),
     xp: state.xp,
     gems: state.gems,

@@ -128,7 +128,8 @@ export function getStatsSummary() {
   const totalLessons = lessons.length;
   const totalMinutes = lessons.reduce((sum, l) => sum + (l.minutes || 0), 0);
   const totalVocab = glossary.length;
-  return { totalLessons, totalMinutes, totalVocab, totalUnits: units.length };
+  const totalExercises = lessons.reduce((sum, l) => sum + ((l.exercises && l.exercises.length) || 0), 0);
+  return { totalLessons, totalExercises, totalMinutes, totalVocab, totalUnits: units.length };
 }
 
 // Exercises from completed (really studied, not tested-out) lessons for free practice.

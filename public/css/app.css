@@ -837,7 +837,7 @@ dialog.dialog-placement { width: min(94vw, 640px); }
 .start-card .btn { margin-top: auto; }
 
 .ach-section { margin-bottom: 26px; }
-.ach-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.ach-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .ach-card {
   position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 14px 13px;
   border: 1px solid var(--line); border-radius: 18px; background: #f9faf7; color: var(--muted);

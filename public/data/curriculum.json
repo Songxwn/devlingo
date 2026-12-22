@@ -1,7 +1,7 @@
 {
   "version": 1,
   "brand": "DevLingo",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "levels": [
     {
       "id": "A1",
@@ -30,6 +30,13 @@
       "title": "扩大影响力",
       "desc": "从容应对上线、故障复盘、架构评审、演讲与谈判。",
       "color": "#4F46E5"
+    },
+    {
+      "id": "C1",
+      "name": "高阶",
+      "title": "掌控关键沟通",
+      "desc": "在方案评审会、故障应急会议、跨团队对齐、路线图规划、高管汇报与技术谈判中推动决策。",
+      "color": "#0F766E"
     }
   ],
   "units": [
@@ -4674,6 +4681,1162 @@
               "translationZh": "我的优势之一是主动担当。在上一个项目中，我主导了上线，把检测时间从 30 分钟缩短到 3 分钟。",
               "tip": "重读 strengths、ownership、led、30 minutes、3；数字对比处稍作停顿，最后的结果要说得笃定。",
               "id": "b2-u8-l3-e9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u9",
+      "level": "C1",
+      "number": 9,
+      "title": "技术沟通会议",
+      "titleEn": "High-stakes technical meetings",
+      "focus": "评审 · 应急 · 跨团队对齐",
+      "description": "从方案评审到故障应急，再到跨团队对齐：在高压会议里把观点讲清、把分歧收敛成决策。",
+      "color": "#0F766E",
+      "tint": "#DDF5EF",
+      "icon": "presentation",
+      "goals": [
+        "在方案评审中陈述取舍、回应质疑并记录决策",
+        "在故障应急会议中分工、同步影响并向上汇报",
+        "在跨团队对齐会中处理依赖冲突并锁定负责人和时间点"
+      ],
+      "minutes": 21,
+      "lessons": [
+        {
+          "id": "c1-u9-l1",
+          "title": "技术方案评审会",
+          "titleEn": "Design review meeting",
+          "goal": "讲清方案权衡、回应质疑并推动评审结论",
+          "minutes": 7,
+          "icon": "presentation",
+          "vocab": [
+            {
+              "term": "proposal",
+              "ipa": "/prəˈpəʊzl/",
+              "pos": "n.",
+              "meaning": "方案；提议",
+              "example": "Before we approve the proposal, let's talk about the operational cost.",
+              "exampleZh": "在批准这个方案之前，我们先谈谈运维成本。"
+            },
+            {
+              "term": "objection",
+              "ipa": "/əbˈdʒekʃn/",
+              "pos": "n.",
+              "meaning": "反对意见；质疑",
+              "example": "That's a fair objection. We can address it by automating the deployment.",
+              "exampleZh": "这个质疑很中肯，我们可以通过自动化部署来解决。"
+            },
+            {
+              "term": "feasible",
+              "ipa": "/ˈfiːzəbl/",
+              "pos": "adj.",
+              "meaning": "可行的",
+              "example": "The proposal is technically feasible, but the operational cost could be high.",
+              "exampleZh": "这个方案在技术上是可行的，但运维成本可能会很高。"
+            },
+            {
+              "term": "consensus",
+              "ipa": "/kənˈsensəs/",
+              "pos": "n.",
+              "meaning": "共识",
+              "example": "Can we reach a consensus on the rollout plan?",
+              "exampleZh": "我们能就上线方案达成共识吗？"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "proposal",
+                  "zh": "方案；提议"
+                },
+                {
+                  "en": "objection",
+                  "zh": "反对意见；质疑"
+                },
+                {
+                  "en": "feasible",
+                  "zh": "可行的"
+                },
+                {
+                  "en": "consensus",
+                  "zh": "共识"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "c1-u9-l1-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "Before we approve the ___, let's talk about the operational cost.",
+              "options": [
+                "proposal",
+                "proposals",
+                "proposing",
+                "proposed"
+              ],
+              "answer": 0,
+              "explain": "the proposal 指“这个方案”；before we approve 后接名词宾语，let's 后接动词原形。",
+              "promptZh": "在批准这个方案之前，我们先谈谈运维成本。",
+              "id": "c1-u9-l1-e2",
+              "optionZh": [
+                "方案（单数）",
+                "方案（复数）",
+                "提议（现在分词 / 动名词）",
+                "被提议的（过去分词 / 形容词）"
+              ]
+            },
+            {
+              "type": "fill",
+              "sentence": "The main ___ to this design is that it adds another failure point.",
+              "options": [
+                "objection",
+                "objective",
+                "object",
+                "obligation"
+              ],
+              "answer": 0,
+              "translationZh": "对这个设计的主要反对意见是，它会增加一个故障点。",
+              "explain": "objection to sth 表示“对……的反对意见”；that 引导表语从句。",
+              "audio": "The main objection to this design is that it adds another failure point.",
+              "id": "c1-u9-l1-e3",
+              "optionZh": [
+                "反对意见；质疑",
+                "目标；目的",
+                "物体；反对（动词）",
+                "义务；责任"
+              ]
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "这个方案在技术上是可行的，但运维成本可能会很高。",
+              "answer": "The proposal is technically feasible, but the operational cost could be high.",
+              "distractors": [
+                "are",
+                "at",
+                "feasibly"
+              ],
+              "explain": "technically feasible 技术上可行；operational cost 运维成本；could 表示可能性。",
+              "id": "c1-u9-l1-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "Before we approve the proposal, I'd like to raise one objection about the timeline.",
+              "options": [
+                "Before we approve the proposal, I'd like to raise one objection about the timeline.",
+                "Before we approve the proposal, I'd like to raise one concern about the timeline.",
+                "Before we approve the proposal, I'd like to raise one objection about the budget.",
+                "Before we reject the proposal, I'd like to raise one objection about the timeline."
+              ],
+              "answer": 0,
+              "explain": "raise an objection 提出异议；approve / reject、timeline / budget 是辨音关键。",
+              "id": "c1-u9-l1-e5",
+              "optionZh": [
+                "在批准这个方案之前，我想就时间线提出一点异议。",
+                "在批准这个方案之前，我想就时间线表达一点担忧。",
+                "在批准这个方案之前，我想就预算提出一点异议。",
+                "在否决这个方案之前，我想就时间线提出一点异议。"
+              ]
+            },
+            {
+              "type": "dictation",
+              "audio": "Can we reach a consensus on the rollout plan?",
+              "translationZh": "我们能就上线方案达成共识吗？",
+              "hint": "C__ w_ r____ a c________ o_ t__ r______ p___?",
+              "explain": "reach a consensus on sth 就某事达成共识；rollout plan 上线方案。",
+              "id": "c1-u9-l1-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我理解你的顾虑，但如果我们把范围缩小，这个方案就可行了。",
+              "answer": "I understand your concern, but the proposal becomes feasible if we narrow the scope.",
+              "distractors": [
+                "become",
+                "narrowly",
+                "for"
+              ],
+              "explain": "narrow the scope 缩小范围；if 条件句用一般现在时表将来；主语 the proposal 是单数，用 becomes。",
+              "id": "c1-u9-l1-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "评审会上，同事质疑你的方案会增加运维负担。你想先认可对方，再提出缓解措施，最专业的是：",
+              "options": [
+                "That's a fair objection. We can address it by automating the deployment and adding clear runbooks.",
+                "You don't know what you're talking about.",
+                "The operational cost is not my problem.",
+                "Let's ignore operations and approve it now."
+              ],
+              "answer": 0,
+              "explain": "That's a fair objection. 先认可对方；address it by doing sth 表示“通过做某事来解决”。",
+              "id": "c1-u9-l1-e8",
+              "optionZh": [
+                "这个质疑很中肯。我们可以通过自动化部署和补充清晰的运维手册来解决。",
+                "你根本不知道自己在说什么。",
+                "运维成本不是我的问题。",
+                "我们忽略运维，现在直接批准吧。"
+              ]
+            },
+            {
+              "type": "speak",
+              "text": "That's a fair objection. We can launch in one region, monitor for a week, and expand only if error rates stay low.",
+              "translationZh": "这个质疑很中肯。我们可以先在一个区域上线，观察一周，只有当错误率保持低位时才扩大范围。",
+              "tip": "重读 fair objection、one region、one week；三个动作 launch / monitor / expand 之间稍作停顿，逻辑更有层次。",
+              "id": "c1-u9-l1-e9"
+            }
+          ]
+        },
+        {
+          "id": "c1-u9-l2",
+          "title": "故障应急会议",
+          "titleEn": "Incident bridge",
+          "goal": "在应急会议中分工、同步影响并向上汇报",
+          "minutes": 7,
+          "icon": "headset",
+          "vocab": [
+            {
+              "term": "severity",
+              "ipa": "/sɪˈverəti/",
+              "pos": "n.",
+              "meaning": "严重程度；级别",
+              "example": "We're treating this as a high-severity incident because checkout is completely down.",
+              "exampleZh": "由于结账功能完全不可用，我们把它定为高严重级别的故障。"
+            },
+            {
+              "term": "on-call",
+              "ipa": "/ˌɒn ˈkɔːl/",
+              "pos": "adj.",
+              "meaning": "值班的",
+              "example": "I'm the on-call engineer for the payments team this week.",
+              "exampleZh": "这周我是支付团队的值班工程师。"
+            },
+            {
+              "term": "bridge",
+              "ipa": "/brɪdʒ/",
+              "pos": "n.",
+              "meaning": "应急会议；桥接",
+              "example": "Everyone, please join the incident bridge now.",
+              "exampleZh": "请大家立刻加入故障应急会议。"
+            },
+            {
+              "term": "handover",
+              "ipa": "/ˈhændəʊvə(r)/",
+              "pos": "n.",
+              "meaning": "交接",
+              "example": "We'll do a short handover before the next on-call engineer takes over.",
+              "exampleZh": "在下一位值班工程师接手前，我们会做一个简短的交接。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "severity",
+                  "zh": "严重程度；级别"
+                },
+                {
+                  "en": "on-call",
+                  "zh": "值班的"
+                },
+                {
+                  "en": "bridge",
+                  "zh": "应急会议；桥接"
+                },
+                {
+                  "en": "handover",
+                  "zh": "交接"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "c1-u9-l2-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "We're treating this as a high-___ incident because checkout is completely down.",
+              "options": [
+                "severity",
+                "severe",
+                "severely",
+                "severities"
+              ],
+              "answer": 0,
+              "explain": "high-severity 是复合形容词，修饰 incident；severity 是名词“严重程度”。",
+              "promptZh": "由于结账功能完全不可用，我们把它定为高严重级别的故障。",
+              "id": "c1-u9-l2-e2",
+              "optionZh": [
+                "严重程度；级别（名词）",
+                "严重的（形容词）",
+                "严重地（副词）",
+                "严重程度（复数）"
+              ]
+            },
+            {
+              "type": "fill",
+              "sentence": "Please join the ___ and mute your microphone unless you're giving an update.",
+              "options": [
+                "bridge",
+                "browser",
+                "branch",
+                "badge"
+              ],
+              "answer": 0,
+              "translationZh": "请加入应急会议，除非需要同步进展，否则请静音。",
+              "explain": "incident bridge 指故障应急电话会议；unless 引导条件状语从句，意为“除非”。",
+              "audio": "Please join the bridge and mute your microphone unless you're giving an update.",
+              "id": "c1-u9-l2-e3",
+              "optionZh": [
+                "应急会议；桥接",
+                "浏览器",
+                "分支",
+                "徽章；工牌"
+              ]
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我正在排查支付失败的问题，已经请值班工程师接手。",
+              "answer": "I'm investigating the payment failures and have asked the on-call engineer to take over.",
+              "distractors": [
+                "are",
+                "for",
+                "took"
+              ],
+              "explain": "ask sb to do sth 请某人做某事；take over 接手；on-call engineer 值班工程师。",
+              "id": "c1-u9-l2-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "The current impact is limited to the EU region, and we're mitigating it by failing over to the backup cluster.",
+              "options": [
+                "The current impact is limited to the EU region, and we're mitigating it by failing over to the backup cluster.",
+                "The current impact is limited to the US region, and we're mitigating it by failing over to the backup cluster.",
+                "The current impact is limited to the EU region, and we're mitigating it by rolling back the backup cluster.",
+                "The current impact is not limited to the EU region, and we're mitigating it by failing over to the backup cluster."
+              ],
+              "answer": 0,
+              "explain": "EU / US；failing over 故障切换；limited / not limited 要听清否定。",
+              "id": "c1-u9-l2-e5",
+              "optionZh": [
+                "当前影响仅限于欧盟地区，我们正在通过切换到备用集群来缓解。",
+                "当前影响仅限于美国地区，我们正在通过切换到备用集群来缓解。",
+                "当前影响仅限于欧盟地区，我们正在通过回滚备用集群来缓解。",
+                "当前影响不仅限于欧盟地区，我们正在通过切换到备用集群来缓解。"
+              ]
+            },
+            {
+              "type": "dictation",
+              "audio": "Who is taking the action item for the database failover?",
+              "translationZh": "谁负责数据库故障切换这项行动项？",
+              "hint": "W__ i_ t_____ t__ a_____ i___ f__ t__ d_______ f_______?",
+              "explain": "take the action item for... 负责某项行动项；failover 作名词，重音在第一音节。",
+              "id": "c1-u9-l2-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我们会在十五分钟内同步一次进展，即使届时还没有结论。",
+              "answer": "We'll send an update within fifteen minutes, even if we have no conclusion yet.",
+              "distractors": [
+                "are",
+                "for",
+                "concluding"
+              ],
+              "explain": "within fifteen minutes 十五分钟内；even if 即使；have no conclusion yet 尚无结论。",
+              "id": "c1-u9-l2-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "在应急会议中，你想把排查任务分给同事并明确同步时间，最清晰的说法是：",
+              "options": [
+                "Maya, could you own the database investigation and report back in ten minutes?",
+                "Someone should probably look at the database at some point.",
+                "Maya, the database is your problem now. Don't ask me.",
+                "I think we should all investigate everything together."
+              ],
+              "answer": 0,
+              "explain": "Could you own...? 明确负责人；report back in ten minutes 明确同步时间，是应急会议里高效的指派方式。",
+              "id": "c1-u9-l2-e8",
+              "optionZh": [
+                "Maya，你能负责数据库排查，并在十分钟后同步结果吗？",
+                "也许应该有人找时间看看数据库。",
+                "Maya，数据库现在是你的事了。别问我。",
+                "我觉得我们应该一起排查所有东西。"
+              ]
+            },
+            {
+              "type": "speak",
+              "text": "I'm taking ownership of the database investigation. I'll report back in ten minutes with either a root cause or a clear next step.",
+              "translationZh": "我来负责数据库排查。十分钟后我会同步结果，要么给出根本原因，要么给出明确的下一步。",
+              "tip": "重读 ownership、ten minutes、root cause、next step；either... or... 两部分保持平衡语调。",
+              "id": "c1-u9-l2-e9"
+            }
+          ]
+        },
+        {
+          "id": "c1-u9-l3",
+          "title": "跨团队对齐会",
+          "titleEn": "Cross-team alignment",
+          "goal": "处理依赖冲突、对齐优先级并锁定负责人和时间点",
+          "minutes": 7,
+          "icon": "network",
+          "vocab": [
+            {
+              "term": "dependency",
+              "ipa": "/dɪˈpendənsi/",
+              "pos": "n.",
+              "meaning": "依赖项；依赖关系",
+              "example": "The API launch has a hard dependency on the identity team's migration.",
+              "exampleZh": "API 上线强依赖于身份团队的迁移。"
+            },
+            {
+              "term": "scope",
+              "ipa": "/skəʊp/",
+              "pos": "n.",
+              "meaning": "范围",
+              "example": "Let's keep the discussion focused and avoid adding anything that is out of scope.",
+              "exampleZh": "我们保持讨论聚焦，不要加入任何超出范围的内容。"
+            },
+            {
+              "term": "stakeholder",
+              "ipa": "/ˈsteɪkhəʊldə(r)/",
+              "pos": "n.",
+              "meaning": "利益相关方",
+              "example": "Before we start, we need to align with all stakeholders on the scope.",
+              "exampleZh": "在开始之前，我们需要和所有利益相关方就范围达成一致。"
+            },
+            {
+              "term": "commitment",
+              "ipa": "/kəˈmɪtmənt/",
+              "pos": "n.",
+              "meaning": "承诺；投入",
+              "example": "We need a firm commitment from the platform team before we can plan the release.",
+              "exampleZh": "在规划发布前，我们需要平台团队给出明确的承诺。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "dependency",
+                  "zh": "依赖项；依赖关系"
+                },
+                {
+                  "en": "scope",
+                  "zh": "范围"
+                },
+                {
+                  "en": "stakeholder",
+                  "zh": "利益相关方"
+                },
+                {
+                  "en": "commitment",
+                  "zh": "承诺；投入"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "c1-u9-l3-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "The API launch has a hard ___ on the identity team's migration.",
+              "options": [
+                "dependency",
+                "depend",
+                "dependent",
+                "depending"
+              ],
+              "answer": 0,
+              "explain": "have a dependency on sth 依赖某事；hard dependency 强依赖、硬依赖。",
+              "promptZh": "API 上线强依赖于身份团队的迁移。",
+              "id": "c1-u9-l3-e2",
+              "optionZh": [
+                "依赖项；依赖关系（名词）",
+                "依赖（动词）",
+                "依赖的（形容词）",
+                "取决于（现在分词）"
+              ]
+            },
+            {
+              "type": "fill",
+              "sentence": "Let's keep the discussion focused and avoid adding anything that is out of ___.",
+              "options": [
+                "scope",
+                "scale",
+                "space",
+                "schedule"
+              ],
+              "answer": 0,
+              "translationZh": "我们保持讨论聚焦，不要加入任何超出范围的内容。",
+              "explain": "out of scope 超出范围；keep sth focused 保持聚焦。",
+              "audio": "Let's keep the discussion focused and avoid adding anything that is out of scope.",
+              "id": "c1-u9-l3-e3",
+              "optionZh": [
+                "范围",
+                "规模",
+                "空间",
+                "日程"
+              ]
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "在开始之前，我们需要和所有利益相关方就范围达成一致。",
+              "answer": "Before we start, we need to align with all stakeholders on the scope.",
+              "distractors": [
+                "are",
+                "for",
+                "aligning"
+              ],
+              "explain": "align with sb on sth 与某人在某事上达成一致；stakeholder 常用复数 stakeholders。",
+              "id": "c1-u9-l3-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "The platform team can't commit to the deadline until they finish their security review.",
+              "options": [
+                "The platform team can't commit to the deadline until they finish their security review.",
+                "The platform team can commit to the deadline before they finish their security review.",
+                "The product team can't commit to the deadline until they finish their security review.",
+                "The platform team can't commit to the scope until they finish their security review."
+              ],
+              "answer": 0,
+              "explain": "can't... until... 直到……才能；platform / product、deadline / scope 为辨音重点。",
+              "id": "c1-u9-l3-e5",
+              "optionZh": [
+                "平台团队在完成安全审查之前，无法承诺这个截止时间。",
+                "平台团队可以在完成安全审查之前就承诺这个截止时间。",
+                "产品团队在完成安全审查之前，无法承诺这个截止时间。",
+                "平台团队在完成安全审查之前，无法承诺这个范围。"
+              ]
+            },
+            {
+              "type": "dictation",
+              "audio": "Who owns this dependency, and when can we expect an update?",
+              "translationZh": "谁负责这个依赖项，我们什么时候能拿到更新？",
+              "hint": "W__ o___ t___ d_________, a__ w___ c__ w_ e_____ a_ u_____?",
+              "explain": "Who owns...? 问负责人；expect an update 期待进展同步。",
+              "id": "c1-u9-l3-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "如果这个依赖延期，我们要么缩小范围，要么推迟发布。",
+              "answer": "If this dependency slips, we'll either reduce the scope or push back the release.",
+              "distractors": [
+                "are",
+                "for",
+                "slipping"
+              ],
+              "explain": "slip 在项目语境中指“延期”；either... or... 要么……要么……；push back 推迟。",
+              "id": "c1-u9-l3-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "跨团队会议上，两个团队都在坚持自己的优先级。作为主持人，你最专业的回应是：",
+              "options": [
+                "Let's put both priorities on the board, agree on the shared goal, and decide what we will deprioritize this quarter.",
+                "You're both wrong. My team's priority is the only one that matters.",
+                "Let's avoid the topic and decide next year.",
+                "We should do everything at once and see what happens."
+              ],
+              "answer": 0,
+              "explain": "把双方优先级摆出来、对齐共同目标、明确本季度要降级的事项，是把冲突拉回决策的常用主持方式。",
+              "id": "c1-u9-l3-e8",
+              "optionZh": [
+                "我们先把双方的优先级都摆出来，对齐共同目标，再决定本季度要降级哪些事项。",
+                "你们俩都错了。只有我们团队的优先级才重要。",
+                "我们先回避这个话题，明年再决定吧。",
+                "我们应该同时把所有事情都做了，再看情况。"
+              ]
+            },
+            {
+              "type": "speak",
+              "text": "Let's put both priorities on the table, agree on the shared goal first, and then decide what we're going to deprioritize this quarter.",
+              "translationZh": "我们先把双方的优先级都摆出来，先对齐共同目标，再决定本季度要降级哪些事项。",
+              "tip": "重读 both priorities、shared goal、deprioritize、this quarter；first、then 之间稍作停顿。",
+              "id": "c1-u9-l3-e9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u10",
+      "level": "C1",
+      "number": 10,
+      "title": "高阶影响力沟通",
+      "titleEn": "Influence & executive communication",
+      "focus": "路线图 · 高管汇报 · 商务谈判",
+      "description": "从路线图评审到高管汇报与技术谈判：用简洁、有说服力的英语争取资源、管理预期并达成协议。",
+      "color": "#A21CAF",
+      "tint": "#FAE8FB",
+      "icon": "chart",
+      "goals": [
+        "在路线图评审中管理范围、争取资源并给出替代方案",
+        "用 60 秒向上汇报现状、指标、风险与所需支持",
+        "在供应商评估与技术谈判中提出要求、交换条件并守住底线"
+      ],
+      "minutes": 21,
+      "lessons": [
+        {
+          "id": "c1-u10-l1",
+          "title": "路线图与优先级评审",
+          "titleEn": "Roadmap planning",
+          "goal": "在路线图评审中争取资源、管理范围并敢于说“不”",
+          "minutes": 7,
+          "icon": "route",
+          "vocab": [
+            {
+              "term": "estimate",
+              "ipa": "/ˈestɪmeɪt/",
+              "pos": "n.",
+              "meaning": "估算",
+              "example": "Could you give us a rough estimate of the migration effort?",
+              "exampleZh": "你能给我们一个迁移工作的大致估算吗？"
+            },
+            {
+              "term": "capacity",
+              "ipa": "/kəˈpæsəti/",
+              "pos": "n.",
+              "meaning": "产能；可用人力",
+              "example": "Our team doesn't have the capacity to take on another project this quarter.",
+              "exampleZh": "我们团队本季度没有余力再接一个项目。"
+            },
+            {
+              "term": "defer",
+              "ipa": "/dɪˈfɜː(r)/",
+              "pos": "v.",
+              "meaning": "推迟；延后",
+              "example": "I suggest we defer the reporting feature to Q4.",
+              "exampleZh": "我建议把报表功能推迟到第四季度。"
+            },
+            {
+              "term": "justification",
+              "ipa": "/ˌdʒʌstɪfɪˈkeɪʃn/",
+              "pos": "n.",
+              "meaning": "理由；论证",
+              "example": "What's the business justification for this feature?",
+              "exampleZh": "这个功能的业务依据是什么？"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "estimate",
+                  "zh": "估算"
+                },
+                {
+                  "en": "capacity",
+                  "zh": "产能；可用人力"
+                },
+                {
+                  "en": "defer",
+                  "zh": "推迟；延后"
+                },
+                {
+                  "en": "justification",
+                  "zh": "理由；论证"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "c1-u10-l1-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "Our team doesn't have the ___ to take on another project this quarter.",
+              "options": [
+                "capacity",
+                "capital",
+                "captain",
+                "caption"
+              ],
+              "answer": 0,
+              "explain": "capacity 在这里指团队可用的时间与人力；take on a project 承接项目。",
+              "promptZh": "我们团队本季度没有余力再接一个项目。",
+              "id": "c1-u10-l1-e2",
+              "optionZh": [
+                "产能；可用人力",
+                "资本；资金",
+                "队长；船长",
+                "字幕；说明文字"
+              ]
+            },
+            {
+              "type": "fill",
+              "sentence": "Could you give us a rough ___ of the migration effort?",
+              "options": [
+                "estimate",
+                "estimates",
+                "estimated",
+                "estimating"
+              ],
+              "answer": 0,
+              "translationZh": "你能给我们一个迁移工作的大致估算吗？",
+              "explain": "a rough estimate of... 表示“……的大致估算”；estimate 在这里作名词。",
+              "audio": "Could you give us a rough estimate of the migration effort?",
+              "id": "c1-u10-l1-e3",
+              "optionZh": [
+                "估算（单数名词）",
+                "估算（复数名词 / 动词三单）",
+                "估计的（形容词 / 过去式）",
+                "估算（动名词 / 现在分词）"
+              ]
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我建议把报表功能推迟到第四季度，先聚焦更高优先级的安全工作。",
+              "answer": "I suggest we defer the reporting feature to Q4 and focus on higher-priority security work.",
+              "distractors": [
+                "at",
+                "are",
+                "deferring"
+              ],
+              "explain": "defer A to B 把 A 推迟到 B；suggest (that) we defer 用虚拟语气（动词原形）；focus on 聚焦于。",
+              "id": "c1-u10-l1-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "If we add this feature now, we'll have to push the security audit to Q3.",
+              "options": [
+                "If we add this feature now, we'll have to push the security audit to Q3.",
+                "If we add this feature now, we'll have to push the security audit to Q4.",
+                "If we remove this feature now, we'll have to push the security audit to Q3.",
+                "If we add this feature now, we'll have to bring the security audit forward to Q3."
+              ],
+              "answer": 0,
+              "explain": "push... to Q3 推迟到第三季度；bring forward 提前；Q3 / Q4、add / remove 要听清。",
+              "id": "c1-u10-l1-e5",
+              "optionZh": [
+                "如果我们现在加这个功能，就不得不把安全审计推迟到第三季度。",
+                "如果我们现在加这个功能，就不得不把安全审计推迟到第四季度。",
+                "如果我们现在移除这个功能，就不得不把安全审计推迟到第三季度。",
+                "如果我们现在加这个功能，就不得不把安全审计提前到第三季度。"
+              ]
+            },
+            {
+              "type": "dictation",
+              "audio": "What's the business justification for this feature?",
+              "translationZh": "这个功能的业务依据是什么？",
+              "hint": "W___'_ t__ b_______ j____________ f__ t___ f______?",
+              "explain": "business justification 业务理由、商业论证；justification 重音在 ca。",
+              "id": "c1-u10-l1-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "与其什么都做，不如把范围砍掉一半，聚焦核心功能。",
+              "answer": "Rather than doing everything, let's cut the scope in half and focus on the core.",
+              "distractors": [
+                "are",
+                "for",
+                "cutting"
+              ],
+              "explain": "rather than doing... 与其做……；cut the scope in half 把范围砍半；focus on the core 聚焦核心。",
+              "id": "c1-u10-l1-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "产品负责人想在已排满的季度里再加一个大需求。作为工程负责人，你最专业的回应是：",
+              "options": [
+                "We can take it on if we defer the reporting feature or bring in an extra engineer. Which trade-off works better for you?",
+                "No. We're too busy. Don't ask again.",
+                "Sure, we'll just work nights and weekends.",
+                "We can do it, but we won't tell you what we're dropping."
+              ],
+              "answer": 0,
+              "explain": "不直接说“不”，而是说明需要交换的条件并让对方选择取舍，是路线图评审中成熟的沟通方式。",
+              "id": "c1-u10-l1-e8",
+              "optionZh": [
+                "如果推迟报表功能或者增加一名工程师，我们可以接下这个项目。你更倾向哪种取舍？",
+                "不行。我们太忙了。别再问了。",
+                "当然可以，我们晚上和周末加班就行。",
+                "我们可以做，但不会告诉你我们砍掉了什么。"
+              ]
+            },
+            {
+              "type": "speak",
+              "text": "We can take on this project if we either defer the reporting feature or bring in an extra engineer. Which trade-off works better for you?",
+              "translationZh": "如果推迟报表功能或者增加一名工程师，我们可以接下这个项目。你更倾向哪种取舍？",
+              "tip": "重读 take on、either... or...、extra engineer、trade-off；句尾 Which trade-off works better for you? 保持商量感。",
+              "id": "c1-u10-l1-e9"
+            }
+          ]
+        },
+        {
+          "id": "c1-u10-l2",
+          "title": "高管汇报与电梯演讲",
+          "titleEn": "Executive update",
+          "goal": "用 60 秒讲清现状、指标、风险与所需支持",
+          "minutes": 7,
+          "icon": "chart",
+          "vocab": [
+            {
+              "term": "headline",
+              "ipa": "/ˈhedlaɪn/",
+              "pos": "n.",
+              "meaning": "核心结论；标题",
+              "example": "Here's the headline: we're still on track, but a vendor delay puts us at risk.",
+              "exampleZh": "先说核心结论：我们仍在按计划推进，但供应商延期让我们面临风险。"
+            },
+            {
+              "term": "metric",
+              "ipa": "/ˈmetrɪk/",
+              "pos": "n.",
+              "meaning": "指标",
+              "example": "The key metric to watch is the checkout error rate.",
+              "exampleZh": "需要关注的关键指标是结账错误率。"
+            },
+            {
+              "term": "exposure",
+              "ipa": "/ɪkˈspəʊʒə(r)/",
+              "pos": "n.",
+              "meaning": "风险敞口；受影响程度",
+              "example": "Our biggest exposure right now is the delayed security patch.",
+              "exampleZh": "我们目前最大的风险敞口是延后的安全补丁。"
+            },
+            {
+              "term": "ask",
+              "ipa": "/ɑːsk/",
+              "pos": "n.",
+              "meaning": "请求；所需支持",
+              "example": "The ask today is simple: we need a decision on the extra budget.",
+              "exampleZh": "今天需要的支持很简单：我们需要对追加预算作出决定。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "headline",
+                  "zh": "核心结论；标题"
+                },
+                {
+                  "en": "metric",
+                  "zh": "指标"
+                },
+                {
+                  "en": "exposure",
+                  "zh": "风险敞口；受影响程度"
+                },
+                {
+                  "en": "ask",
+                  "zh": "请求；所需支持"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "c1-u10-l2-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "Our biggest ___ right now is the delayed security patch.",
+              "options": [
+                "exposure",
+                "expanse",
+                "expense",
+                "expertise"
+              ],
+              "answer": 0,
+              "explain": "exposure 在风险管理中指“风险敞口、受影响程度”；delayed security patch 延后的安全补丁。",
+              "promptZh": "我们目前最大的风险敞口是延后的安全补丁。",
+              "id": "c1-u10-l2-e2",
+              "optionZh": [
+                "风险敞口；暴露",
+                "广阔区域；浩瀚",
+                "费用；开支",
+                "专业知识；专长"
+              ]
+            },
+            {
+              "type": "fill",
+              "sentence": "The ___ today is simple: we need a decision on the extra budget.",
+              "options": [
+                "ask",
+                "asking",
+                "asked",
+                "asks"
+              ],
+              "answer": 0,
+              "translationZh": "今天需要的支持很简单：我们需要对追加预算作出决定。",
+              "explain": "the ask 作名词，指“请求、所需支持”；冒号后解释具体内容。",
+              "audio": "The ask today is simple: we need a decision on the extra budget.",
+              "id": "c1-u10-l2-e3",
+              "optionZh": [
+                "请求；所需支持（名词）",
+                "询问（现在分词）",
+                "被要求的（过去分词）",
+                "请求（动词三单 / 复数名词）"
+              ]
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "先讲结论：我们按计划推进，但供应商延期可能让我们多花两周。",
+              "answer": "Here's the headline: we're on track, but a vendor delay could cost us two weeks.",
+              "distractors": [
+                "are",
+                "for",
+                "slipped"
+              ],
+              "explain": "Here's the headline 先讲核心结论；on track 按计划推进；cost us two weeks 让我们付出两周代价。",
+              "id": "c1-u10-l2-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "We're on track for the launch, but we need two more engineers to finish the security testing on time.",
+              "options": [
+                "We're on track for the launch, but we need two more engineers to finish the security testing on time.",
+                "We're behind schedule for the launch, but we need two more engineers to finish the security testing on time.",
+                "We're on track for the launch, but we need two more engineers to finish the performance testing on time.",
+                "We're on track for the launch, and we need two fewer engineers to finish the security testing on time."
+              ],
+              "answer": 0,
+              "explain": "on track / behind schedule；security testing / performance testing；two more / two fewer。",
+              "id": "c1-u10-l2-e5",
+              "optionZh": [
+                "我们有望按计划上线，但还需要两名工程师才能按时完成安全测试。",
+                "我们的上线进度落后了，但还需要两名工程师才能按时完成安全测试。",
+                "我们有望按计划上线，但还需要两名工程师才能按时完成性能测试。",
+                "我们有望按计划上线，而且可以少用两名工程师来完成安全测试。"
+              ]
+            },
+            {
+              "type": "dictation",
+              "audio": "The ask today is a decision on the extra budget.",
+              "translationZh": "今天需要的是对追加预算作出决定。",
+              "hint": "T__ a__ t____ i_ a d_______ o_ t__ e____ b_____.",
+              "explain": "The ask is... 是汇报中提出诉求的简洁句式；extra budget 追加预算。",
+              "id": "c1-u10-l2-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "简而言之：我们晚了一周但仍在预算内，需要你批准增加两名承包商。",
+              "answer": "In short: we're a week late but within budget, and need approval for two contractors.",
+              "distractors": [
+                "are",
+                "approve",
+                "to"
+              ],
+              "explain": "in short 简而言之；a week late 晚一周；within budget 在预算内；need approval for... 需要批准……。",
+              "id": "c1-u10-l2-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "高管在汇报开始时就打断你，问“到底有什么风险？” 最专业的回应是：",
+              "options": [
+                "The short answer is: if the vendor slips again, we'll miss the March launch by two weeks. I have a mitigation plan and need one decision from you.",
+                "Please don't interrupt me. I'll get to that slide in ten minutes.",
+                "There are many risks. It's complicated. Let me start from the beginning.",
+                "No risks at all. Everything is fine."
+              ],
+              "answer": 0,
+              "explain": "高管打断时先给“短答案”，直接说风险、影响、缓解方案和需要的决定，再补充细节。",
+              "id": "c1-u10-l2-e8",
+              "optionZh": [
+                "简短的回答是：如果供应商再次延期，我们会比三月上线时间晚两周。我有缓解方案，需要你做一个决定。",
+                "请不要打断我。十分钟后我会讲到那一页幻灯片。",
+                "风险有很多。很复杂。让我从头讲起。",
+                "完全没有风险。一切都好。"
+              ]
+            },
+            {
+              "type": "speak",
+              "text": "Here's the headline: we're on track for March, but a vendor delay could cost us two weeks. My ask is approval for two contractors.",
+              "translationZh": "先说核心结论：我们仍有望按计划在三月上线，但供应商延期可能让我们多花两周。今天我需要的是批准增加两名承包商。",
+              "tip": "重读 headline、on track、vendor delay、two weeks、my ask、two contractors；每句结尾用降调，显得笃定。",
+              "id": "c1-u10-l2-e9"
+            }
+          ]
+        },
+        {
+          "id": "c1-u10-l3",
+          "title": "技术谈判与供应商评估",
+          "titleEn": "Vendor & SLA negotiation",
+          "goal": "在技术选型与商务谈判中提出要求、交换条件并守住底线",
+          "minutes": 7,
+          "icon": "handshake",
+          "vocab": [
+            {
+              "term": "SLA",
+              "ipa": "/ˌes el ˈeɪ/",
+              "pos": "n.",
+              "meaning": "服务级别协议",
+              "example": "The SLA guarantees 99.95% uptime with a one-hour response time.",
+              "exampleZh": "这份 SLA 保证 99.95% 的可用性，并承诺一小时响应时间。"
+            },
+            {
+              "term": "uptime",
+              "ipa": "/ˈʌptaɪm/",
+              "pos": "n.",
+              "meaning": "正常运行时间；可用性",
+              "example": "We need evidence that the vendor can actually deliver that uptime.",
+              "exampleZh": "我们需要证据证明供应商确实能达到这样的可用性。"
+            },
+            {
+              "term": "clause",
+              "ipa": "/klɔːz/",
+              "pos": "n.",
+              "meaning": "条款",
+              "example": "Can we add a clause that allows us to exit the contract if uptime drops below 99.9%?",
+              "exampleZh": "我们能否增加一条条款，允许我们在可用性低于 99.9% 时退出合同？"
+            },
+            {
+              "term": "leverage",
+              "ipa": "/ˈliːvərɪdʒ/",
+              "pos": "n.",
+              "meaning": "筹码；杠杆作用",
+              "example": "Having a second vendor gives us more leverage in the negotiation.",
+              "exampleZh": "有第二家供应商能让我们在谈判中拥有更多筹码。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "SLA",
+                  "zh": "服务级别协议"
+                },
+                {
+                  "en": "uptime",
+                  "zh": "正常运行时间；可用性"
+                },
+                {
+                  "en": "clause",
+                  "zh": "条款"
+                },
+                {
+                  "en": "leverage",
+                  "zh": "筹码；杠杆作用"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "c1-u10-l3-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "The ___ guarantees 99.95% uptime with a one-hour response time.",
+              "options": [
+                "SLA",
+                "SSO",
+                "SSL",
+                "SDK"
+              ],
+              "answer": 0,
+              "explain": "SLA = Service Level Agreement，服务级别协议；SSO 单点登录；SSL 安全套接层；SDK 软件开发工具包。",
+              "promptZh": "这份 SLA 保证 99.95% 的可用性，并承诺一小时响应时间。",
+              "id": "c1-u10-l3-e2",
+              "optionZh": [
+                "服务级别协议（SLA）",
+                "单点登录（SSO）",
+                "安全套接层（SSL）",
+                "软件开发工具包（SDK）"
+              ]
+            },
+            {
+              "type": "fill",
+              "sentence": "Can we add a ___ that allows us to exit the contract if uptime drops below 99.9%?",
+              "options": [
+                "clause",
+                "cause",
+                "pause",
+                "clue"
+              ],
+              "answer": 0,
+              "translationZh": "我们能否增加一条条款，允许我们在可用性低于 99.9% 时退出合同？",
+              "explain": "contract clause 合同条款；exit the contract 退出合同；drops below 低于。",
+              "audio": "Can we add a clause that allows us to exit the contract if uptime drops below 99.9%?",
+              "id": "c1-u10-l3-e3",
+              "optionZh": [
+                "条款",
+                "原因；事业",
+                "暂停",
+                "线索"
+              ]
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "如果供应商延长付款周期，我们愿意用更快的付款换取更低的价格。",
+              "answer": "We'll pay faster in exchange for a lower price if the vendor extends payment terms.",
+              "distractors": [
+                "are",
+                "paying",
+                "to"
+              ],
+              "explain": "extend payment terms 延长付款周期；in exchange for 作为交换；if 条件句主将从现。",
+              "id": "c1-u10-l3-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "We can offer a 15% discount if you sign a two-year contract with a 99.99% uptime commitment.",
+              "options": [
+                "We can offer a 15% discount if you sign a two-year contract with a 99.99% uptime commitment.",
+                "We can offer a 50% discount if you sign a two-year contract with a 99.99% uptime commitment.",
+                "We can offer a 15% discount if you sign a three-year contract with a 99.99% uptime commitment.",
+                "We can offer a 15% discount if you sign a two-year contract with a 99.9% uptime commitment."
+              ],
+              "answer": 0,
+              "explain": "15% / 50%；two-year / three-year；99.99% / 99.9% 是听数字的关键。",
+              "id": "c1-u10-l3-e5",
+              "optionZh": [
+                "如果你们签署一份承诺 99.99% 可用性的两年合同，我们可以提供 15% 的折扣。",
+                "如果你们签署一份承诺 99.99% 可用性的两年合同，我们可以提供 50% 的折扣。",
+                "如果你们签署一份承诺 99.99% 可用性的三年合同，我们可以提供 15% 的折扣。",
+                "如果你们签署一份承诺 99.9% 可用性的两年合同，我们可以提供 15% 的折扣。"
+              ]
+            },
+            {
+              "type": "dictation",
+              "audio": "Can you clarify the penalty clause before we sign?",
+              "translationZh": "在签署之前，你能澄清一下违约金条款吗？",
+              "hint": "C__ y__ c______ t__ p______ c_____ b_____ w_ s___?",
+              "explain": "penalty clause 违约金条款；before we sign 在签署前；clarify 澄清。",
+              "id": "c1-u10-l3-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "如果我们承诺三年，你们能否把响应时间缩短到十五分钟？",
+              "answer": "If we commit to three years, can you reduce the response time to fifteen minutes?",
+              "distractors": [
+                "are",
+                "at",
+                "reducing"
+              ],
+              "explain": "commit to + 时间段/项目 承诺；reduce A to B 把 A 降低到 B；response time 响应时间。",
+              "id": "c1-u10-l3-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "谈判中，供应商表示“这是我们的最终报价”。你希望既不立刻接受，也不把关系弄僵，最专业的回应是：",
+              "options": [
+                "I appreciate that this is your best offer so far. Before we decide, could we explore a longer contract term in exchange for better pricing?",
+                "That's ridiculous. Your competitor is much cheaper.",
+                "Fine, we'll pay anything. Send the contract.",
+                "Take it or leave it. We're done here."
+              ],
+              "answer": 0,
+              "explain": "认可对方报价并提出新的交换条件（更长合同期换更优价格），既保留谈判空间，也维护合作关系。",
+              "id": "c1-u10-l3-e8",
+              "optionZh": [
+                "我理解这是你们目前最好的报价。在做决定之前，我们能否探讨一下：以更长合同期换取更优惠的价格？",
+                "这太离谱了。你们的竞争对手便宜多了。",
+                "好吧，多少钱我们都付。把合同发过来吧。",
+                "接受就接受，不接受就算了。我们谈完了。"
+              ]
+            },
+            {
+              "type": "speak",
+              "text": "I appreciate your best offer so far. Before we decide, could we explore a three-year term in exchange for better pricing?",
+              "translationZh": "我理解这是你们目前最好的报价。在做决定之前，我们能否探讨一下：以三年合同期换取更优惠的价格？",
+              "tip": "重读 best offer so far、before we decide、three-year term、in exchange for；句尾用升调保持谈判空间。",
+              "id": "c1-u10-l3-e9"
             }
           ]
         }

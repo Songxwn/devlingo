@@ -1,7 +1,7 @@
 // DevLingo single-page app: shell, routing, home path, review, vocabulary notebook and profile.
 import { icon } from './icons.js';
 import {
-  initData, levels, units, lessons, getLesson, getUnit, getLevel, getLevelIndex,
+  initData, levels, units, getLesson, getUnit, getLevel, getLevelIndex,
   getGlossaryForUnit, getDailyPhrase, getStatsSummary, getPracticePool,
   getActiveLesson, isLessonUnlocked, getLessonsForLevel,
 } from './curriculum.js';
@@ -60,6 +60,8 @@ const ACHIEVEMENTS = [
   { id: 'speak', title: '开口是金', desc: '完成 10 次跟读练习', icon: 'mic', test: (s) => s.speakDone >= 10 },
   { id: 'xp500', title: '五百 XP', desc: '累计获得 500 XP', icon: 'bolt', test: (s) => s.xp >= 500 },
   { id: 'b2', title: '进阶工程师', desc: '完成任意一节 B2 课程', icon: 'trophy', test: (s) => s.b2Done },
+  { id: 'c1', title: '高阶沟通者', desc: '完成任意一节 C1 课程', icon: 'crown', test: (s) => s.c1Done },
+  { id: 'meetings', title: '会议掌控者', desc: '完成「技术沟通会议」全部 3 节课', icon: 'presentation', test: (s) => s.c1MeetingsDone >= 3 },
 ];
 
 // --- Small utilities --------------------------------------------------------------------------
@@ -781,7 +783,7 @@ function renderHome() {
           </div>
           <footer class="home-foot">
             <span>${icon('terminal', 16)} DevLingo · 写给工程师的英语进阶课</span>
-            <span>${summary.totalLessons} 节课 · 约 ${summary.totalMinutes} 分钟 · ${levels.length} 个级别</span>
+            <span>${summary.totalLessons} 节课 · ${summary.totalExercises} 道练习 · 约 ${summary.totalMinutes} 分钟 · ${levels.length} 个级别</span>
           </footer>
         </div>
         <aside class="home-rail" aria-label="今日概览">
@@ -798,7 +800,8 @@ function renderHome() {
       if (currentSession || normalizePath(location.pathname) !== '/') return;
       const node = mainEl.querySelector('.path-node.is-current');
       if (node) {
-        node.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+        const behavior = prefersReducedMotion() || activeNow.unitNumber >= 5 ? 'auto' : 'smooth';
+        node.scrollIntoView({ behavior, block: 'center' });
       }
     }, 260);
   }
@@ -1594,6 +1597,7 @@ function renderProfile() {
   const week = store.getWeekSeries(7);
   const achievements = getAchievements(stats);
   const unlockedAch = achievements.filter((a) => a.unlocked).length;
+  const summary = getStatsSummary();
   const settings = state.settings;
   const joinedDays = Math.max(1, Math.floor((Date.now() - state.createdAt) / store.DAY_MS) + 1);
   const startLevel = getLevel(state.startLevel) || levels[0] || { id: 'A1', name: '入门', desc: '' };
@@ -1729,7 +1733,7 @@ function renderProfile() {
           <input type="file" id="import-file" accept="application/json,.json" hidden>
           <hr class="divider">
           <div class="about-row">
-            <div><strong>DevLingo</strong><span>v1.1.0 · ${lessons.length} 节课 · 216 道练习 · 全量中文对照</span></div>
+            <div><strong>DevLingo</strong><span>v1.2.0 · ${summary.totalLessons} 节课 · ${summary.totalExercises} 道练习 · 全量中文对照</span></div>
             <a class="link-btn" href="https://github.com/Songxwn/devlingo" target="_blank" rel="noopener noreferrer">${icon('external', 15)} GitHub</a>
           </div>
           <p class="muted small">运行在 Cloudflare Workers，支持安装为 PWA，并可在离线时继续打开已缓存的内容。</p>
