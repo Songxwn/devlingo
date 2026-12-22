@@ -2,7 +2,8 @@
 import { icon } from './icons.js';
 import {
   esc, shuffle, normEnglish, sameEnglish, speakScore, SPEAK_PASS_SCORE,
-  formatDuration, getExerciseAnswer, pickOne, prefersReducedMotion,
+  formatDuration, getExerciseAnswer, getExerciseAnswerZh, getOptionZh,
+  pickOne, prefersReducedMotion,
 } from './utils.js';
 import { getLesson, getActiveLesson } from './curriculum.js';
 import * as store from './store.js';
@@ -44,6 +45,7 @@ export class LessonSession {
     this.exiting = false;
     this.startTime = Date.now();
     this.summary = null;
+    this.lastPct = 0;
 
     // speech / timers
     this.recognition = null;
@@ -83,7 +85,11 @@ export class LessonSession {
           <div class="lesson-top-inner">
             <button class="icon-btn lesson-close" id="lesson-close" type="button" aria-label="退出本课">${icon('x', 22)}</button>
             <div class="lesson-progress" id="lesson-progress" role="progressbar" aria-label="课程进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <div class="lesson-progress-fill" id="lesson-progress-fill"></div>
+              <div class="lesson-progress-track">
+                <div class="lesson-progress-fill" id="lesson-progress-fill"><span class="progress-shine" aria-hidden="true"></span></div>
+                <div class="lesson-progress-marks" id="lesson-progress-marks" aria-hidden="true"></div>
+              </div>
+              <div class="lesson-progress-thumb" id="lesson-progress-thumb" aria-hidden="true">${icon('bolt', 13)}</div>
             </div>
             <div class="lesson-combo" id="lesson-combo"></div>
           </div>
@@ -96,9 +102,15 @@ export class LessonSession {
     this.footer = this.root.querySelector('#lesson-footer');
     this.progressEl = this.root.querySelector('#lesson-progress');
     this.progressFill = this.root.querySelector('#lesson-progress-fill');
+    this.progressMarks = this.root.querySelector('#lesson-progress-marks');
+    this.progressThumb = this.root.querySelector('#lesson-progress-thumb');
     this.comboEl = this.root.querySelector('#lesson-combo');
     this.closeBtn = this.root.querySelector('#lesson-close');
     this.closeBtn.addEventListener('click', () => this.requestExit());
+    const total = Math.max(1, this.items.length);
+    this.progressMarks.innerHTML = Array.from({ length: Math.max(0, this.items.length - 1) }, (_, i) => (
+      `<i style="left:${(((i + 1) / total) * 100).toFixed(2)}%"></i>`
+    )).join('');
 
     window.addEventListener('keydown', this.keyHandler);
     window.addEventListener('beforeunload', this.beforeUnloadHandler);
@@ -185,11 +197,24 @@ export class LessonSession {
     const done = this.index + (this.answered ? 1 : 0);
     const pct = Math.max(0, Math.min(100, Math.round((done / total) * 100)));
     this.progressFill.style.width = `${pct}%`;
+    this.progressEl.style.setProperty('--p', `${pct}%`);
     this.progressEl.setAttribute('aria-valuenow', String(pct));
+    this.progressEl.classList.toggle('is-complete', pct >= 100);
+    if (this.progressMarks) {
+      this.progressMarks.querySelectorAll('i').forEach((mark, i) => {
+        mark.classList.toggle('is-passed', done > i);
+      });
+    }
+    if (this.progressThumb && pct > this.lastPct) {
+      this.progressThumb.classList.remove('is-bump');
+      void this.progressThumb.offsetWidth;
+      this.progressThumb.classList.add('is-bump');
+    }
+    this.lastPct = Math.max(this.lastPct, pct);
     if (this.combo >= 2) {
-      this.comboEl.innerHTML = `<span class="combo-pill">${icon('bolt', 14)} ${this.combo} 连对</span>`;
+      this.comboEl.innerHTML = `<span class="combo-pill${this.combo >= 4 ? ' is-hot' : ''}">${icon('bolt', 14)} ${this.combo} 连对</span>`;
     } else {
-      this.comboEl.innerHTML = `<span class="qcount">${Math.min(this.index + 1, total)} / ${total}</span>`;
+      this.comboEl.innerHTML = `<span class="qcount"><b class="qcount-pct">${pct}%</b><span class="qcount-sep">·</span><span class="qcount-num">${Math.min(this.index + 1, total)}/${total}</span></span>`;
     }
   }
 
@@ -311,6 +336,15 @@ export class LessonSession {
           <div class="feedback-copy">
             <div class="feedback-title">${esc(options.title || (correct ? '回答正确！' : '再想想'))}</div>
             ${options.detail ? `<div class="feedback-detail">${esc(options.detail)}</div>` : ''}
+            ${options.answerSay ? `
+              <div class="feedback-answer">
+                <button class="inline-say feedback-say" type="button" data-say="${esc(options.answerSay)}" aria-label="朗读${esc(options.answerLabel || (correct ? '参考答案' : '正确答案'))}">${icon('volume', 16)}</button>
+                <div class="feedback-answer-copy">
+                  <span class="feedback-answer-label">${esc(options.answerLabel || (correct ? '参考答案' : '正确答案'))}</span>
+                  <span class="feedback-answer-en">${esc(options.answerSay).replace(/\n/g, '<br>')}</span>
+                  ${options.answerZh ? `<span class="feedback-answer-zh">${esc(options.answerZh)}</span>` : ''}
+                </div>
+              </div>` : ''}
             ${options.explain ? `<div class="feedback-explain">${icon('lightbulb', 14)}<span>${esc(options.explain)}</span></div>` : ''}
           </div>
         </div>
@@ -319,6 +353,7 @@ export class LessonSession {
           <button class="btn btn-primary btn-lg" id="lesson-primary" type="button">${esc(options.primaryLabel || '继续')}</button>
         </div>
       </div>`;
+    this.bindSayButtons(this.footer);
     this.primaryBtn = this.footer.querySelector('#lesson-primary');
     this.primaryBtn.addEventListener('click', () => this.handlePrimary());
     const secondary = this.footer.querySelector('#lesson-secondary');
@@ -339,17 +374,60 @@ export class LessonSession {
     return this.index + 1 >= this.items.length ? (this.mode === 'normal' ? '完成课程' : '完成练习') : '继续';
   }
 
+  // Every English word / sentence marked with data-say can be pronounced by clicking its speaker.
+  bindSayButtons(scope = this.stage) {
+    if (!scope) return;
+    scope.querySelectorAll('[data-say]').forEach((btn) => {
+      if (btn.dataset.sayBound === '1') return;
+      btn.dataset.sayBound = '1';
+      btn.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (btn.disabled) return;
+        this.say(btn.dataset.say || '');
+      });
+    });
+  }
+
+  // One choice / fill option: selectable English card + separate speaker button so it is always playable.
+  optionRowHTML(ex, index, options = {}) {
+    const key = String.fromCharCode(65 + index);
+    const zh = getOptionZh(ex, index);
+    const pressed = options.pressed ? ` aria-pressed="${options.pressed === true ? 'true' : options.pressed}"` : '';
+    return `
+      <div class="option-row" data-row="${index}">
+        <button class="option" type="button" data-opt="${index}"${pressed}>
+          <span class="option-key">${key}</span>
+          <span class="option-copy">
+            <span class="option-text">${esc(ex.options[index])}</span>
+            ${zh ? `<span class="option-zh">${esc(zh)}</span>` : ''}
+          </span>
+        </button>
+        <button class="option-say" type="button" data-say="${esc(ex.options[index])}" aria-label="朗读选项 ${key}" title="朗读英文">${icon('volume', 18)}</button>
+      </div>`;
+  }
+
   // --- Choice (context & listening) ----------------------------------------------------------
   renderChoice(ex) {
     const listening = Boolean(ex.audioOnly);
     const title = listening ? '听录音，选出你听到的句子。' : ex.prompt;
-    const sub = listening ? '录音可以反复播放，注意关键词和句尾。' : (ex.promptZh || '');
+    const sub = listening ? '录音可以反复播放。先听关键词，再对照中文释义选择。' : (ex.promptZh || '');
     const titleClass = `exercise-title${title.length > 58 || String(title).includes('\n') ? ' is-long' : ''}`;
+    const promptSay = !listening && ex.promptEn ? ex.promptEn : '';
+    const promptSayZh = !listening && ex.promptEn ? (ex.promptEnZh || '') : '';
     this.stage.innerHTML = `
       <div class="exercise">
         <div class="exercise-kicker">${icon(listening ? 'headphones' : 'list', 16)} ${listening ? '听力理解' : '语境选择'}</div>
         <h1 class="${titleClass}">${esc(title).replace(/\n/g, '<br>')}</h1>
         ${sub ? `<p class="exercise-sub">${esc(sub)}</p>` : ''}
+        ${promptSay ? `
+          <div class="prompt-quote">
+            <button class="inline-say" type="button" data-say="${esc(promptSay)}" aria-label="朗读题干中的英文">${icon('volume', 17)}</button>
+            <div class="prompt-quote-copy">
+              <p class="prompt-quote-en">“${esc(promptSay)}”</p>
+              ${promptSayZh ? `<p class="prompt-quote-zh">${esc(promptSayZh)}</p>` : ''}
+            </div>
+          </div>` : ''}
         ${listening ? `
           <div class="audio-row">
             <button class="audio-hero" id="audio-play" type="button" aria-label="播放录音">
@@ -360,17 +438,15 @@ export class LessonSession {
             <button class="audio-slow-btn" id="audio-slow" type="button" aria-label="慢速播放">${icon('gauge', 16)} 慢速</button>
           </div>` : ''}
         <div class="options" role="group" aria-label="选项">
-          ${ex.options.map((opt, i) => `
-            <button class="option" type="button" data-opt="${i}">
-              <span class="option-key">${String.fromCharCode(65 + i)}</span>
-              <span class="option-text">${esc(opt)}</span>
-            </button>`).join('')}
+          ${ex.options.map((opt, i) => this.optionRowHTML(ex, i)).join('')}
         </div>
+        <p class="options-tip">${icon('volume', 14)} 点击右侧喇叭，可以听每一个选项的英文发音。</p>
       </div>`;
     if (listening) {
       this.bindAudioControls(ex);
       this.scheduleAutoSpeak(ex.audio);
     }
+    this.bindSayButtons();
     this.stage.querySelectorAll('.option').forEach((btn) => {
       btn.addEventListener('click', () => this.chooseChoice(Number(btn.dataset.opt)));
     });
@@ -383,17 +459,41 @@ export class LessonSession {
     if (!Number.isInteger(index) || index < 0 || index >= ex.options.length) return;
     const correct = index === ex.answer;
     this.stage.querySelectorAll('.option').forEach((btn, idx) => {
+      const row = btn.closest('.option-row');
       btn.disabled = true;
-      if (idx === ex.answer) btn.classList.add('is-correct');
-      if (idx === index && !correct) btn.classList.add('is-wrong');
-      if (idx === index) btn.classList.add('is-picked');
-      if (idx !== index && idx !== ex.answer) btn.classList.add('is-dim');
+      if (idx === ex.answer) {
+        btn.classList.add('is-correct');
+        if (row) row.classList.add('is-correct');
+      }
+      if (idx === index) {
+        btn.classList.add('is-picked');
+        if (row) row.classList.add('is-picked');
+      }
+      if (idx === index && !correct) {
+        btn.classList.add('is-wrong');
+        if (row) row.classList.add('is-wrong');
+      }
+      if (idx !== index && idx !== ex.answer) {
+        btn.classList.add('is-dim');
+        if (row) row.classList.add('is-dim');
+      }
     });
+    const correctOption = ex.options[ex.answer];
+    let answerSay = correctOption;
+    let answerZh = getOptionZh(ex, ex.answer);
+    if (ex.audioOnly) {
+      answerSay = ex.audio || correctOption;
+    } else if (String(ex.prompt || '').includes('___')) {
+      answerSay = String(ex.prompt).replace('___', correctOption);
+      answerZh = ex.promptZh || answerZh;
+    }
     this.finishExercise(correct);
     this.feedback({
       correct,
       title: correct ? pickOne(PRAISE) : '差一点，再巩固一下',
-      detail: correct ? '' : `正确答案：${ex.options[ex.answer]}`,
+      answerLabel: correct ? '参考答案' : '正确答案',
+      answerSay,
+      answerZh,
       explain: ex.explain,
       primaryLabel: this.primaryLabelForCorrect(),
     });
@@ -409,13 +509,11 @@ export class LessonSession {
         <h1 class="exercise-title exercise-title-md exercise-title-en">${sentenceHtml}</h1>
         <p class="exercise-sub">${esc(ex.translationZh)}</p>
         <div class="options" role="group" aria-label="选项">
-          ${ex.options.map((opt, i) => `
-            <button class="option" type="button" data-opt="${i}" aria-pressed="false">
-              <span class="option-key">${String.fromCharCode(65 + i)}</span>
-              <span class="option-text">${esc(opt)}</span>
-            </button>`).join('')}
+          ${ex.options.map((opt, i) => this.optionRowHTML(ex, i, { pressed: 'false' })).join('')}
         </div>
+        <p class="options-tip">${icon('volume', 14)} 点击喇叭听单词发音；选中后点击「检查」查看完整句子和翻译。</p>
       </div>`;
+    this.bindSayButtons();
     this.stage.querySelectorAll('.option').forEach((btn) => {
       btn.addEventListener('click', () => this.selectFillOption(Number(btn.dataset.opt)));
     });
@@ -433,8 +531,10 @@ export class LessonSession {
     this.selection = index;
     this.stage.querySelectorAll('.option').forEach((btn, idx) => {
       const on = idx === index;
+      const row = btn.closest('.option-row');
       btn.classList.toggle('is-selected', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (row) row.classList.toggle('is-selected', on);
     });
     const blank = this.stage.querySelector('#fill-blank');
     if (blank) {
@@ -452,9 +552,17 @@ export class LessonSession {
     const correct = chosen === ex.answer;
     const answerWord = ex.options[ex.answer];
     this.stage.querySelectorAll('.option').forEach((btn, idx) => {
+      const row = btn.closest('.option-row');
       btn.disabled = true;
       btn.classList.remove('is-selected');
       btn.setAttribute('aria-pressed', 'false');
+      if (row) {
+        row.classList.remove('is-selected');
+        if (idx === ex.answer) row.classList.add('is-correct');
+        if (idx === chosen) row.classList.add('is-picked');
+        if (idx === chosen && !correct) row.classList.add('is-wrong');
+        if (idx !== chosen && idx !== ex.answer) row.classList.add('is-dim');
+      }
       if (idx === ex.answer) btn.classList.add('is-correct');
       if (idx === chosen && !correct) btn.classList.add('is-wrong');
       if (idx === chosen) btn.classList.add('is-picked');
@@ -466,12 +574,15 @@ export class LessonSession {
       blank.classList.remove('is-filled');
       blank.classList.add(correct ? 'is-correct' : 'is-wrong');
     }
-    const fullSentence = ex.audio || ex.sentence.replace('___', answerWord);
+    const displaySentence = ex.sentence.replace('___', answerWord);
+    const saySentence = ex.audio || displaySentence;
     this.finishExercise(correct);
     this.feedback({
       correct,
       title: correct ? pickOne(PRAISE) : '这个空应该这样填',
-      detail: correct ? '' : `正确答案：${fullSentence}`,
+      answerLabel: correct ? '完整句子' : '正确答案',
+      answerSay: saySentence,
+      answerZh: ex.translationZh,
       explain: ex.explain,
       primaryLabel: this.primaryLabelForCorrect(),
     });
@@ -490,7 +601,7 @@ export class LessonSession {
       <div class="exercise">
         <div class="exercise-kicker">${icon('languages', 16)} 中译英</div>
         <h1 class="exercise-title exercise-title-zh">${esc(ex.promptZh)}</h1>
-        <p class="exercise-sub">用下面的词块，拼出最自然的英文表达。</p>
+        <p class="exercise-sub">用下面的词块，拼出最自然的英文表达。点击词块会同时朗读单词发音。</p>
         <div class="answer-area" id="wb-answer" aria-label="你的答案"></div>
         <div class="bank" id="wb-bank" aria-label="词块"></div>
       </div>`;
@@ -537,25 +648,31 @@ export class LessonSession {
   addWbToken(id) {
     if (this.answered || this.answeredLocked) return;
     if (this.wbSelected.includes(id)) return;
-    if (!this.wbTokens.some((t) => t.id === id)) return;
+    const token = this.wbTokens.find((t) => t.id === id);
+    if (!token) return;
     this.wbSelected.push(id);
     playSfx('tap', store.getState().settings.sfx);
     this.renderWb();
+    this.say(token.text, false, true);
   }
 
   removeWbToken(id) {
     if (this.answered || this.answeredLocked) return;
+    const token = this.wbTokens.find((t) => t.id === id);
     const next = this.wbSelected.filter((x) => x !== id);
     if (next.length === this.wbSelected.length) return;
     this.wbSelected = next;
     this.renderWb();
+    if (token) this.say(token.text, false, true);
   }
 
   removeLastToken() {
     if (this.answered || this.answeredLocked) return;
     if (!this.wbSelected.length) return;
-    this.wbSelected.pop();
+    const id = this.wbSelected.pop();
+    const token = this.wbTokens.find((t) => t.id === id);
     this.renderWb();
+    if (token) this.say(token.text, false, true);
   }
 
   checkWordbank() {
@@ -576,7 +693,9 @@ export class LessonSession {
     this.feedback({
       correct,
       title: correct ? pickOne(PRAISE) : '再对照一下语序和用词',
-      detail: correct ? '' : `正确答案：${ex.answer}`,
+      answerLabel: correct ? '参考句子' : '正确答案',
+      answerSay: ex.answer,
+      answerZh: ex.promptZh,
       explain: ex.explain,
       primaryLabel: this.primaryLabelForCorrect(),
     });
@@ -641,7 +760,9 @@ export class LessonSession {
     this.feedback({
       correct,
       title: correct ? pickOne(PRAISE) : '对照原文再听一遍',
-      detail: correct ? '' : `正确答案：${ex.audio}`,
+      answerLabel: correct ? '听写原文' : '正确答案',
+      answerSay: ex.audio,
+      answerZh: ex.translationZh,
       explain: ex.explain,
       primaryLabel: this.primaryLabelForCorrect(),
     });
@@ -949,20 +1070,31 @@ export class LessonSession {
       <div class="exercise">
         <div class="exercise-kicker">${icon('layers', 16)} 词汇配对</div>
         <h1 class="exercise-title exercise-title-md">把英文和中文释义配成一对。</h1>
-        <p class="exercise-sub">点击左右两侧的卡片完成配对，全部配好后自动进入下一题。</p>
+        <p class="exercise-sub">点击左右两侧的卡片完成配对；点击英文旁的喇叭可以听发音。全部配好后自动进入下一题。</p>
         <div class="match-grid">
           <div class="match-col" id="match-left" aria-label="英文">
-            ${left.map((item) => `<button class="match-item match-en" type="button" data-side="left" data-pair="${item.id}"><span>${esc(item.text)}</span></button>`).join('')}
+            ${left.map((item) => `
+              <div class="match-card">
+                <button class="match-item match-en" type="button" data-side="left" data-pair="${item.id}"><span>${esc(item.text)}</span></button>
+                <button class="match-say" type="button" data-say="${esc(item.text)}" aria-label="朗读 ${esc(item.text)}" title="朗读英文">${icon('volume', 16)}</button>
+              </div>`).join('')}
           </div>
           <div class="match-col" id="match-right" aria-label="中文">
             ${right.map((item) => `<button class="match-item match-zh" type="button" data-side="right" data-pair="${item.id}"><span>${esc(item.text)}</span></button>`).join('')}
           </div>
         </div>
       </div>`;
+    this.bindSayButtons();
     this.stage.querySelectorAll('.match-item').forEach((btn) => {
       btn.addEventListener('click', () => this.handleMatchClick(btn));
     });
     this.neutralFooter('点击左右两侧的卡片进行配对，全部配对完成后自动继续。');
+  }
+
+  setMatchSelected(btn, selected) {
+    btn.classList.toggle('is-selected', selected);
+    const card = btn.closest('.match-card');
+    if (card) card.classList.toggle('is-selected', selected);
   }
 
   handleMatchClick(btn) {
@@ -973,28 +1105,30 @@ export class LessonSession {
 
     if (!this.matchSelected) {
       this.matchSelected = { btn, pairId, side };
-      btn.classList.add('is-selected');
+      this.setMatchSelected(btn, true);
       return;
     }
     if (this.matchSelected.btn === btn) {
-      btn.classList.remove('is-selected');
+      this.setMatchSelected(btn, false);
       this.matchSelected = null;
       return;
     }
     if (this.matchSelected.side === side) {
-      this.matchSelected.btn.classList.remove('is-selected');
+      this.setMatchSelected(this.matchSelected.btn, false);
       this.matchSelected = { btn, pairId, side };
-      btn.classList.add('is-selected');
+      this.setMatchSelected(btn, true);
       return;
     }
 
     const first = this.matchSelected;
     this.matchSelected = null;
-    first.btn.classList.remove('is-selected');
+    this.setMatchSelected(first.btn, false);
     if (first.pairId === pairId) {
       this.matchMatched.add(pairId);
       [first.btn, btn].forEach((el) => {
         el.classList.add('is-matched');
+        const card = el.closest('.match-card');
+        if (card) card.classList.add('is-matched');
         el.disabled = true;
         el.setAttribute('aria-disabled', 'true');
       });
@@ -1007,11 +1141,19 @@ export class LessonSession {
 
     // Mismatch: brief shake, then reset. Warm-up pairs don't affect accuracy.
     this.matchLocked = true;
-    [first.btn, btn].forEach((el) => el.classList.add('is-wrong'));
+    [first.btn, btn].forEach((el) => {
+      el.classList.add('is-wrong');
+      const card = el.closest('.match-card');
+      if (card) card.classList.add('is-wrong');
+    });
     playSfx('wrong', store.getState().settings.sfx);
     setTimeout(() => {
       if (this.destroyed) return;
-      [first.btn, btn].forEach((el) => el.classList.remove('is-wrong'));
+      [first.btn, btn].forEach((el) => {
+        el.classList.remove('is-wrong');
+        const card = el.closest('.match-card');
+        if (card) card.classList.remove('is-wrong');
+      });
       this.matchLocked = false;
     }, 480);
   }
@@ -1145,11 +1287,18 @@ export class LessonSession {
       : (s.daily.met
         ? '今日目标已达成，今天可以再加练一组。'
         : `还差 ${s.daily.remaining} XP 达成今日目标。`);
+    const meaningByTerm = new Map(((lesson && lesson.vocab) || []).map((v) => [v.term, v.meaning]));
     const wordsHtml = s.newWords && s.newWords.length
       ? `<div class="result-words">
-           <span class="result-words-label">${icon('sparkles', 15)} 本课新词</span>
+           <span class="result-words-label">${icon('sparkles', 15)} 本课新词 <small>点击喇叭听发音</small></span>
            <div class="result-words-list">
-             ${s.newWords.map((w) => `<button class="word-chip" type="button" data-say="${esc(w)}">${icon('volume', 14)} ${esc(w)}</button>`).join('')}
+             ${s.newWords.map((w) => {
+               const zh = meaningByTerm.get(w) || '';
+               return `<button class="word-chip" type="button" data-say="${esc(w)}" title="朗读 ${esc(w)}">
+                 ${icon('volume', 14)}
+                 <span class="word-chip-copy"><strong>${esc(w)}</strong>${zh ? `<small>${esc(zh)}</small>` : ''}</span>
+               </button>`;
+             }).join('')}
            </div>
          </div>`
       : '';
@@ -1182,7 +1331,7 @@ export class LessonSession {
             <span class="result-spark result-spark-b" aria-hidden="true">${icon('star', 22)}</span>
             <img class="result-mascot" src="/img/mascot.svg" alt="" width="220" height="194">
           </div>
-          <span class="eyebrow">${mode === 'normal' ? 'LESSON COMPLETE' : 'SESSION COMPLETE'}</span>
+          <span class="eyebrow">${mode === 'normal' ? 'LESSON COMPLETE · 课程完成' : 'SESSION COMPLETE · 练习完成'}</span>
           <h1 class="result-title">${esc(title)}</h1>
           <p class="result-message">${esc(message)}</p>
           <div class="result-stats">

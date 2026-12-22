@@ -115,6 +115,7 @@ function normalizeState(raw) {
         term: w.term.slice(0, 60),
         meaning: w.meaning.slice(0, 80),
         example: typeof w.example === 'string' ? w.example.slice(0, 200) : '',
+        exampleZh: typeof w.exampleZh === 'string' ? w.exampleZh.slice(0, 200) : '',
         createdAt: Number(w.createdAt) || Date.now(),
         mastered: Boolean(w.mastered),
         favorite: Boolean(w.favorite),
@@ -401,10 +402,11 @@ export function toggleVocabFavorite(term) {
   return entry;
 }
 
-export function addCustomWord({ term, meaning, example = '' }) {
+export function addCustomWord({ term, meaning, example = '', exampleZh = '' }) {
   const t = String(term || '').trim();
   const m = String(meaning || '').trim();
   const e = String(example || '').trim();
+  const ez = String(exampleZh || '').trim();
   if (!t) return { ok: false, message: '请输入英文单词或短语。' };
   if (!m) return { ok: false, message: '请输入中文释义。' };
   if (t.length > 60) return { ok: false, message: '英文内容请控制在 60 个字符以内。' };
@@ -417,6 +419,7 @@ export function addCustomWord({ term, meaning, example = '' }) {
     term: t,
     meaning: m,
     example: e.slice(0, 200),
+    exampleZh: ez.slice(0, 200),
     createdAt: Date.now(),
     mastered: false,
     favorite: false,

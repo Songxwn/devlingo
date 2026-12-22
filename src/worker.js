@@ -3,7 +3,7 @@
  * - /api/*      → tiny JSON API (health check)
  * - everything else → Cloudflare Workers Static Assets (SPA)
  */
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const SERVICE = 'devlingo';
 
 function json(data, status = 200, extraHeaders = {}) {

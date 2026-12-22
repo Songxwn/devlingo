@@ -110,6 +110,30 @@ export function getExerciseAnswer(ex) {
   }
 }
 
+// Chinese translation of the canonical answer / target sentence.
+export function getExerciseAnswerZh(ex) {
+  switch (ex.type) {
+    case 'choice':
+      return (ex.optionZh && ex.optionZh[ex.answer]) || '';
+    case 'fill':
+      return ex.translationZh || '';
+    case 'wordbank':
+      return ex.promptZh || '';
+    case 'dictation':
+      return ex.translationZh || '';
+    case 'speak':
+      return ex.translationZh || '';
+    case 'match':
+      return ex.pairs.map((p) => p.zh).join(' · ');
+    default:
+      return '';
+  }
+}
+
+export function getOptionZh(ex, index) {
+  return ex && ex.optionZh && ex.optionZh[index] ? ex.optionZh[index] : '';
+}
+
 export function truncate(text, max = 72) {
   const s = String(text || '');
   return s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s;

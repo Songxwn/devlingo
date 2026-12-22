@@ -11,7 +11,7 @@ import {
 } from './speech.js';
 import { LessonSession } from './lesson.js';
 import {
-  esc, formatDuration, formatNumber, getExerciseAnswer, truncate, shuffle, prefersReducedMotion,
+  esc, formatDuration, formatNumber, getExerciseAnswer, getExerciseAnswerZh, truncate, shuffle, prefersReducedMotion,
 } from './utils.js';
 
 const appEl = document.getElementById('app');
@@ -237,8 +237,10 @@ function renderShell() {
         <nav class="side-nav" id="side-nav" aria-label="主导航"></nav>
         <div class="side-spacer"></div>
         <div class="side-tip">
-          <span class="eyebrow eyebrow-light">ENGINEER'S MINDSET</span>
-          <p>“Aim to be understood, not perfect.”</p>
+          <span class="eyebrow eyebrow-light">ENGINEER'S MINDSET · 工程师心态</span>
+          <button class="side-quote" type="button" data-action="say" data-say="Aim to be understood, not perfect." aria-label="朗读英文格言">
+            <span class="side-quote-en">“Aim to be understood, not perfect.”</span>${icon('volume', 14)}
+          </button>
           <span>先让对方听懂，再追求完美。</span>
         </div>
         <div class="side-foot" id="side-foot"></div>
@@ -842,16 +844,18 @@ function heroHTML(active, daily, state) {
           ${secondary}
         </div>
         <div class="hero-progress">
-          <span class="hero-progress-label">${icon('check-circle', 15)} 已完成 ${stats.completedCount} / ${stats.totalLessons} 课${stats.testedOutCount ? ` · 已通过 ${stats.testedOutCount} 课` : ''}</span>
+          <span class="hero-progress-label">${icon('check-circle', 15)} 已完成 ${stats.completedCount} / ${stats.totalLessons} 课${stats.testedOutCount ? ` · 已通过 ${stats.testedOutCount} 课` : ''}<b class="hero-progress-pct">${completedPct}%</b></span>
           <span class="hero-progress-bar"><i style="width:${completedPct}%"></i></span>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="hero-blob"></div>
+        <span class="hero-orbit hero-orbit-a"></span>
+        <span class="hero-orbit hero-orbit-b"></span>
         <img class="hero-mascot" src="/img/mascot.svg" alt="" width="320" height="282">
-        <span class="float-chip chip-a"><span class="live-dot"></span> ping · 12 ms</span>
-        <span class="float-chip chip-b">${icon('check-circle', 15)} LGTM</span>
-        <span class="float-chip chip-c">“Could you review my PR?”</span>
+        <span class="float-chip chip-a"><span class="live-dot"></span> ping · 延迟 12 ms</span>
+        <span class="float-chip chip-b">${icon('check-circle', 15)} LGTM · 可以合并</span>
+        <span class="float-chip chip-c">PR · 已通过审核</span>
       </div>
     </section>`;
 }
@@ -892,8 +896,9 @@ function unitHTML(unit, active, state) {
             <span>第 ${unit.number} 单元</span>
             <span class="level-badge">${unit.level}</span>
             <span class="unit-progress-text">${doneCount}/${total} 已完成</span>
+            <span class="unit-mini-progress" aria-hidden="true"><i style="width:${total ? Math.round((doneCount / total) * 100) : 0}%"></i></span>
           </div>
-          <h3 class="unit-title">${esc(unit.title)}<span class="unit-title-en">${esc(unit.titleEn)}</span></h3>
+          <h3 class="unit-title">${esc(unit.title)}<span class="unit-title-en">${esc(unit.titleEn)}<button class="title-say" type="button" data-action="say" data-say="${esc(unit.titleEn)}" aria-label="朗读 ${esc(unit.titleEn)}" title="朗读英文标题">${icon('volume', 13)}</button></span></h3>
           <p class="unit-desc">${esc(unit.description)}</p>
         </div>
         <button class="btn btn-guide" type="button" data-action="open-guide" data-unit="${unit.id}">${icon('book', 17)} 单元指南</button>
@@ -913,13 +918,20 @@ function goalCardHTML(daily, state) {
   const dash = (circumference * daily.pct) / 100;
   const goalMeta = store.DAILY_GOALS.find((g) => g.xp === daily.goal);
   return `
-    <section class="card goal-card" aria-label="今日目标">
+    <section class="card goal-card${daily.met ? ' is-met' : ''}" aria-label="今日目标">
       <div class="card-head">
         <h3>${icon('target', 18)} 今日目标</h3>
         <a class="card-link" href="/profile" data-link>调整${goalMeta ? ` · ${goalMeta.label}` : ''}</a>
       </div>
       <div class="goal-ring-wrap">
         <svg class="goal-ring" viewBox="0 0 110 110" role="img" aria-label="今日目标完成 ${daily.pct}%">
+          <defs>
+            <linearGradient id="goalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0c845a"></stop>
+              <stop offset="55%" stop-color="#1fc795"></stop>
+              <stop offset="100%" stop-color="#c8f36b"></stop>
+            </linearGradient>
+          </defs>
           <circle class="goal-ring-track" cx="55" cy="55" r="${radius}"></circle>
           <circle class="goal-ring-fill" cx="55" cy="55" r="${radius}" stroke-dasharray="${dash.toFixed(1)} ${circumference.toFixed(1)}"></circle>
         </svg>
@@ -957,7 +969,7 @@ function phraseCardHTML(phrase) {
         <h3><span class="eyebrow">DAILY PHRASE</span> 每日一句</h3>
         <span class="scene-tag">${esc(phrase.scene)}</span>
       </div>
-      <p class="phrase-en">${esc(phrase.en)}</p>
+      <button class="phrase-en" type="button" data-action="say" data-say="${esc(phrase.en)}" aria-label="朗读每日一句英文" title="点击听发音">${esc(phrase.en)}</button>
       <p class="phrase-zh">${esc(phrase.zh)}</p>
       <div class="phrase-actions">
         <button class="icon-btn icon-btn-soft" type="button" data-action="say" data-say="${esc(phrase.en)}" aria-label="朗读每日一句">${icon('volume', 18)}</button>
@@ -992,7 +1004,7 @@ function openLessonPreview(lessonId) {
         <div>
           <span class="eyebrow">第 ${unit.number} 单元 · 第 ${unitLessonIndex} 课 · ${unit.level}</span>
           <h2 id="dialog-title">${esc(lesson.title)}</h2>
-          <p class="dialog-en">${esc(lesson.titleEn)}</p>
+          <p class="dialog-en">${esc(lesson.titleEn)}<button class="title-say title-say-dark" type="button" data-action="say" data-say="${esc(lesson.titleEn)}" aria-label="朗读 ${esc(lesson.titleEn)}" title="朗读英文标题">${icon('volume', 13)}</button></p>
         </div>
       </div>
       <p class="dialog-goal">${esc(lesson.goal)}</p>
@@ -1048,7 +1060,7 @@ function openUnitGuide(unitId) {
       <div>
         <span class="eyebrow">第 ${unit.number} 单元 · ${unit.level}</span>
         <h2 id="dialog-title">${esc(unit.title)}</h2>
-        <p class="dialog-en">${esc(unit.titleEn)}</p>
+        <p class="dialog-en">${esc(unit.titleEn)}<button class="title-say title-say-dark" type="button" data-action="say" data-say="${esc(unit.titleEn)}" aria-label="朗读 ${esc(unit.titleEn)}" title="朗读英文标题">${icon('volume', 13)}</button></p>
       </div>
     </div>
     <div class="guide-section">
@@ -1181,11 +1193,13 @@ function renderReview() {
     ? `<div class="weak-list">
         ${weak.map((item) => {
           const answer = getExerciseAnswer(item.exercise);
+          const answerZh = getExerciseAnswerZh(item.exercise);
           return `
             <div class="weak-item">
               <span class="weak-type">${TYPE_LABELS[item.exercise.type] || '练习'}</span>
               <div class="weak-body">
                 <p class="weak-en">${esc(truncate(answer, 84))}</p>
+                ${answerZh ? `<p class="weak-zh">${esc(truncate(answerZh, 96))}</p>` : ''}
                 <p class="weak-meta">${esc(item.lesson.title)} · 错误 ${item.wrongCount} 次</p>
               </div>
               <button class="icon-btn icon-btn-soft" type="button" data-action="say" data-say="${esc(answer)}" aria-label="朗读">${icon('volume', 17)}</button>
@@ -1462,7 +1476,11 @@ function vocabCardHTML(item) {
         <button class="icon-btn icon-btn-soft vocab-say" type="button" data-action="say" data-say="${esc(item.term)}" aria-label="朗读 ${esc(item.term)}">${icon('volume', 17)}</button>
       </div>
       <p class="vocab-meaning">${esc(item.meaning)}</p>
-      ${item.example ? `<p class="vocab-example">${esc(item.example)}</p>` : ''}
+      ${item.example ? `
+        <div class="vocab-example-row">
+          <p class="vocab-example">${esc(item.example)}</p>
+          <button class="icon-btn icon-btn-soft vocab-example-say" type="button" data-action="say" data-say="${esc(item.example)}" aria-label="朗读例句" title="朗读例句">${icon('volume', 15)}</button>
+        </div>` : ''}
       ${item.exampleZh ? `<p class="vocab-example-zh">${esc(item.exampleZh)}</p>` : ''}
       <div class="vocab-card-foot">
         <span class="vocab-source">${isCustom ? '我的生词本' : esc(item.lessonTitle)}</span>
@@ -1490,8 +1508,12 @@ function openAddWordDialog() {
         <input name="meaning" type="text" maxlength="80" placeholder="例如：排查；排障" autocomplete="off" required>
       </label>
       <label class="field">
-        <span>例句 <small>可选</small></span>
+        <span>英文例句 <small>可选</small></span>
         <textarea name="example" rows="2" maxlength="200" placeholder="Let's troubleshoot the issue together."></textarea>
+      </label>
+      <label class="field">
+        <span>例句中文翻译 <small>可选，建议填写</small></span>
+        <textarea name="exampleZh" rows="2" maxlength="200" placeholder="让我们一起排查这个问题。"></textarea>
       </label>
       <p class="form-error" id="add-word-error" hidden></p>
       <div class="dialog-actions">
@@ -1512,6 +1534,7 @@ function openAddWordDialog() {
       term: String(data.get('term') || ''),
       meaning: String(data.get('meaning') || ''),
       example: String(data.get('example') || ''),
+      exampleZh: String(data.get('exampleZh') || ''),
     });
     const errEl = form.querySelector('#add-word-error');
     if (!res.ok) {
@@ -1706,7 +1729,7 @@ function renderProfile() {
           <input type="file" id="import-file" accept="application/json,.json" hidden>
           <hr class="divider">
           <div class="about-row">
-            <div><strong>DevLingo</strong><span>v1.0.0 · ${lessons.length} 节课 · 216 道练习</span></div>
+            <div><strong>DevLingo</strong><span>v1.1.0 · ${lessons.length} 节课 · 216 道练习 · 全量中文对照</span></div>
             <a class="link-btn" href="https://github.com/Songxwn/devlingo" target="_blank" rel="noopener noreferrer">${icon('external', 15)} GitHub</a>
           </div>
           <p class="muted small">运行在 Cloudflare Workers，支持安装为 PWA，并可在离线时继续打开已缓存的内容。</p>

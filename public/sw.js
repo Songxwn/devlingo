@@ -1,5 +1,5 @@
 /* DevLingo service worker · bump CACHE_VERSION whenever static files change. */
-const CACHE_VERSION = 'devlingo-v1.0.0';
+const CACHE_VERSION = 'devlingo-v1.1.0';
 const CORE_ASSETS = [
   '/',
   '/index.html',
