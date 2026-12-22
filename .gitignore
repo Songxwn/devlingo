@@ -1,0 +1,21 @@
+# dependencies & build output
+node_modules/
+.npm/
+.wrangler/
+dist/
+
+# local secrets & env
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+
+# logs & editor / OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

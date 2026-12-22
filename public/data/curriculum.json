@@ -1,0 +1,4155 @@
+{
+  "version": 1,
+  "brand": "DevLingo",
+  "updated": "2026-12-22",
+  "levels": [
+    {
+      "id": "A1",
+      "name": "入门",
+      "title": "打好地基",
+      "desc": "从打招呼、介绍岗位到认识电脑与文件，建立最常用的工程英语底座。",
+      "color": "#0E9F6E"
+    },
+    {
+      "id": "A2",
+      "name": "初级",
+      "title": "进入技术现场",
+      "desc": "在 Linux 终端和网络排障场景里，听懂指令、说清问题。",
+      "color": "#D97706"
+    },
+    {
+      "id": "B1",
+      "name": "中级",
+      "title": "参与项目协作",
+      "desc": "讨论网络与云基础设施，在站会、邮件和会议中表达观点。",
+      "color": "#7C3AED"
+    },
+    {
+      "id": "B2",
+      "name": "中高级",
+      "title": "扩大影响力",
+      "desc": "从容应对上线、故障复盘、架构评审、演讲与谈判。",
+      "color": "#4F46E5"
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "level": "A1",
+      "number": 1,
+      "title": "初入职场",
+      "titleEn": "First days at work",
+      "focus": "问候与自我介绍",
+      "description": "新团队的第一周：认识同事、熟悉工位，接住第一个小任务。",
+      "color": "#0E9F6E",
+      "tint": "#E7F7EF",
+      "icon": "briefcase",
+      "goals": [
+        "用英语问候并介绍自己的姓名与岗位",
+        "说出常见办公设备和方位",
+        "礼貌地提出请求并确认截止时间"
+      ],
+      "minutes": 21,
+      "lessons": [
+        {
+          "id": "a1-u1-l1",
+          "title": "你好，新同事",
+          "titleEn": "Nice to meet you",
+          "goal": "完成自我介绍，自然回应问候",
+          "minutes": 7,
+          "icon": "message",
+          "vocab": [
+            {
+              "term": "colleague",
+              "ipa": "/ˈkɒliːɡ/",
+              "pos": "n.",
+              "meaning": "同事",
+              "example": "This is my colleague, Maya. She is on the Linux team.",
+              "exampleZh": "这是我的同事 Maya，她在 Linux 团队。"
+            },
+            {
+              "term": "engineer",
+              "ipa": "/ˌendʒɪˈnɪə(r)/",
+              "pos": "n.",
+              "meaning": "工程师",
+              "example": "I'm a network engineer.",
+              "exampleZh": "我是一名网络工程师。"
+            },
+            {
+              "term": "introduce",
+              "ipa": "/ˌɪntrəˈdjuːs/",
+              "pos": "v.",
+              "meaning": "介绍",
+              "example": "Let me introduce you to the team.",
+              "exampleZh": "让我把你介绍给团队。"
+            },
+            {
+              "term": "team",
+              "ipa": "/tiːm/",
+              "pos": "n.",
+              "meaning": "团队",
+              "example": "Our team is small but experienced.",
+              "exampleZh": "我们的团队不大，但很有经验。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "colleague",
+                  "zh": "同事"
+                },
+                {
+                  "en": "engineer",
+                  "zh": "工程师"
+                },
+                {
+                  "en": "introduce",
+                  "zh": "介绍"
+                },
+                {
+                  "en": "team",
+                  "zh": "团队"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "a1-u1-l1-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "— Nice to meet you, Lin.\n— ___",
+              "options": [
+                "Nice to meet you too.",
+                "You're welcome.",
+                "I'm sorry.",
+                "See you tomorrow."
+              ],
+              "answer": 0,
+              "explain": "初次见面常用 Nice to meet you. 回应；对方先说的话，就在后面加 too。",
+              "promptZh": "选择最自然的回应。",
+              "id": "a1-u1-l1-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "This is my ___, Maya. She is on the Linux team.",
+              "options": [
+                "colleague",
+                "colleagues",
+                "colleague's",
+                "a colleagues"
+              ],
+              "answer": 0,
+              "translationZh": "这是我的同事 Maya，她在 Linux 团队。",
+              "explain": "this is + 单数名词；colleague 在这里用单数。",
+              "audio": "This is my colleague, Maya. She is on the Linux team.",
+              "id": "a1-u1-l1-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "很高兴认识你。我叫林，是网络团队的工程师。",
+              "answer": "Nice to meet you. I'm Lin, and I'm an engineer on the network team.",
+              "distractors": [
+                "is",
+                "are",
+                "manager"
+              ],
+              "explain": "on the ... team 表示“在……团队”；I'm = I am。注意 be 动词不要和 am 混用。",
+              "id": "a1-u1-l1-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "This is my colleague, Maya. She is on the Linux team.",
+              "options": [
+                "This is my colleague, Maya. She is on the Linux team.",
+                "This is my manager, Maya. She is on the Linux team.",
+                "This is my colleague, Maya. She is on the network team.",
+                "This is my colleague, Maya. He is on the Linux team."
+              ],
+              "answer": 0,
+              "explain": "辨音重点：colleague、Linux team，以及指代 Maya 的 she。",
+              "id": "a1-u1-l1-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "Nice to meet you. I'm on the network team.",
+              "translationZh": "很高兴认识你。我在网络团队。",
+              "hint": "N___ t_ m___ y__. I'_ o_ t__ n______ t___.",
+              "explain": "I'm = I am；on the ... team 表示“在……团队”。",
+              "id": "a1-u1-l1-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我是新来的 Linux 工程师，很高兴加入这个团队。",
+              "answer": "I'm the new Linux engineer. I'm glad to join the team.",
+              "distractors": [
+                "are",
+                "is",
+                "for"
+              ],
+              "explain": "glad to do sth 表示“很高兴做某事”；join the team 加入团队。",
+              "id": "a1-u1-l1-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "第一次见到新同事，你想说“很高兴认识你”，最自然的是：",
+              "options": [
+                "Nice to meet you.",
+                "Nice to meet you too.",
+                "How old are you?",
+                "You're welcome."
+              ],
+              "answer": 0,
+              "explain": "Nice to meet you. 用于初次见面；对方先说时，才用 Nice to meet you too. 回应。",
+              "id": "a1-u1-l1-e8"
+            },
+            {
+              "type": "speak",
+              "text": "Hi, I'm Lin. I'm the new Linux engineer on the team.",
+              "translationZh": "嗨，我是林。我是团队里新来的 Linux 工程师。",
+              "tip": "重读 new 和 Linux；I'm 轻读，整句保持自然降调。",
+              "id": "a1-u1-l1-e9"
+            }
+          ]
+        },
+        {
+          "id": "a1-u1-l2",
+          "title": "我的工位",
+          "titleEn": "My workspace",
+          "goal": "描述办公设备与物品位置",
+          "minutes": 7,
+          "icon": "monitor",
+          "vocab": [
+            {
+              "term": "laptop",
+              "ipa": "/ˈlæptɒp/",
+              "pos": "n.",
+              "meaning": "笔记本电脑",
+              "example": "My laptop battery is almost dead.",
+              "exampleZh": "我的笔记本电脑快没电了。"
+            },
+            {
+              "term": "monitor",
+              "ipa": "/ˈmɒnɪtə(r)/",
+              "pos": "n.",
+              "meaning": "显示器",
+              "example": "You can use my monitor. It's bigger.",
+              "exampleZh": "你可以用我的显示器，它更大。"
+            },
+            {
+              "term": "headset",
+              "ipa": "/ˈhedset/",
+              "pos": "n.",
+              "meaning": "耳麦；耳机",
+              "example": "My headset has a built-in microphone.",
+              "exampleZh": "我的耳麦自带麦克风。"
+            },
+            {
+              "term": "charger",
+              "ipa": "/ˈtʃɑːdʒə(r)/",
+              "pos": "n.",
+              "meaning": "充电器",
+              "example": "Could I borrow your charger?",
+              "exampleZh": "我能借用一下你的充电器吗？"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "laptop",
+                  "zh": "笔记本电脑"
+                },
+                {
+                  "en": "monitor",
+                  "zh": "显示器"
+                },
+                {
+                  "en": "headset",
+                  "zh": "耳麦；耳机"
+                },
+                {
+                  "en": "charger",
+                  "zh": "充电器"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "a1-u1-l2-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "Could you pass me the ___, please? My laptop battery is low.",
+              "options": [
+                "charger",
+                "monitor",
+                "headset",
+                "meeting"
+              ],
+              "answer": 0,
+              "explain": "battery is low 表示电量低，需要的是 charger（充电器）。",
+              "promptZh": "我的笔记本电脑快没电了，能把充电器递给我吗？",
+              "id": "a1-u1-l2-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "My ___ has a built-in microphone, so I can join calls with it.",
+              "options": [
+                "headset",
+                "charger",
+                "printer",
+                "desk"
+              ],
+              "answer": 0,
+              "translationZh": "我的耳麦自带麦克风，所以我可以戴着它参加会议。",
+              "explain": "built-in 内置的；join calls 参加会议。",
+              "audio": "My headset has a built-in microphone, so I can join calls with it.",
+              "id": "a1-u1-l2-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我的显示器在桌子上，笔记本电脑在它旁边。",
+              "answer": "My monitor is on the desk, and my laptop is next to it.",
+              "distractors": [
+                "under",
+                "are",
+                "of"
+              ],
+              "explain": "next to 表示“在……旁边”；on the desk 在桌子上。注意不要用 under（在……下面）。",
+              "id": "a1-u1-l2-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "My monitor is on the desk, and my laptop is next to it.",
+              "options": [
+                "My monitor is on the desk, and my laptop is next to it.",
+                "My laptop is on the desk, and my monitor is next to it.",
+                "My monitor is under the desk, and my laptop is on it.",
+                "My monitor is on the desk, and my charger is next to it."
+              ],
+              "answer": 0,
+              "explain": "听清 monitor 和 laptop 的先后顺序，以及 on / next to 的位置关系。",
+              "id": "a1-u1-l2-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "The charger is next to the monitor.",
+              "translationZh": "充电器在显示器旁边。",
+              "hint": "T__ c______ i_ n___ t_ t__ m______.",
+              "explain": "next to 是固定搭配，表示“紧挨着”；charger 的 ch 读 /tʃ/。",
+              "id": "a1-u1-l2-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我可以借用一下你的耳麦吗？我的坏了。",
+              "answer": "Could I borrow your headset? Mine is broken.",
+              "distractors": [
+                "are",
+                "It's",
+                "my"
+              ],
+              "explain": "Mine = my headset，避免重复；Could I borrow...? 是礼貌借东西的说法。",
+              "id": "a1-u1-l2-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事的屏幕太小，你想说“用我的显示器吧”，最自然的是：",
+              "options": [
+                "You can use my monitor.",
+                "You can use my laptop battery.",
+                "My monitor is on the desk.",
+                "Can I use your monitor?"
+              ],
+              "answer": 0,
+              "explain": "You can use my monitor. 直接提出帮助；最后一句是在请求对方，意思相反。",
+              "id": "a1-u1-l2-e8"
+            },
+            {
+              "type": "speak",
+              "text": "Could I borrow your charger? My laptop battery is almost dead.",
+              "translationZh": "能借一下你的充电器吗？我的笔记本电脑快没电了。",
+              "tip": "borrow 的 /ɒ/ 要短促；almost dead 连读自然，dead 重读。",
+              "id": "a1-u1-l2-e9"
+            }
+          ]
+        },
+        {
+          "id": "a1-u1-l3",
+          "title": "第一天任务",
+          "titleEn": "Your first task",
+          "goal": "听懂简单任务安排，确认时间与截止日期",
+          "minutes": 7,
+          "icon": "checklist",
+          "vocab": [
+            {
+              "term": "task",
+              "ipa": "/tɑːsk/",
+              "pos": "n.",
+              "meaning": "任务",
+              "example": "Can you finish this task by Friday?",
+              "exampleZh": "你能在周五前完成这个任务吗？"
+            },
+            {
+              "term": "deadline",
+              "ipa": "/ˈdedlaɪn/",
+              "pos": "n.",
+              "meaning": "截止日期；最后期限",
+              "example": "The deadline for this task is Friday at 5 p.m.",
+              "exampleZh": "这个任务的截止时间是周五下午 5 点。"
+            },
+            {
+              "term": "check",
+              "ipa": "/tʃek/",
+              "pos": "v.",
+              "meaning": "检查；确认",
+              "example": "Please check the backup job before you leave.",
+              "exampleZh": "离开前请检查一下备份任务。"
+            },
+            {
+              "term": "report",
+              "ipa": "/rɪˈpɔːt/",
+              "pos": "n.",
+              "meaning": "报告",
+              "example": "I'll send you the report this afternoon.",
+              "exampleZh": "我今天下午会把报告发给你。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "task",
+                  "zh": "任务"
+                },
+                {
+                  "en": "deadline",
+                  "zh": "截止日期；最后期限"
+                },
+                {
+                  "en": "check",
+                  "zh": "检查；确认"
+                },
+                {
+                  "en": "report",
+                  "zh": "报告"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "a1-u1-l3-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "Please ___ the backup job before you leave.",
+              "options": [
+                "check",
+                "checks",
+                "checking",
+                "to check"
+              ],
+              "answer": 0,
+              "explain": "Please 后接动词原形，表示礼貌的指令。",
+              "promptZh": "离开前请检查一下备份任务。",
+              "id": "a1-u1-l3-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "The ___ for this task is Friday at 5 p.m.",
+              "options": [
+                "deadline",
+                "report",
+                "check",
+                "team"
+              ],
+              "answer": 0,
+              "translationZh": "这个任务的截止时间是周五下午 5 点。",
+              "explain": "deadline for + 名词，表示“……的截止时间”。",
+              "audio": "The deadline for this task is Friday at five p.m.",
+              "id": "a1-u1-l3-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "请在今天下班前把报告发给我。",
+              "answer": "Please send me the report before you leave today.",
+              "distractors": [
+                "sends",
+                "are",
+                "to"
+              ],
+              "explain": "send sb sth = send sth to sb；before you leave today 表示“今天下班前”。",
+              "id": "a1-u1-l3-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "Please send me the report before you leave today.",
+              "options": [
+                "Please send me the report before you leave today.",
+                "Please send me the report before you leave tomorrow.",
+                "Please show me the report before you leave today.",
+                "Please send them the report before you leave today."
+              ],
+              "answer": 0,
+              "explain": "辨音重点：today / tomorrow、send / show、me / them。",
+              "id": "a1-u1-l3-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "Can you finish this task by Friday?",
+              "translationZh": "你能在周五前完成这个任务吗？",
+              "hint": "C__ y__ f_____ t___ t___ b_ F_____?",
+              "explain": "by Friday 表示“不迟于周五”；询问能否做某事用 Can you...?",
+              "id": "a1-u1-l3-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "没问题。我会在下午三点前把报告发给你。",
+              "answer": "No problem. I'll send you the report before 3 p.m.",
+              "distractors": [
+                "are",
+                "to",
+                "at"
+              ],
+              "explain": "I'll = I will；before 3 p.m. 表示“下午三点前”，at 3 p.m. 只表示“在三点”这个时间点。",
+              "id": "a1-u1-l3-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事问 “Can you finish this task by Friday?” 你需要在周五前完成，最合适的回答是：",
+              "options": [
+                "Yes, I can. I'll send you the report by then.",
+                "No, I can't. I'm Friday.",
+                "Yes, I am a task.",
+                "You're welcome."
+              ],
+              "answer": 0,
+              "explain": "by then 指“到那时”，用来回应截止时间非常自然。",
+              "id": "a1-u1-l3-e8"
+            },
+            {
+              "type": "speak",
+              "text": "No problem. I'll check the backup job and send you the report by Friday.",
+              "translationZh": "没问题。我会检查备份任务，并在周五前把报告发给你。",
+              "tip": "I'll 读成 /aɪl/；check、backup、report 重读，by Friday 收尾干脆。",
+              "id": "a1-u1-l3-e9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "level": "A1",
+      "number": 2,
+      "title": "计算机与文件",
+      "titleEn": "Computer basics",
+      "focus": "硬件、文件与账号",
+      "description": "认识电脑软硬件、文件路径和账号登录，把每天用的东西用英语说清楚。",
+      "color": "#2F6BFF",
+      "tint": "#E9F0FF",
+      "icon": "cpu",
+      "goals": [
+        "说出常见硬件、软件和文件类型",
+        "用英语描述文件位置与操作",
+        "完成登录、重置密码等基础沟通"
+      ],
+      "minutes": 21,
+      "lessons": [
+        {
+          "id": "a1-u2-l1",
+          "title": "认识电脑",
+          "titleEn": "Inside the machine",
+          "goal": "描述电脑硬件、软件与基本配置",
+          "minutes": 7,
+          "icon": "cpu",
+          "vocab": [
+            {
+              "term": "hardware",
+              "ipa": "/ˈhɑːdweə(r)/",
+              "pos": "n.",
+              "meaning": "硬件",
+              "example": "We are upgrading the hardware in our data center.",
+              "exampleZh": "我们正在升级数据中心的硬件。"
+            },
+            {
+              "term": "software",
+              "ipa": "/ˈsɒftweə(r)/",
+              "pos": "n.",
+              "meaning": "软件",
+              "example": "The software needs more memory.",
+              "exampleZh": "这个软件需要更多内存。"
+            },
+            {
+              "term": "memory",
+              "ipa": "/ˈmeməri/",
+              "pos": "n.",
+              "meaning": "内存",
+              "example": "This server has 64 gigabytes of memory.",
+              "exampleZh": "这台服务器有 64 GB 内存。"
+            },
+            {
+              "term": "storage",
+              "ipa": "/ˈstɔːrɪdʒ/",
+              "pos": "n.",
+              "meaning": "存储；存储空间",
+              "example": "The server needs more storage for backups.",
+              "exampleZh": "这台服务器需要更多存储空间来做备份。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "hardware",
+                  "zh": "硬件"
+                },
+                {
+                  "en": "software",
+                  "zh": "软件"
+                },
+                {
+                  "en": "memory",
+                  "zh": "内存"
+                },
+                {
+                  "en": "storage",
+                  "zh": "存储；存储空间"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "a1-u2-l1-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "The server has plenty of ___, but it needs more storage.",
+              "options": [
+                "memory",
+                "software",
+                "keyboard",
+                "email"
+              ],
+              "answer": 0,
+              "explain": "memory 是内存，与 storage（存储）相对；plenty of 表示“充足的”。",
+              "promptZh": "这台服务器内存充足，但还需要更多存储空间。",
+              "id": "a1-u2-l1-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "___ is the physical part of a computer, such as the CPU and the disk.",
+              "options": [
+                "Hardware",
+                "Software",
+                "An email",
+                "A password"
+              ],
+              "answer": 0,
+              "translationZh": "硬件是计算机的物理部分，例如 CPU 和磁盘。",
+              "explain": "hardware 是不可数名词，作主语时谓语用单数。",
+              "audio": "Hardware is the physical part of a computer, such as the CPU and the disk.",
+              "id": "a1-u2-l1-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "这台服务器有多少内存和存储空间？",
+              "answer": "How much memory and storage does this server have?",
+              "distractors": [
+                "many",
+                "do",
+                "are"
+              ],
+              "explain": "memory 和 storage 在这里不可数，用 How much；一般现在时疑问句用 does this server have。",
+              "id": "a1-u2-l1-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "This server has 64 gigabytes of memory and two terabytes of storage.",
+              "options": [
+                "This server has 64 gigabytes of memory and two terabytes of storage.",
+                "This server has 46 gigabytes of memory and two terabytes of storage.",
+                "This server has 64 gigabytes of storage and two terabytes of memory.",
+                "This laptop has 64 gigabytes of memory and two terabytes of storage."
+              ],
+              "answer": 0,
+              "explain": "听清 server 不是 laptop；数字是 64 不是 46；先 memory 后 storage。",
+              "id": "a1-u2-l1-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "The software needs more memory.",
+              "translationZh": "这个软件需要更多内存。",
+              "hint": "T__ s_______ n____ m___ m_____.",
+              "explain": "need 后直接接名词；software 不可数，不加 s。",
+              "id": "a1-u2-l1-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我们正在升级数据中心的硬件。",
+              "answer": "We are upgrading the hardware in our data center.",
+              "distractors": [
+                "is",
+                "a",
+                "upgrade"
+              ],
+              "explain": "现在进行时用 are + doing；hardware 不可数，不加 a；in our data center 在数据中心。",
+              "id": "a1-u2-l1-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事问 “Why is the server so slow?” 你想说“可能是内存不够”，最自然的是：",
+              "options": [
+                "It might need more memory.",
+                "It is a software.",
+                "The memory is very fast.",
+                "I like this server."
+              ],
+              "answer": 0,
+              "explain": "might 表示“可能”；need more memory 是常见的排障猜测。",
+              "id": "a1-u2-l1-e8"
+            },
+            {
+              "type": "speak",
+              "text": "We need to check the hardware first, then look at the software.",
+              "translationZh": "我们需要先检查硬件，再看看软件。",
+              "tip": "重读 first 和 then，体现先后顺序；hardware、software 的 /eə/ 要读饱满。",
+              "id": "a1-u2-l1-e9"
+            }
+          ]
+        },
+        {
+          "id": "a1-u2-l2",
+          "title": "文件与文件夹",
+          "titleEn": "Files and folders",
+          "goal": "用英语描述文件、目录和路径",
+          "minutes": 7,
+          "icon": "folder",
+          "vocab": [
+            {
+              "term": "file",
+              "ipa": "/faɪl/",
+              "pos": "n.",
+              "meaning": "文件",
+              "example": "The config file is in the same folder.",
+              "exampleZh": "配置文件在同一个文件夹里。"
+            },
+            {
+              "term": "folder",
+              "ipa": "/ˈfəʊldə(r)/",
+              "pos": "n.",
+              "meaning": "文件夹",
+              "example": "Put the backup in the backup folder.",
+              "exampleZh": "把备份放进 backup 文件夹里。"
+            },
+            {
+              "term": "path",
+              "ipa": "/pɑːθ/",
+              "pos": "n.",
+              "meaning": "路径",
+              "example": "The path to the log file is /var/log/app.log.",
+              "exampleZh": "日志文件的路径是 /var/log/app.log。"
+            },
+            {
+              "term": "copy",
+              "ipa": "/ˈkɒpi/",
+              "pos": "v.",
+              "meaning": "复制；副本",
+              "example": "Please make a copy before you edit it.",
+              "exampleZh": "修改前请先备份一份。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "file",
+                  "zh": "文件"
+                },
+                {
+                  "en": "folder",
+                  "zh": "文件夹"
+                },
+                {
+                  "en": "path",
+                  "zh": "路径"
+                },
+                {
+                  "en": "copy",
+                  "zh": "复制；副本"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "a1-u2-l2-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "Please ___ the config file to the backup folder.",
+              "options": [
+                "copy",
+                "copying",
+                "copies",
+                "to copy"
+              ],
+              "answer": 0,
+              "explain": "Please 后接动词原形，构成礼貌指令。",
+              "promptZh": "请把配置文件复制到备份文件夹。",
+              "id": "a1-u2-l2-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "The ___ to the log file is /var/log/app.log.",
+              "options": [
+                "path",
+                "folder",
+                "copy",
+                "name"
+              ],
+              "answer": 0,
+              "translationZh": "日志文件的路径是 /var/log/app.log。",
+              "explain": "the path to... 表示“通往……的路径”，介词用 to。",
+              "id": "a1-u2-l2-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "配置文件在 etc 文件夹里。",
+              "answer": "The config file is in the etc folder.",
+              "distractors": [
+                "are",
+                "of",
+                "on"
+              ],
+              "explain": "in the + 文件夹 表示“在……文件夹里”；主语 the config file 是单数，用 is。",
+              "id": "a1-u2-l2-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "Please copy the log file to the backup folder.",
+              "options": [
+                "Please copy the log file to the backup folder.",
+                "Please copy the config file to the backup folder.",
+                "Please move the log file to the backup folder.",
+                "Please copy the log file from the backup folder."
+              ],
+              "answer": 0,
+              "explain": "辨音重点：log file / config file、copy / move、to / from。",
+              "id": "a1-u2-l2-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "The config file is in the same folder.",
+              "translationZh": "配置文件在同一个文件夹里。",
+              "hint": "T__ c_____ f___ i_ i_ t__ s___ f_____.",
+              "explain": "same 前通常加 the：the same folder；config 重音在第一音节。",
+              "id": "a1-u2-l2-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "你能把那个文件另存为一个新名字吗？",
+              "answer": "Could you save that file under a new name?",
+              "distractors": [
+                "with",
+                "saving",
+                "on"
+              ],
+              "explain": "save ... under a new name 表示“以新名称保存”；Could you 后接动词原形。",
+              "id": "a1-u2-l2-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事问 “Where should I put the backup file?” 你想说“放在 backup 文件夹里”，最自然的是：",
+              "options": [
+                "Put it in the backup folder.",
+                "Put it on the backup folder.",
+                "Put it under the backup folder.",
+                "It is a backup folder."
+              ],
+              "answer": 0,
+              "explain": "表示“放进文件夹里”用介词 in，不用 on 或 under。",
+              "id": "a1-u2-l2-e8"
+            },
+            {
+              "type": "speak",
+              "text": "The config file is in the etc folder. Please make a copy before you edit it.",
+              "translationZh": "配置文件在 etc 文件夹里。修改前请先备份一份。",
+              "tip": "config 重读第一音节；before you edit it 连读成 /bɪˈfɔː jʊ ˈedɪt ɪt/ 会更自然。",
+              "id": "a1-u2-l2-e9"
+            }
+          ]
+        },
+        {
+          "id": "a1-u2-l3",
+          "title": "网络与账号",
+          "titleEn": "Accounts and access",
+          "goal": "处理登录、密码与基础网络问题",
+          "minutes": 7,
+          "icon": "globe",
+          "vocab": [
+            {
+              "term": "account",
+              "ipa": "/əˈkaʊnt/",
+              "pos": "n.",
+              "meaning": "账户",
+              "example": "I can't log in to my account.",
+              "exampleZh": "我无法登录我的账户。"
+            },
+            {
+              "term": "password",
+              "ipa": "/ˈpɑːswɜːd/",
+              "pos": "n.",
+              "meaning": "密码",
+              "example": "Please reset your password and try again.",
+              "exampleZh": "请重置密码，然后再试一次。"
+            },
+            {
+              "term": "login",
+              "ipa": "/ˈlɒɡɪn/",
+              "pos": "n.",
+              "meaning": "登录",
+              "example": "The login page is not responding.",
+              "exampleZh": "登录页面没有响应。"
+            },
+            {
+              "term": "network",
+              "ipa": "/ˈnetwɜːk/",
+              "pos": "n.",
+              "meaning": "网络",
+              "example": "Check your network connection first.",
+              "exampleZh": "先检查你的网络连接。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "account",
+                  "zh": "账户"
+                },
+                {
+                  "en": "password",
+                  "zh": "密码"
+                },
+                {
+                  "en": "login",
+                  "zh": "登录"
+                },
+                {
+                  "en": "network",
+                  "zh": "网络"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "a1-u2-l3-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "I can't log in. I think I forgot my ___.",
+              "options": [
+                "password",
+                "network",
+                "folder",
+                "email"
+              ],
+              "answer": 0,
+              "explain": "log in 是“登录”；forgot my password 表示“忘了密码”。",
+              "promptZh": "我登录不了，我觉得我忘了密码。",
+              "id": "a1-u2-l3-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "Please check your ___ connection before you join the video call.",
+              "options": [
+                "network",
+                "password",
+                "account",
+                "file"
+              ],
+              "answer": 0,
+              "translationZh": "加入视频会议前，请检查你的网络连接。",
+              "explain": "network connection 是固定搭配“网络连接”。",
+              "audio": "Please check your network connection before you join the video call.",
+              "id": "a1-u2-l3-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我无法登录我的账户。",
+              "answer": "I can't log in to my account.",
+              "distractors": [
+                "logins",
+                "at",
+                "of"
+              ],
+              "explain": "log in 是动词短语，后面接 to + 账户；can't 后接动词原形 log。login 通常作名词。",
+              "id": "a1-u2-l3-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "I can't log in to my account. It says my password is wrong.",
+              "options": [
+                "I can't log in to my account. It says my password is wrong.",
+                "I can't log in to my account. It says my network is wrong.",
+                "I can't log out of my account. It says my password is wrong.",
+                "I can log in to my account. It says my password is wrong."
+              ],
+              "answer": 0,
+              "explain": "听清 can't / can、log in / log out，以及 password / network。",
+              "id": "a1-u2-l3-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "Please reset your password and try again.",
+              "translationZh": "请重置密码，然后再试一次。",
+              "hint": "P_____ r____ y___ p_______ a__ t__ a____.",
+              "explain": "reset 的过去式与原形同形；try again 表示“再试一次”。",
+              "id": "a1-u2-l3-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "是网络问题还是我的账户问题？",
+              "answer": "Is it a network problem or an account problem?",
+              "distractors": [
+                "are",
+                "the",
+                "of"
+              ],
+              "explain": "or 连接两个并列成分；problem 是可数名词，用 a/an；主语用 it 指代情况，谓语用 is。",
+              "id": "a1-u2-l3-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事说 “I can't log in to my account.” 你想主动帮忙，最自然的是：",
+              "options": [
+                "Let me take a look. Did you try resetting your password?",
+                "You are welcome.",
+                "My account is fine.",
+                "Please log in to your account."
+              ],
+              "answer": 0,
+              "explain": "Let me take a look. 是主动提出帮忙的常用说法；try doing sth 表示“试试做某事”。",
+              "id": "a1-u2-l3-e8"
+            },
+            {
+              "type": "speak",
+              "text": "I can't log in to my account. Could you help me reset my password?",
+              "translationZh": "我登录不了账户。你能帮我重置密码吗？",
+              "tip": "can't 的 t 几乎不发音，但要和 can 区分：can't 更重、更长；reset 重读第二音节。",
+              "id": "a1-u2-l3-e9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "level": "A2",
+      "number": 3,
+      "title": "Linux 终端日常",
+      "titleEn": "Linux on the job",
+      "focus": "命令、权限与服务",
+      "description": "把每天敲的命令、看的日志、遇到的报错，用英语说清楚。",
+      "color": "#D97706",
+      "tint": "#FFF3DE",
+      "icon": "terminal",
+      "goals": [
+        "描述终端操作与目录结构",
+        "说明文件权限和常见报错",
+        "汇报服务状态与日志排查结果"
+      ],
+      "minutes": 21,
+      "lessons": [
+        {
+          "id": "a2-u3-l1",
+          "title": "登录与命令行",
+          "titleEn": "At the prompt",
+          "goal": "描述登录终端与执行命令",
+          "minutes": 7,
+          "icon": "terminal",
+          "vocab": [
+            {
+              "term": "terminal",
+              "ipa": "/ˈtɜːmɪnl/",
+              "pos": "n.",
+              "meaning": "终端",
+              "example": "Open a terminal and run the command as root.",
+              "exampleZh": "打开终端，以 root 身份运行命令。"
+            },
+            {
+              "term": "command",
+              "ipa": "/kəˈmɑːnd/",
+              "pos": "n.",
+              "meaning": "命令",
+              "example": "Run this command as root.",
+              "exampleZh": "以 root 身份运行这条命令。"
+            },
+            {
+              "term": "directory",
+              "ipa": "/dəˈrektəri/",
+              "pos": "n.",
+              "meaning": "目录",
+              "example": "Go to the tmp directory.",
+              "exampleZh": "进入 tmp 目录。"
+            },
+            {
+              "term": "output",
+              "ipa": "/ˈaʊtpʊt/",
+              "pos": "n.",
+              "meaning": "输出",
+              "example": "The command produced no output.",
+              "exampleZh": "这条命令没有任何输出。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "terminal",
+                  "zh": "终端"
+                },
+                {
+                  "en": "command",
+                  "zh": "命令"
+                },
+                {
+                  "en": "directory",
+                  "zh": "目录"
+                },
+                {
+                  "en": "output",
+                  "zh": "输出"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "a2-u3-l1-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "Open a ___, and run the command as root.",
+              "options": [
+                "terminal",
+                "folder",
+                "password",
+                "report"
+              ],
+              "answer": 0,
+              "explain": "run a command 执行命令；as root 表示“以 root 身份”。",
+              "promptZh": "打开终端，然后以 root 身份运行这条命令。",
+              "id": "a2-u3-l1-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "The command produced no ___, so I checked the error log.",
+              "options": [
+                "output",
+                "directory",
+                "account",
+                "login"
+              ],
+              "answer": 0,
+              "translationZh": "这条命令没有任何输出，所以我检查了错误日志。",
+              "explain": "produce output 产生输出；no 后接不可数名词 output。",
+              "audio": "The command produced no output, so I checked the error log.",
+              "id": "a2-u3-l1-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "请进入 tmp 目录并列出所有文件。",
+              "answer": "Please go to the tmp directory and list all the files.",
+              "distractors": [
+                "listing",
+                "are",
+                "on"
+              ],
+              "explain": "go to + 目录；list 与 go 并列，用动词原形；the tmp directory 表示特定的 tmp 目录。",
+              "id": "a2-u3-l1-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "Open a terminal and go to the tmp directory.",
+              "options": [
+                "Open a terminal and go to the tmp directory.",
+                "Open a terminal and go to the var directory.",
+                "Open the folder and go to the tmp directory.",
+                "Open a terminal and copy the tmp directory."
+              ],
+              "answer": 0,
+              "explain": "听清 terminal / folder、tmp / var，以及动作 go / copy。",
+              "id": "a2-u3-l1-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "Run this command as root.",
+              "translationZh": "以 root 身份运行这条命令。",
+              "hint": "R__ t___ c______ a_ r___.",
+              "explain": "as root 表示“以 root 身份”；command 的 /ɑː/ 在美音中更开。",
+              "id": "a2-u3-l1-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "命令执行成功，输出在日志文件里。",
+              "answer": "The command ran successfully, and the output is in the log file.",
+              "distractors": [
+                "run",
+                "success",
+                "are"
+              ],
+              "explain": "run 的过去式是 ran；successfully 是副词，修饰 ran；output 不可数。",
+              "id": "a2-u3-l1-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事问 “Did the command work?” 命令已经成功执行，最自然的回答是：",
+              "options": [
+                "Yes, it ran without any errors.",
+                "Yes, it is a command.",
+                "No, the terminal is open.",
+                "Yes, I like the directory."
+              ],
+              "answer": 0,
+              "explain": "run without errors 表示“运行无误”，直接回应 Did the command work?",
+              "id": "a2-u3-l1-e8"
+            },
+            {
+              "type": "speak",
+              "text": "Open a terminal, go to the tmp directory, and run the command as root.",
+              "translationZh": "打开终端，进入 tmp 目录，然后以 root 身份运行命令。",
+              "tip": "三个动作用降调并列；重读 terminal、tmp、root，节奏更清楚。",
+              "id": "a2-u3-l1-e9"
+            }
+          ]
+        },
+        {
+          "id": "a2-u3-l2",
+          "title": "文件与权限",
+          "titleEn": "Who can read this?",
+          "goal": "描述文件权限与常见操作",
+          "minutes": 7,
+          "icon": "lock",
+          "vocab": [
+            {
+              "term": "permission",
+              "ipa": "/pəˈmɪʃn/",
+              "pos": "n.",
+              "meaning": "权限",
+              "example": "You need permission to execute this script.",
+              "exampleZh": "你需要权限才能执行这个脚本。"
+            },
+            {
+              "term": "owner",
+              "ipa": "/ˈəʊnə(r)/",
+              "pos": "n.",
+              "meaning": "所有者",
+              "example": "Please change the owner of the file to root.",
+              "exampleZh": "请把文件的所有者改成 root。"
+            },
+            {
+              "term": "read-only",
+              "ipa": "/ˌriːd ˈəʊnli/",
+              "pos": "adj.",
+              "meaning": "只读的",
+              "example": "This file is read-only, so I can't edit it.",
+              "exampleZh": "这个文件是只读的，所以我无法编辑。"
+            },
+            {
+              "term": "execute",
+              "ipa": "/ˈeksɪkjuːt/",
+              "pos": "v.",
+              "meaning": "执行",
+              "example": "You need permission to execute this script.",
+              "exampleZh": "你需要权限才能执行这个脚本。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "permission",
+                  "zh": "权限"
+                },
+                {
+                  "en": "owner",
+                  "zh": "所有者"
+                },
+                {
+                  "en": "read-only",
+                  "zh": "只读的"
+                },
+                {
+                  "en": "execute",
+                  "zh": "执行"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "a2-u3-l2-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "The script isn't ___. You need to run chmod +x first.",
+              "options": [
+                "executable",
+                "read-only",
+                "owned",
+                "a directory"
+              ],
+              "answer": 0,
+              "explain": "executable 表示“可执行的”；chmod +x 的作用就是添加执行权限。",
+              "promptZh": "这个脚本不能执行，你需要先运行 chmod +x。",
+              "id": "a2-u3-l2-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "Only the ___ can change the permissions of this file.",
+              "options": [
+                "owner",
+                "output",
+                "terminal",
+                "password"
+              ],
+              "answer": 0,
+              "translationZh": "只有所有者可以修改这个文件的权限。",
+              "explain": "permission 常用复数 permissions 表示访问权限。",
+              "audio": "Only the owner can change the permissions of this file.",
+              "id": "a2-u3-l2-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "这个文件是只读的，我没有写权限。",
+              "answer": "This file is read-only, and I don't have write permission.",
+              "distractors": [
+                "am",
+                "are",
+                "a"
+              ],
+              "explain": "read-only 作形容词；have write permission 表示“有写权限”，permission 在这里不可数。",
+              "id": "a2-u3-l2-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "The file is owned by root and is read-only for other users.",
+              "options": [
+                "The file is owned by root and is read-only for other users.",
+                "The file is owned by root and is readable for other users.",
+                "The folder is owned by root and is read-only for other users.",
+                "The file is owned by admin and is read-only for other users."
+              ],
+              "answer": 0,
+              "explain": "听清 read-only / readable、file / folder、root / admin。",
+              "id": "a2-u3-l2-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "You need permission to execute this script.",
+              "translationZh": "你需要权限才能执行这个脚本。",
+              "hint": "Y__ n___ p_________ t_ e______ t___ s_____.",
+              "explain": "permission to do sth 表示“做某事的权限”；execute 在美音中常读 /ˈeksɪkjuːt/。",
+              "id": "a2-u3-l2-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "请把文件的所有者改成 root。",
+              "answer": "Please change the owner of the file to root.",
+              "distractors": [
+                "for",
+                "changing",
+                "are"
+              ],
+              "explain": "change A to B 表示“把 A 改成 B”；the owner of the file 表示“文件的所有者”。",
+              "id": "a2-u3-l2-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事运行脚本时报错 “Permission denied”。你想说“先给它加上执行权限”，最自然的是：",
+              "options": [
+                "You need to make the script executable first.",
+                "The script is owned by root.",
+                "You need to read the file first.",
+                "The output is in the directory."
+              ],
+              "answer": 0,
+              "explain": "make + 名词 + 形容词 表示“使……变得……”；make the script executable 就是“让脚本可执行”。",
+              "id": "a2-u3-l2-e8"
+            },
+            {
+              "type": "speak",
+              "text": "The script is read-only, so please make it executable before you run it.",
+              "translationZh": "脚本是只读的，所以运行前请先给它加上执行权限。",
+              "tip": "read-only 重读 read；executable 重音在 ex；before you run it 连读更顺。",
+              "id": "a2-u3-l2-e9"
+            }
+          ]
+        },
+        {
+          "id": "a2-u3-l3",
+          "title": "服务与日志",
+          "titleEn": "Service status",
+          "goal": "汇报服务状态并描述日志里的错误",
+          "minutes": 7,
+          "icon": "server",
+          "vocab": [
+            {
+              "term": "service",
+              "ipa": "/ˈsɜːvɪs/",
+              "pos": "n.",
+              "meaning": "服务",
+              "example": "The web service is down.",
+              "exampleZh": "Web 服务挂了。"
+            },
+            {
+              "term": "restart",
+              "ipa": "/ˌriːˈstɑːt/",
+              "pos": "v.",
+              "meaning": "重启",
+              "example": "Please restart the service and then check the logs.",
+              "exampleZh": "请重启服务，然后检查日志。"
+            },
+            {
+              "term": "log",
+              "ipa": "/lɒɡ/",
+              "pos": "n.",
+              "meaning": "日志",
+              "example": "I found an error in the log at 2 a.m.",
+              "exampleZh": "我在凌晨两点的日志里发现了一个错误。"
+            },
+            {
+              "term": "error",
+              "ipa": "/ˈerə(r)/",
+              "pos": "n.",
+              "meaning": "错误",
+              "example": "The logs show that the database connection failed.",
+              "exampleZh": "日志显示数据库连接失败。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "service",
+                  "zh": "服务"
+                },
+                {
+                  "en": "restart",
+                  "zh": "重启"
+                },
+                {
+                  "en": "log",
+                  "zh": "日志"
+                },
+                {
+                  "en": "error",
+                  "zh": "错误"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "a2-u3-l3-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "The web service is down. Let's ___ it and check the logs.",
+              "options": [
+                "restart",
+                "restarted",
+                "restarting",
+                "to restart"
+              ],
+              "answer": 0,
+              "explain": "Let's 后接动词原形，表示提出建议。",
+              "promptZh": "Web 服务挂了，我们重启它并检查日志吧。",
+              "id": "a2-u3-l3-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "I found an ___ in the log at 2 a.m.",
+              "options": [
+                "error",
+                "service",
+                "owner",
+                "account"
+              ],
+              "answer": 0,
+              "translationZh": "我在凌晨两点的日志里发现了一个错误。",
+              "explain": "error 以元音音素开头，用 an；in the log 在日志里。",
+              "audio": "I found an error in the log at two a.m.",
+              "id": "a2-u3-l3-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "请重启服务，然后检查日志。",
+              "answer": "Please restart the service and then check the logs.",
+              "distractors": [
+                "restarted",
+                "are",
+                "to"
+              ],
+              "explain": "Please 后接动词原形；check the logs 常用复数表示系统日志。",
+              "id": "a2-u3-l3-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "The service restarted, but the error is still in the log.",
+              "options": [
+                "The service restarted, but the error is still in the log.",
+                "The service restarted, and the error is gone from the log.",
+                "The server restarted, but the error is still in the log.",
+                "The service didn't restart, and the error is still in the log."
+              ],
+              "answer": 0,
+              "explain": "注意转折词 but、still，以及 service / server。",
+              "id": "a2-u3-l3-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "The service is running again.",
+              "translationZh": "服务已经重新运行了。",
+              "hint": "T__ s______ i_ r______ a____.",
+              "explain": "is running 表示当前状态；again 放在句尾。",
+              "id": "a2-u3-l3-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "日志显示数据库连接失败。",
+              "answer": "The logs show that the database connection failed.",
+              "distractors": [
+                "shows",
+                "are",
+                "failing"
+              ],
+              "explain": "logs 是复数，谓语用 show；that 引导宾语从句；connection failed 表示连接失败。",
+              "id": "a2-u3-l3-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事问 “Is the service back up?” 服务已经恢复，你想确认一下，最自然的是：",
+              "options": [
+                "Yes, it's running now. I just checked the logs.",
+                "Yes, it's a service.",
+                "No, the log is running.",
+                "I restarted the log yesterday."
+              ],
+              "answer": 0,
+              "explain": "back up 在这里表示“恢复正常”；it's running now 表示“现在运行正常”。",
+              "id": "a2-u3-l3-e8"
+            },
+            {
+              "type": "speak",
+              "text": "The service restarted successfully, but I still see an error in the logs.",
+              "translationZh": "服务重启成功了，但我在日志里仍然看到一个错误。",
+              "tip": "successfully 重音在 cess；still 和 see 连读；but 后稍作停顿，逻辑更清楚。",
+              "id": "a2-u3-l3-e9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "level": "A2",
+      "number": 4,
+      "title": "网络排障基础",
+      "titleEn": "Troubleshooting basics",
+      "focus": "IP、DNS 与排障沟通",
+      "description": "从 IP 和端口到 DNS、ping、curl，用英语定位并沟通最常见的网络问题。",
+      "color": "#0891B2",
+      "tint": "#E1F6FB",
+      "icon": "wifi",
+      "goals": [
+        "说清 IP 地址、端口与协议等基本概念",
+        "用英语描述 DNS、ping 和 curl 的排查结果",
+        "向同事或用户同步排障进展"
+      ],
+      "minutes": 21,
+      "lessons": [
+        {
+          "id": "a2-u4-l1",
+          "title": "IP 与端口",
+          "titleEn": "Address and port",
+          "goal": "描述 IP 地址、端口和连通性",
+          "minutes": 7,
+          "icon": "wifi",
+          "vocab": [
+            {
+              "term": "address",
+              "ipa": "/əˈdres/",
+              "pos": "n.",
+              "meaning": "地址",
+              "example": "Can you ping the server's IP address?",
+              "exampleZh": "你能 ping 一下服务器的 IP 地址吗？"
+            },
+            {
+              "term": "port",
+              "ipa": "/pɔːt/",
+              "pos": "n.",
+              "meaning": "端口",
+              "example": "The service is listening on port 443.",
+              "exampleZh": "这个服务正在监听 443 端口。"
+            },
+            {
+              "term": "connect",
+              "ipa": "/kəˈnekt/",
+              "pos": "v.",
+              "meaning": "连接",
+              "example": "I can't connect to the server on port 22.",
+              "exampleZh": "我无法连接到服务器的 22 端口。"
+            },
+            {
+              "term": "reachable",
+              "ipa": "/ˈriːtʃəbl/",
+              "pos": "adj.",
+              "meaning": "可访问的；可达的",
+              "example": "The IP address isn't reachable from my machine.",
+              "exampleZh": "从我的机器无法访问这个 IP 地址。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "address",
+                  "zh": "地址"
+                },
+                {
+                  "en": "port",
+                  "zh": "端口"
+                },
+                {
+                  "en": "connect",
+                  "zh": "连接"
+                },
+                {
+                  "en": "reachable",
+                  "zh": "可访问的；可达的"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "a2-u4-l1-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "The service is listening on ___ 443.",
+              "options": [
+                "port",
+                "address",
+                "file",
+                "log"
+              ],
+              "answer": 0,
+              "explain": "listen on port + 数字，表示“监听某个端口”；port 作定语用单数。",
+              "promptZh": "这个服务正在监听 443 端口。",
+              "id": "a2-u4-l1-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "Can you ping the server's IP ___ to see if it is reachable?",
+              "options": [
+                "address",
+                "port",
+                "password",
+                "output"
+              ],
+              "answer": 0,
+              "translationZh": "你能 ping 一下服务器的 IP 地址，看看是否可达吗？",
+              "explain": "IP address 是固定搭配；to see if... 表示“看看是否……”。",
+              "audio": "Can you ping the server's IP address to see if it is reachable?",
+              "id": "a2-u4-l1-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "这个端口是开放的，但我连不上。",
+              "answer": "The port is open, but I can't connect to it.",
+              "distractors": [
+                "at",
+                "are",
+                "for"
+              ],
+              "explain": "connect to + 对象；open 在这里表示“开放的”；it 指代 the port。",
+              "id": "a2-u4-l1-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "The server is reachable on port 8080, but the port is not open.",
+              "options": [
+                "The server is reachable on port 8080, but the port is not open.",
+                "The server is reachable on port 8181, but the port is not open.",
+                "The server is not reachable on port 8080, and the port is open.",
+                "The service is reachable on port 8080, but the port is not open."
+              ],
+              "answer": 0,
+              "explain": "先听清 server 还是 service、8080 还是 8181，以及 reachable 前有没有 not。",
+              "id": "a2-u4-l1-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "I can't connect to the server on port 22.",
+              "translationZh": "我无法连接到服务器的 22 端口。",
+              "hint": "I c__'_ c______ t_ t__ s_____ o_ p___ 22.",
+              "explain": "connect to + 对象 + on port + 端口号；22 读作 twenty-two。",
+              "id": "a2-u4-l1-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "你能检查一下这个 IP 地址是否可以访问吗？",
+              "answer": "Could you check whether this IP address is reachable?",
+              "distractors": [
+                "are",
+                "to",
+                "reach"
+              ],
+              "explain": "whether 引导宾语从句，表示“是否”；reachable 是形容词，前面用 is。",
+              "id": "a2-u4-l1-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事问 “Can you reach the server?” 你 ping 不通，最自然的回答是：",
+              "options": [
+                "No, the IP address isn't reachable from my machine.",
+                "No, the port is a number.",
+                "Yes, I can connect to it.",
+                "Yes, the server is on port 22."
+              ],
+              "answer": 0,
+              "explain": "from my machine 表示“从我这台机器”；isn't reachable 表示“不可达”。",
+              "id": "a2-u4-l1-e8"
+            },
+            {
+              "type": "speak",
+              "text": "The server is reachable, but I can't connect to port 443.",
+              "translationZh": "服务器能 ping 通，但我连不上 443 端口。",
+              "tip": "reachable 重音在第一音节；can't 要重读；port four forty-three 连读清晰。",
+              "id": "a2-u4-l1-e9"
+            }
+          ]
+        },
+        {
+          "id": "a2-u4-l2",
+          "title": "DNS 与连通性",
+          "titleEn": "Name resolution",
+          "goal": "用 DNS、ping、curl 描述常见排障结果",
+          "minutes": 7,
+          "icon": "search",
+          "vocab": [
+            {
+              "term": "resolve",
+              "ipa": "/rɪˈzɒlv/",
+              "pos": "v.",
+              "meaning": "解析；解决",
+              "example": "The domain resolves to the wrong IP address.",
+              "exampleZh": "这个域名解析到了错误的 IP 地址。"
+            },
+            {
+              "term": "domain",
+              "ipa": "/dəˈmeɪn/",
+              "pos": "n.",
+              "meaning": "域名",
+              "example": "The DNS lookup returns an old IP address for this domain.",
+              "exampleZh": "DNS 查询为这个域名返回了一个旧 IP 地址。"
+            },
+            {
+              "term": "timeout",
+              "ipa": "/ˈtaɪmaʊt/",
+              "pos": "n.",
+              "meaning": "超时",
+              "example": "The request got a timeout after 30 seconds.",
+              "exampleZh": "请求在 30 秒后超时了。"
+            },
+            {
+              "term": "response",
+              "ipa": "/rɪˈspɒns/",
+              "pos": "n.",
+              "meaning": "响应；回复",
+              "example": "The DNS response is very slow.",
+              "exampleZh": "DNS 响应非常慢。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "resolve",
+                  "zh": "解析；解决"
+                },
+                {
+                  "en": "domain",
+                  "zh": "域名"
+                },
+                {
+                  "en": "timeout",
+                  "zh": "超时"
+                },
+                {
+                  "en": "response",
+                  "zh": "响应；回复"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "a2-u4-l2-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "The domain doesn't ___ to any IP address.",
+              "options": [
+                "resolve",
+                "resolves",
+                "resolving",
+                "resolution"
+              ],
+              "answer": 0,
+              "explain": "doesn't 后接动词原形 resolve；resolve to + IP 地址，表示“解析为……”。",
+              "promptZh": "这个域名解析不到任何 IP 地址。",
+              "id": "a2-u4-l2-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "The request got a ___ after 30 seconds, so I checked the firewall.",
+              "options": [
+                "timeout",
+                "response",
+                "domain",
+                "account"
+              ],
+              "answer": 0,
+              "translationZh": "请求在 30 秒后超时了，所以我检查了防火墙。",
+              "explain": "get a timeout 可以表示“发生超时”；after 30 seconds 在 30 秒后。",
+              "audio": "The request got a timeout after thirty seconds, so I checked the firewall.",
+              "id": "a2-u4-l2-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "这个域名解析到了错误的 IP 地址。",
+              "answer": "The domain resolves to the wrong IP address.",
+              "distractors": [
+                "resolve",
+                "on",
+                "at"
+              ],
+              "explain": "resolve to + IP 地址；主语 the domain 是第三人称单数，谓语用 resolves。",
+              "id": "a2-u4-l2-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "The DNS lookup returns an old IP address for this domain.",
+              "options": [
+                "The DNS lookup returns an old IP address for this domain.",
+                "The DNS lookup returns an old IP address for this server.",
+                "The DNS server returns a new IP address for this domain.",
+                "The DNS lookup returns no IP address for this domain."
+              ],
+              "answer": 0,
+              "explain": "辨音重点：old / new、domain / server，以及有没有 no。",
+              "id": "a2-u4-l2-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "The DNS response is very slow.",
+              "translationZh": "DNS 响应非常慢。",
+              "hint": "T__ D__ r_______ i_ v___ s___.",
+              "explain": "DNS 读作字母 D-N-S；response 重音在第二音节 /rɪˈspɒns/。",
+              "id": "a2-u4-l2-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "curl 返回了 502 错误，但 ping 是正常的。",
+              "answer": "curl returned a 502 error, but ping is working fine.",
+              "distractors": [
+                "returns",
+                "are",
+                "were"
+              ],
+              "explain": "描述刚发生的结果用过去式 returned；but 表转折；502 读作 five oh two。",
+              "id": "a2-u4-l2-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事问 “Why can't users open the site?” 你怀疑是 DNS 问题，最自然的是：",
+              "options": [
+                "Maybe the domain isn't resolving correctly. Let's check DNS.",
+                "Maybe the website is very beautiful.",
+                "The users don't like the domain.",
+                "I can't open my email."
+              ],
+              "answer": 0,
+              "explain": "isn't resolving correctly 表示“解析不正确”；Let's check DNS 提出下一步行动。",
+              "id": "a2-u4-l2-e8"
+            },
+            {
+              "type": "speak",
+              "text": "The domain resolves correctly, but the request still times out.",
+              "translationZh": "域名解析正常，但请求仍然超时。",
+              "tip": "correctly 重音在 rrect；still 重读；times out 的 s 与 out 连读成 /tsaʊt/。",
+              "id": "a2-u4-l2-e9"
+            }
+          ]
+        },
+        {
+          "id": "a2-u4-l3",
+          "title": "排障对话",
+          "titleEn": "Talking to users",
+          "goal": "向非技术同事解释问题并同步进展",
+          "minutes": 7,
+          "icon": "headset",
+          "vocab": [
+            {
+              "term": "issue",
+              "ipa": "/ˈɪʃuː/",
+              "pos": "n.",
+              "meaning": "问题",
+              "example": "We are looking into the issue.",
+              "exampleZh": "我们正在排查这个问题。"
+            },
+            {
+              "term": "investigate",
+              "ipa": "/ɪnˈvestɪɡeɪt/",
+              "pos": "v.",
+              "meaning": "调查；排查",
+              "example": "We're still investigating the issue.",
+              "exampleZh": "我们还在排查问题。"
+            },
+            {
+              "term": "affect",
+              "ipa": "/əˈfekt/",
+              "pos": "v.",
+              "meaning": "影响",
+              "example": "How many users does this issue affect?",
+              "exampleZh": "这个问题影响了多少用户？"
+            },
+            {
+              "term": "update",
+              "ipa": "/ˈʌpdeɪt/",
+              "pos": "n.",
+              "meaning": "更新；最新情况",
+              "example": "I'll give you an update by noon.",
+              "exampleZh": "我中午前会给你同步最新进展。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "issue",
+                  "zh": "问题"
+                },
+                {
+                  "en": "investigate",
+                  "zh": "调查；排查"
+                },
+                {
+                  "en": "affect",
+                  "zh": "影响"
+                },
+                {
+                  "en": "update",
+                  "zh": "更新；最新情况"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "a2-u4-l3-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "We are still ___ the issue. I'll update you in ten minutes.",
+              "options": [
+                "investigating",
+                "investigate",
+                "investigated",
+                "investigation"
+              ],
+              "answer": 0,
+              "explain": "are + doing 构成现在进行时，表示正在进行的动作。",
+              "promptZh": "我们还在排查这个问题，十分钟后同步进展。",
+              "id": "a2-u4-l3-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "This issue doesn't ___ all users, only the VPN users.",
+              "options": [
+                "affect",
+                "effect",
+                "update",
+                "resolve"
+              ],
+              "answer": 0,
+              "translationZh": "这个问题不影响所有用户，只影响 VPN 用户。",
+              "explain": "affect 是动词“影响”；effect 通常作名词“效果”。doesn't 后用动词原形。",
+              "id": "a2-u4-l3-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "感谢反馈。我们正在排查这个问题。",
+              "answer": "Thanks for reporting this. We are looking into the issue.",
+              "distractors": [
+                "look",
+                "on",
+                "of"
+              ],
+              "explain": "Thanks for doing sth 感谢做了某事；look into 表示“调查、排查”。",
+              "id": "a2-u4-l3-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "We are looking into the issue and will update you by noon.",
+              "options": [
+                "We are looking into the issue and will update you by noon.",
+                "We are looking into the issue and will update you by nine.",
+                "We are looking for the issue and will update you by noon.",
+                "We are looking into the problem and will update you at noon."
+              ],
+              "answer": 0,
+              "explain": "by noon 是“中午前”，at noon 是“正午”；look into 是“排查”，look for 是“寻找”。",
+              "id": "a2-u4-l3-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "How many users does this issue affect?",
+              "translationZh": "这个问题影响了多少用户？",
+              "hint": "H__ m___ u____ d___ t___ i____ a_____?",
+              "explain": "affect 是及物动词；疑问句借助 does，动词用原形 affect。",
+              "id": "a2-u4-l3-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "目前只有少数用户受影响，我们还在调查原因。",
+              "answer": "Only a few users are affected so far, and we are still investigating the cause.",
+              "distractors": [
+                "is",
+                "investigate",
+                "affecting"
+              ],
+              "explain": "are affected 是被动语态“受到影响”；so far 到目前为止；are still investigating 正在调查。",
+              "id": "a2-u4-l3-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "用户很着急，你想说“我理解你的感受，我正在处理”，最自然的是：",
+              "options": [
+                "I understand how you feel. I'm working on it right now.",
+                "You are right. I don't care.",
+                "Please don't use the network.",
+                "It's not my problem."
+              ],
+              "answer": 0,
+              "explain": "I understand how you feel. 表达共情；work on it 表示“处理这件事”。",
+              "id": "a2-u4-l3-e8"
+            },
+            {
+              "type": "speak",
+              "text": "Thanks for your patience. We're still investigating the issue and will update you by noon.",
+              "translationZh": "感谢你的耐心等待。我们还在排查问题，中午前会同步进展。",
+              "tip": "patience 的 /ʃ/ 要轻；We're 读成 /wɪə/；by noon 连读，句尾降调表达确定。",
+              "id": "a2-u4-l3-e9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "level": "B1",
+      "number": 5,
+      "title": "网络与基础设施",
+      "titleEn": "Network & infrastructure",
+      "focus": "路由、防火墙、云与虚拟化",
+      "description": "在真实项目语境里讨论路由交换、防火墙、VPN、云和虚拟化。",
+      "color": "#7C3AED",
+      "tint": "#F1EAFF",
+      "icon": "network",
+      "goals": [
+        "解释路由、交换与 VLAN 的基本作用",
+        "讨论防火墙策略和 VPN 接入问题",
+        "描述云资源、虚机与容器部署"
+      ],
+      "minutes": 21,
+      "lessons": [
+        {
+          "id": "b1-u5-l1",
+          "title": "路由与交换",
+          "titleEn": "Routing and switching",
+          "goal": "用英语解释路由、交换和 VLAN",
+          "minutes": 7,
+          "icon": "route",
+          "vocab": [
+            {
+              "term": "route",
+              "ipa": "/ruːt/",
+              "pos": "n.",
+              "meaning": "路由",
+              "example": "The switch is up, but the route to the gateway is missing.",
+              "exampleZh": "交换机正常，但到网关的路由缺失了。"
+            },
+            {
+              "term": "switch",
+              "ipa": "/swɪtʃ/",
+              "pos": "n.",
+              "meaning": "交换机",
+              "example": "This switch connects 48 servers on the same VLAN.",
+              "exampleZh": "这台交换机连接了同一 VLAN 内的 48 台服务器。"
+            },
+            {
+              "term": "gateway",
+              "ipa": "/ˈɡeɪtweɪ/",
+              "pos": "n.",
+              "meaning": "网关",
+              "example": "Traffic leaves the subnet through the default gateway.",
+              "exampleZh": "流量通过默认网关离开子网。"
+            },
+            {
+              "term": "VLAN",
+              "ipa": "/ˈviːlæn/",
+              "pos": "n.",
+              "meaning": "虚拟局域网",
+              "example": "Traffic between VLANs must go through the router.",
+              "exampleZh": "不同 VLAN 之间的流量必须经过路由器。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "route",
+                  "zh": "路由"
+                },
+                {
+                  "en": "switch",
+                  "zh": "交换机"
+                },
+                {
+                  "en": "gateway",
+                  "zh": "网关"
+                },
+                {
+                  "en": "VLAN",
+                  "zh": "虚拟局域网"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "b1-u5-l1-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "The traffic goes through the default ___ before it leaves the subnet.",
+              "options": [
+                "gateway",
+                "switch",
+                "VLAN",
+                "cable"
+              ],
+              "answer": 0,
+              "explain": "default gateway 是“默认网关”；before it leaves the subnet 表示“在离开子网之前”。",
+              "promptZh": "流量离开子网前会经过默认网关。",
+              "id": "b1-u5-l1-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "We need to create a new ___ to separate the guest network from the office network.",
+              "options": [
+                "VLAN",
+                "gateway",
+                "route",
+                "packet"
+              ],
+              "answer": 0,
+              "translationZh": "我们需要创建一个新的 VLAN，把访客网络和办公网络隔离开。",
+              "explain": "separate A from B 把 A 和 B 分开；VLAN 读作 /ˈviːlæn/。",
+              "audio": "We need to create a new VLAN to separate the guest network from the office network.",
+              "id": "b1-u5-l1-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "请检查路由表，看看默认网关是否正确。",
+              "answer": "Please check the routing table to see if the default gateway is correct.",
+              "distractors": [
+                "route",
+                "are",
+                "for"
+              ],
+              "explain": "routing table 是固定说法“路由表”；to see if... 表示“看看是否……”；default gateway 默认网关。",
+              "id": "b1-u5-l1-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "The switch is up, but the route to the gateway is missing.",
+              "options": [
+                "The switch is up, but the route to the gateway is missing.",
+                "The switch is down, but the route to the gateway is missing.",
+                "The switch is up, but the route to the server is missing.",
+                "The switch is up, and the route to the gateway is working."
+              ],
+              "answer": 0,
+              "explain": "听清 switch 的状态 up / down，以及 missing 前的转折 but。",
+              "id": "b1-u5-l1-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "Traffic between VLANs must go through the router.",
+              "translationZh": "不同 VLAN 之间的流量必须经过路由器。",
+              "hint": "T______ b______ V____ m___ g_ t______ t__ r_____.",
+              "explain": "between VLANs 用复数表示多个 VLAN 之间；must 后接动词原形 go。",
+              "id": "b1-u5-l1-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "这台交换机连接了同一 VLAN 内的 48 台服务器。",
+              "answer": "This switch connects 48 servers on the same VLAN.",
+              "distractors": [
+                "connect",
+                "are",
+                "at"
+              ],
+              "explain": "主语 this switch 是单数，用 connects；on the same VLAN 表示“在同一个 VLAN 内”。48 读作 forty-eight。",
+              "id": "b1-u5-l1-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事问 “Why can't the two VLANs talk to each other?” 你想说“它们之间没有路由”，最自然的是：",
+              "options": [
+                "There is no route between the two VLANs.",
+                "The two VLANs are the same switch.",
+                "There is no cable in the VLAN.",
+                "They talk to each other very well."
+              ],
+              "answer": 0,
+              "explain": "There is no route between A and B 是说明缺少路由的自然表达；talk to each other 在这里指“互相通信”。",
+              "id": "b1-u5-l1-e8"
+            },
+            {
+              "type": "speak",
+              "text": "The switch is working, but traffic can't reach the gateway because the route is missing.",
+              "translationZh": "交换机工作正常，但流量到不了网关，因为缺少路由。",
+              "tip": "重读 switch、gateway、missing；because 前稍停，because 后弱读 the route is。",
+              "id": "b1-u5-l1-e9"
+            }
+          ]
+        },
+        {
+          "id": "b1-u5-l2",
+          "title": "防火墙与 VPN",
+          "titleEn": "Firewall and VPN",
+          "goal": "讨论访问策略、端口和 VPN 连接问题",
+          "minutes": 7,
+          "icon": "shield",
+          "vocab": [
+            {
+              "term": "firewall",
+              "ipa": "/ˈfaɪəwɔːl/",
+              "pos": "n.",
+              "meaning": "防火墙",
+              "example": "The firewall policy allows HTTPS, but it blocks SSH from the internet.",
+              "exampleZh": "防火墙策略允许 HTTPS，但拦截来自互联网的 SSH。"
+            },
+            {
+              "term": "policy",
+              "ipa": "/ˈpɒləsi/",
+              "pos": "n.",
+              "meaning": "策略",
+              "example": "Our security policy only allows traffic from the office network.",
+              "exampleZh": "我们的安全策略只允许来自办公网络的流量。"
+            },
+            {
+              "term": "allow",
+              "ipa": "/əˈlaʊ/",
+              "pos": "v.",
+              "meaning": "允许；放行",
+              "example": "Please allow port 443 from this subnet.",
+              "exampleZh": "请允许来自这个子网的 443 端口流量。"
+            },
+            {
+              "term": "tunnel",
+              "ipa": "/ˈtʌnl/",
+              "pos": "n.",
+              "meaning": "隧道",
+              "example": "The VPN tunnel is up, but traffic isn't going through it.",
+              "exampleZh": "VPN 隧道已经建立，但流量没有通过它。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "firewall",
+                  "zh": "防火墙"
+                },
+                {
+                  "en": "policy",
+                  "zh": "策略"
+                },
+                {
+                  "en": "allow",
+                  "zh": "允许；放行"
+                },
+                {
+                  "en": "tunnel",
+                  "zh": "隧道"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "b1-u5-l2-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "The firewall is blocking the connection. We need to add a ___ to allow port 443.",
+              "options": [
+                "rule",
+                "tunnel",
+                "gateway",
+                "log"
+              ],
+              "answer": 0,
+              "explain": "firewall rule 防火墙规则；allow 在这里表示“放行”。",
+              "promptZh": "防火墙正在拦截这个连接，我们需要添加一条规则放行 443 端口。",
+              "id": "b1-u5-l2-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "Our security ___ only allows traffic from the office network.",
+              "options": [
+                "policy",
+                "tunnel",
+                "gateway",
+                "switch"
+              ],
+              "answer": 0,
+              "translationZh": "我们的安全策略只允许来自办公网络的流量。",
+              "explain": "security policy 安全策略；allow traffic from... 允许来自……的流量。",
+              "audio": "Our security policy only allows traffic from the office network.",
+              "id": "b1-u5-l2-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "VPN 隧道已经建立，但流量没有通过它。",
+              "answer": "The VPN tunnel is up, but traffic isn't going through it.",
+              "distractors": [
+                "go",
+                "are",
+                "of"
+              ],
+              "explain": "tunnel is up 表示隧道已建立；go through 表示“经过、通过”；isn't 后用 going。",
+              "id": "b1-u5-l2-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "The firewall policy allows HTTPS, but it blocks SSH from the internet.",
+              "options": [
+                "The firewall policy allows HTTPS, but it blocks SSH from the internet.",
+                "The firewall policy allows HTTP, but it blocks SSH from the internet.",
+                "The firewall policy allows SSH, but it blocks HTTPS from the internet.",
+                "The firewall rule allows HTTPS, but it blocks DNS from the internet."
+              ],
+              "answer": 0,
+              "explain": "HTTPS、HTTP、SSH、DNS 是听辨关键；注意 allows 和 blocks 的对象。",
+              "id": "b1-u5-l2-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "Please allow port 443 from this subnet.",
+              "translationZh": "请允许来自这个子网的 443 端口流量。",
+              "hint": "P_____ a____ p___ 443 f___ t___ s_____.",
+              "explain": "allow + 对象 + from + 来源；subnet 重音在第一音节 /ˈsʌbnet/。",
+              "id": "b1-u5-l2-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "如果我连不上 VPN，应该检查什么？",
+              "answer": "What should I check if I can't connect to the VPN?",
+              "distractors": [
+                "do",
+                "will",
+                "are"
+              ],
+              "explain": "What should I check...? 是求助时很自然的问法；if 引导条件状语从句，用一般现在时。",
+              "id": "b1-u5-l2-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事说 VPN 连不上，你怀疑是本地防火墙，最自然的是：",
+              "options": [
+                "Could you check if your local firewall is blocking the VPN client?",
+                "Your VPN is very fast.",
+                "Please turn off your computer forever.",
+                "The tunnel is a kind of cable."
+              ],
+              "answer": 0,
+              "explain": "Could you check if...? 礼貌提出排查建议；local firewall 本地防火墙；VPN client 客户端。",
+              "id": "b1-u5-l2-e8"
+            },
+            {
+              "type": "speak",
+              "text": "The firewall policy allows HTTPS, but it blocks SSH from the internet.",
+              "translationZh": "防火墙策略允许 HTTPS，但拦截来自互联网的 SSH。",
+              "tip": "HTTPS 读字母 H-T-T-P-S，SSH 读 S-S-H；but 后重读 blocks，对比更鲜明。",
+              "id": "b1-u5-l2-e9"
+            }
+          ]
+        },
+        {
+          "id": "b1-u5-l3",
+          "title": "云与虚拟化",
+          "titleEn": "Cloud and virtualization",
+          "goal": "描述虚机、容器与云资源部署",
+          "minutes": 7,
+          "icon": "cloud",
+          "vocab": [
+            {
+              "term": "instance",
+              "ipa": "/ˈɪnstəns/",
+              "pos": "n.",
+              "meaning": "实例",
+              "example": "The new container is running on the same instance as the API.",
+              "exampleZh": "新容器和 API 运行在同一个实例上。"
+            },
+            {
+              "term": "deploy",
+              "ipa": "/dɪˈplɔɪ/",
+              "pos": "v.",
+              "meaning": "部署",
+              "example": "We deployed the application to three instances.",
+              "exampleZh": "我们把应用部署到了三个实例上。"
+            },
+            {
+              "term": "container",
+              "ipa": "/kənˈteɪnə(r)/",
+              "pos": "n.",
+              "meaning": "容器",
+              "example": "A container is lighter than a virtual machine.",
+              "exampleZh": "容器比虚拟机更轻量。"
+            },
+            {
+              "term": "scale",
+              "ipa": "/skeɪl/",
+              "pos": "v.",
+              "meaning": "扩展规模",
+              "example": "Can we scale this instance automatically based on traffic?",
+              "exampleZh": "我们能根据流量自动扩展这个实例吗？"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "instance",
+                  "zh": "实例"
+                },
+                {
+                  "en": "deploy",
+                  "zh": "部署"
+                },
+                {
+                  "en": "container",
+                  "zh": "容器"
+                },
+                {
+                  "en": "scale",
+                  "zh": "扩展规模"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "b1-u5-l3-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "We plan to ___ the new version to production tomorrow.",
+              "options": [
+                "deploy",
+                "deploys",
+                "deploying",
+                "deployment"
+              ],
+              "answer": 0,
+              "explain": "plan to do sth 计划做某事；deploy A to B 把 A 部署到 B。",
+              "promptZh": "我们计划明天把新版本部署到生产环境。",
+              "id": "b1-u5-l3-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "Each ___ runs its own operating system on the hypervisor.",
+              "options": [
+                "virtual machine",
+                "container",
+                "bucket",
+                "domain"
+              ],
+              "answer": 0,
+              "translationZh": "每台虚拟机都在宿主机上运行自己的操作系统。",
+              "explain": "虚拟机的英文是 virtual machine；its own 表示“自己的”。",
+              "audio": "Each virtual machine runs its own operating system on the hypervisor.",
+              "id": "b1-u5-l3-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我们可以根据流量自动扩展这个实例吗？",
+              "answer": "Can we scale this instance automatically based on traffic?",
+              "distractors": [
+                "scaling",
+                "are",
+                "of"
+              ],
+              "explain": "scale 作动词表示“扩展规模”；based on 表示“基于”；traffic 不可数。情态动词 Can 后用原形。",
+              "id": "b1-u5-l3-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "The new container is running on the same instance as the API.",
+              "options": [
+                "The new container is running on the same instance as the API.",
+                "The new container is running on a different instance from the API.",
+                "The new instance is running on the same container as the API.",
+                "The new container is running on the same instance as the DNS."
+              ],
+              "answer": 0,
+              "explain": "辨音重点：same / different，container / instance，以及 API / DNS。",
+              "id": "b1-u5-l3-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "We deployed the application to three instances.",
+              "translationZh": "我们把应用部署到了三个实例上。",
+              "hint": "W_ d_______ t__ a__________ t_ t____ i________.",
+              "explain": "deploy 的过去式是 deployed；to three instances 表示“到三个实例”。",
+              "id": "b1-u5-l3-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "先把应用放进容器，再部署到测试环境。",
+              "answer": "Put the app in a container first, then deploy it to the test environment.",
+              "distractors": [
+                "on",
+                "deploying",
+                "are"
+              ],
+              "explain": "put A in a container 把 A 放进容器；first, then 体现步骤顺序；environment 重音在 vi。",
+              "id": "b1-u5-l3-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事问 “Should we use a VM or a container for this small service?” 你倾向容器，最自然的是：",
+              "options": [
+                "A container is lighter, so I'd go with that for this small service.",
+                "A VM is a kind of container.",
+                "Containers are always more expensive.",
+                "I'd go with a VM because containers don't exist."
+              ],
+              "answer": 0,
+              "explain": "I'd go with... 是表达倾向的常用说法；lighter 表示“更轻量”。",
+              "id": "b1-u5-l3-e8"
+            },
+            {
+              "type": "speak",
+              "text": "We'll deploy the new version as a container and scale it if traffic increases.",
+              "translationZh": "我们会把新版本以容器方式部署，并在流量增长时扩展。",
+              "tip": "We'll 读 /wɪl/；deploy 重读第二音节；if traffic increases 连读自然，重读 increases。",
+              "id": "b1-u5-l3-e9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "level": "B1",
+      "number": 6,
+      "title": "职场协作",
+      "titleEn": "Teamwork & communication",
+      "focus": "站会、邮件与会议",
+      "description": "在站会、邮件和会议里把进度、阻塞和需求讲清楚，让协作更顺畅。",
+      "color": "#E1486B",
+      "tint": "#FDE9EF",
+      "icon": "users",
+      "goals": [
+        "在站会上同步进展、计划与阻塞",
+        "写出清晰得体的邮件和即时消息",
+        "在会议中提出观点、澄清需求并推动结论"
+      ],
+      "minutes": 21,
+      "lessons": [
+        {
+          "id": "b1-u6-l1",
+          "title": "站会与进度",
+          "titleEn": "Daily stand-up",
+          "goal": "用英语同步进展、计划和阻塞",
+          "minutes": 7,
+          "icon": "message",
+          "vocab": [
+            {
+              "term": "progress",
+              "ipa": "/ˈprəʊɡres/",
+              "pos": "n.",
+              "meaning": "进展",
+              "example": "I'll share my progress in the stand-up.",
+              "exampleZh": "我会在站会上同步我的进展。"
+            },
+            {
+              "term": "blocker",
+              "ipa": "/ˈblɒkə(r)/",
+              "pos": "n.",
+              "meaning": "阻塞项",
+              "example": "I don't have any blockers today.",
+              "exampleZh": "我今天没有阻塞项。"
+            },
+            {
+              "term": "focus",
+              "ipa": "/ˈfəʊkəs/",
+              "pos": "v.",
+              "meaning": "专注于",
+              "example": "Today I'm focusing on the VPN issue.",
+              "exampleZh": "今天我在专注处理 VPN 问题。"
+            },
+            {
+              "term": "sync",
+              "ipa": "/sɪŋk/",
+              "pos": "n.",
+              "meaning": "同步沟通",
+              "example": "Let's have a quick sync this afternoon.",
+              "exampleZh": "我们今天下午快速同步一下吧。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "progress",
+                  "zh": "进展"
+                },
+                {
+                  "en": "blocker",
+                  "zh": "阻塞项"
+                },
+                {
+                  "en": "focus",
+                  "zh": "专注于"
+                },
+                {
+                  "en": "sync",
+                  "zh": "同步沟通"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "b1-u6-l1-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "My main ___ today is the migration script.",
+              "options": [
+                "focus",
+                "progress",
+                "blocker",
+                "sync"
+              ],
+              "answer": 0,
+              "explain": "main focus 表示“主要关注点/重点”；migration script 迁移脚本。",
+              "promptZh": "我今天的主要任务是迁移脚本。",
+              "id": "b1-u6-l1-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "I have no ___, so I can take the next task after this one.",
+              "options": [
+                "blockers",
+                "progress",
+                "stand-ups",
+                "syncs"
+              ],
+              "answer": 0,
+              "translationZh": "我没有阻塞项，所以做完这个可以接下一个任务。",
+              "explain": "blocker 常用复数 blockers；take the next task 接下下一个任务。",
+              "audio": "I have no blockers, so I can take the next task after this one.",
+              "id": "b1-u6-l1-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "昨天我检查了日志，今天准备部署新版本。",
+              "answer": "Yesterday I checked the logs, and today I'm going to deploy the new version.",
+              "distractors": [
+                "check",
+                "are",
+                "was"
+              ],
+              "explain": "用一般过去时说昨天，用 be going to 说今天的计划；check 的过去式是 checked。",
+              "id": "b1-u6-l1-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "I finished the firewall rules yesterday, and today I'm working on the VPN issue.",
+              "options": [
+                "I finished the firewall rules yesterday, and today I'm working on the VPN issue.",
+                "I finished the firewall rules yesterday, and today I'm working on the VLAN issue.",
+                "I finished the VPN rules yesterday, and today I'm working on the firewall issue.",
+                "I finished the firewall rules today, and tomorrow I'm working on the VPN issue."
+              ],
+              "answer": 0,
+              "explain": "关键词是 firewall rules 和 VPN issue；时间 yesterday / today 别听反。",
+              "id": "b1-u6-l1-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "I'm blocked on the API access.",
+              "translationZh": "我被 API 访问权限卡住了。",
+              "hint": "I'_ b______ o_ t__ A__ a_____.",
+              "explain": "be blocked on sth 表示“被某事卡住”；access 不可数。",
+              "id": "b1-u6-l1-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我今天下午需要和网络团队同步一下。",
+              "answer": "I need to sync with the network team this afternoon.",
+              "distractors": [
+                "for",
+                "are",
+                "syncing"
+              ],
+              "explain": "sync with + 团队 表示“和……同步”；need to do sth；this afternoon 今天下午。",
+              "id": "b1-u6-l1-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "站会上轮到你发言，你想说“昨天我完成了配置检查，今天继续处理 VPN 问题，目前没有阻塞”，最自然的是：",
+              "options": [
+                "Yesterday I finished the config check. Today I'll continue with the VPN issue. I don't have any blockers.",
+                "Yesterday I will finish the config check. Today I continued the VPN issue. No blockers tomorrow.",
+                "I like VPN issues and config checks.",
+                "My blocker finished the config check yesterday."
+              ],
+              "answer": 0,
+              "explain": "站会常用结构：Yesterday I... / Today I'll... / I don't have any blockers. 时间与动作要对应。",
+              "id": "b1-u6-l1-e8"
+            },
+            {
+              "type": "speak",
+              "text": "Yesterday I finished the firewall rules. Today I'm working on the VPN issue, and I'm blocked on API access.",
+              "translationZh": "昨天我完成了防火墙规则，今天在处理 VPN 问题，目前被 API 访问权限卡住了。",
+              "tip": "三句话之间稍作停顿；重读 finished、working、blocked，让进展和阻塞一目了然。",
+              "id": "b1-u6-l1-e9"
+            }
+          ]
+        },
+        {
+          "id": "b1-u6-l2",
+          "title": "邮件与即时消息",
+          "titleEn": "Clear and polite",
+          "goal": "写出清晰、礼貌、得体的英文邮件和消息",
+          "minutes": 7,
+          "icon": "mail",
+          "vocab": [
+            {
+              "term": "subject",
+              "ipa": "/ˈsʌbdʒɪkt/",
+              "pos": "n.",
+              "meaning": "主题",
+              "example": "Please put the project name in the subject line.",
+              "exampleZh": "请在邮件主题里写上项目名称。"
+            },
+            {
+              "term": "attach",
+              "ipa": "/əˈtætʃ/",
+              "pos": "v.",
+              "meaning": "附上",
+              "example": "I've attached the report to this email.",
+              "exampleZh": "我把报告附在这封邮件里了。"
+            },
+            {
+              "term": "confirm",
+              "ipa": "/kənˈfɜːm/",
+              "pos": "v.",
+              "meaning": "确认",
+              "example": "Could you confirm the meeting time?",
+              "exampleZh": "你能确认一下会议时间吗？"
+            },
+            {
+              "term": "appreciate",
+              "ipa": "/əˈpriːʃieɪt/",
+              "pos": "v.",
+              "meaning": "感激；感谢",
+              "example": "I really appreciate your help.",
+              "exampleZh": "非常感谢你的帮助。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "subject",
+                  "zh": "主题"
+                },
+                {
+                  "en": "attach",
+                  "zh": "附上"
+                },
+                {
+                  "en": "confirm",
+                  "zh": "确认"
+                },
+                {
+                  "en": "appreciate",
+                  "zh": "感激；感谢"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "b1-u6-l2-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "Please find the report ___ to this email.",
+              "options": [
+                "attached",
+                "attach",
+                "attaching",
+                "attachment"
+              ],
+              "answer": 0,
+              "explain": "attached to this email 作后置定语，是邮件里的高频表达。",
+              "promptZh": "报告已附在本邮件中，请查收。",
+              "id": "b1-u6-l2-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "Could you ___ the meeting time for Thursday?",
+              "options": [
+                "confirm",
+                "confirming",
+                "confirms",
+                "confirmation"
+              ],
+              "answer": 0,
+              "translationZh": "你能确认一下周四的会议时间吗？",
+              "explain": "Could you + 动词原形，用于礼貌请求；for Thursday 表示“周四的”。",
+              "audio": "Could you confirm the meeting time for Thursday?",
+              "id": "b1-u6-l2-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "感谢你快速回复。我会在周五前把报告发给你。",
+              "answer": "Thanks for your quick reply. I'll send you the report by Friday.",
+              "distractors": [
+                "to",
+                "are",
+                "in"
+              ],
+              "explain": "Thanks for + 名词；quick reply 快速回复；by Friday 表示“周五前”。reply 在这里是名词，不需要 to。",
+              "id": "b1-u6-l2-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "Please find the updated configuration attached to this email.",
+              "options": [
+                "Please find the updated configuration attached to this email.",
+                "Please find the updated configuration attached to this report.",
+                "Please find the old configuration attached to this email.",
+                "Please send the updated configuration to this email."
+              ],
+              "answer": 0,
+              "explain": "听清 attached / send，configuration 前的 updated / old，以及 email / report。",
+              "id": "b1-u6-l2-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "Could you confirm the meeting time?",
+              "translationZh": "你能确认一下会议时间吗？",
+              "hint": "C____ y__ c______ t__ m______ t___?",
+              "explain": "confirm 重音在第二音节 /kənˈfɜːm/；meeting time 连读。",
+              "id": "b1-u6-l2-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "如果方便的话，请今天下班前回复我。",
+              "answer": "Please get back to me by the end of the day if you can.",
+              "distractors": [
+                "in",
+                "on",
+                "getting"
+              ],
+              "explain": "get back to sb 表示“回复某人”；by the end of the day 表示“今天下班前”；if you can 如果方便的话。",
+              "id": "b1-u6-l2-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事帮你解决了一个问题，你想在消息里礼貌收尾，最自然的是：",
+              "options": [
+                "Thanks a lot for your help. I really appreciate it.",
+                "Give me the report now.",
+                "You must help me next time.",
+                "I appreciate you are help."
+              ],
+              "answer": 0,
+              "explain": "I really appreciate it. 是自然、得体的感谢表达；appreciate 后接名词或 it。",
+              "id": "b1-u6-l2-e8"
+            },
+            {
+              "type": "speak",
+              "text": "Thanks for your quick reply. Please find the updated report attached to this email.",
+              "translationZh": "感谢你的快速回复。更新后的报告已附在本邮件中，请查收。",
+              "tip": "reply 的 /rɪˈplaɪ/ 双元音要饱满；attached to this email 连读时重读 attached 和 email。",
+              "id": "b1-u6-l2-e9"
+            }
+          ]
+        },
+        {
+          "id": "b1-u6-l3",
+          "title": "会议与需求",
+          "titleEn": "In the meeting",
+          "goal": "在会议中提问、澄清需求并表达观点",
+          "minutes": 7,
+          "icon": "presentation",
+          "vocab": [
+            {
+              "term": "agenda",
+              "ipa": "/əˈdʒendə/",
+              "pos": "n.",
+              "meaning": "议程",
+              "example": "Let's go through the agenda first.",
+              "exampleZh": "我们先过一遍议程吧。"
+            },
+            {
+              "term": "requirement",
+              "ipa": "/rɪˈkwaɪəmənt/",
+              "pos": "n.",
+              "meaning": "需求",
+              "example": "Could we clarify the requirements before we discuss the timeline?",
+              "exampleZh": "我们能不能先明确需求，再讨论时间线？"
+            },
+            {
+              "term": "clarify",
+              "ipa": "/ˈklærəfaɪ/",
+              "pos": "v.",
+              "meaning": "澄清；明确",
+              "example": "Could you clarify what you mean by high availability?",
+              "exampleZh": "你能澄清一下“高可用”具体指什么吗？"
+            },
+            {
+              "term": "concern",
+              "ipa": "/kənˈsɜːn/",
+              "pos": "n.",
+              "meaning": "顾虑；担忧",
+              "example": "I have a concern about the timeline.",
+              "exampleZh": "我对时间线有顾虑。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "agenda",
+                  "zh": "议程"
+                },
+                {
+                  "en": "requirement",
+                  "zh": "需求"
+                },
+                {
+                  "en": "clarify",
+                  "zh": "澄清；明确"
+                },
+                {
+                  "en": "concern",
+                  "zh": "顾虑；担忧"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "b1-u6-l3-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "Let's go through the ___ first, and then discuss the budget.",
+              "options": [
+                "agenda",
+                "requirement",
+                "concern",
+                "deadline"
+              ],
+              "answer": 0,
+              "explain": "go through the agenda 表示“逐项过议程”；first... then... 体现顺序。",
+              "promptZh": "我们先过一遍议程，再讨论预算。",
+              "id": "b1-u6-l3-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "Could you ___ what you mean by “high availability”?",
+              "options": [
+                "clarify",
+                "clarifying",
+                "clarifies",
+                "clarity"
+              ],
+              "answer": 0,
+              "translationZh": "你能澄清一下“高可用”具体指什么吗？",
+              "explain": "clarify 是动词“澄清”；Could you 后接动词原形；what you mean by... 表示“你说的……是什么意思”。",
+              "audio": "Could you clarify what you mean by high availability?",
+              "id": "b1-u6-l3-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我理解这个需求，但我担心时间线太紧。",
+              "answer": "I understand the requirement, but I'm concerned about the timeline.",
+              "distractors": [
+                "concern",
+                "are",
+                "for"
+              ],
+              "explain": "be concerned about 表示“担心”；timeline 时间线、进度安排；but 连接转折。",
+              "id": "b1-u6-l3-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "Before we make a decision, I'd like to clarify one requirement.",
+              "options": [
+                "Before we make a decision, I'd like to clarify one requirement.",
+                "Before we make a decision, I'd like to confirm one requirement.",
+                "Before we make a plan, I'd like to clarify one requirement.",
+                "After we make a decision, I'd like to clarify one requirement."
+              ],
+              "answer": 0,
+              "explain": "辨音重点：clarify / confirm、decision / plan、before / after。",
+              "id": "b1-u6-l3-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "I have a concern about the timeline.",
+              "translationZh": "我对时间线有顾虑。",
+              "hint": "I h___ a c______ a____ t__ t_______.",
+              "explain": "have a concern about sth 对某事有顾虑；concern 重音在第二音节。",
+              "id": "b1-u6-l3-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我们能不能先明确一下验收标准？",
+              "answer": "Could we clarify the acceptance criteria first?",
+              "distractors": [
+                "clarifying",
+                "are",
+                "to"
+              ],
+              "explain": "acceptance criteria 验收标准；Could we + 动词原形，用于礼貌提议；first 放句尾表示“先”。",
+              "id": "b1-u6-l3-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "会上有人提出一个你不太赞同的方案，你想礼貌地表达顾虑，最自然的是：",
+              "options": [
+                "I see your point, but I have some concerns about the cost.",
+                "You are completely wrong.",
+                "That's a terrible idea.",
+                "I don't care about the cost."
+              ],
+              "answer": 0,
+              "explain": "I see your point, but... 先认可再表达不同意见，既礼貌又清晰；concerns about 对……的顾虑。",
+              "id": "b1-u6-l3-e8"
+            },
+            {
+              "type": "speak",
+              "text": "That's a good point. Could we clarify the requirements before we discuss the timeline?",
+              "translationZh": "这一点提得好。我们能不能先明确需求，再讨论时间线？",
+              "tip": "That's a 连读成 /ˈðætsə/；重读 good、clarify、requirements、timeline，句尾用升调更礼貌。",
+              "id": "b1-u6-l3-e9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "level": "B2",
+      "number": 7,
+      "title": "进阶技术沟通",
+      "titleEn": "Advanced engineering comms",
+      "focus": "上线、复盘与架构评审",
+      "description": "用专业、准确的英语处理变更上线、事故复盘和技术方案评审。",
+      "color": "#EA580C",
+      "tint": "#FFEDE3",
+      "icon": "rocket",
+      "goals": [
+        "清晰说明变更内容、影响范围和回滚方案",
+        "在故障复盘中客观描述时间线与根因",
+        "在架构评审中陈述权衡、风险与建议"
+      ],
+      "minutes": 21,
+      "lessons": [
+        {
+          "id": "b2-u7-l1",
+          "title": "变更与上线",
+          "titleEn": "Ship it safely",
+          "goal": "说明变更计划、影响范围与回滚方案",
+          "minutes": 7,
+          "icon": "rocket",
+          "vocab": [
+            {
+              "term": "rollout",
+              "ipa": "/ˈrəʊlaʊt/",
+              "pos": "n.",
+              "meaning": "灰度发布；上线",
+              "example": "We'll do a gradual rollout to 10% of traffic.",
+              "exampleZh": "我们会先向 10% 的流量做灰度发布。"
+            },
+            {
+              "term": "rollback",
+              "ipa": "/ˈrəʊlbæk/",
+              "pos": "n.",
+              "meaning": "回滚",
+              "example": "We will trigger an immediate rollback if the error rate rises.",
+              "exampleZh": "如果错误率上升，我们会立即触发回滚。"
+            },
+            {
+              "term": "impact",
+              "ipa": "/ˈɪmpækt/",
+              "pos": "n.",
+              "meaning": "影响",
+              "example": "This change has no impact on existing users.",
+              "exampleZh": "本次变更对现有用户没有影响。"
+            },
+            {
+              "term": "maintenance",
+              "ipa": "/ˈmeɪntənəns/",
+              "pos": "n.",
+              "meaning": "维护",
+              "example": "The maintenance window starts at midnight.",
+              "exampleZh": "维护窗口从午夜开始。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "rollout",
+                  "zh": "灰度发布；上线"
+                },
+                {
+                  "en": "rollback",
+                  "zh": "回滚"
+                },
+                {
+                  "en": "impact",
+                  "zh": "影响"
+                },
+                {
+                  "en": "maintenance",
+                  "zh": "维护"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "b2-u7-l1-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "We'll do a gradual ___ to 10% of traffic before rolling out to everyone.",
+              "options": [
+                "rollout",
+                "rollback",
+                "maintenance",
+                "impact"
+              ],
+              "answer": 0,
+              "explain": "gradual rollout 表示“渐进式/灰度发布”；roll out 是动词短语，rollout 是名词。",
+              "promptZh": "我们会先向 10% 的流量灰度发布，再全量上线。",
+              "id": "b2-u7-l1-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "If the error rate goes above 1%, we will trigger an immediate ___.",
+              "options": [
+                "rollback",
+                "rollout",
+                "impact",
+                "update"
+              ],
+              "answer": 0,
+              "translationZh": "如果错误率超过 1%，我们会立即触发回滚。",
+              "explain": "trigger a rollback 触发回滚；immediate 以元音音素开头，用 an；if 条件句主将从现。",
+              "audio": "If the error rate goes above one percent, we will trigger an immediate rollback.",
+              "id": "b2-u7-l1-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "本次变更对现有用户没有影响。",
+              "answer": "This change has no impact on existing users.",
+              "distractors": [
+                "affect",
+                "are",
+                "for"
+              ],
+              "explain": "have no impact on 表示“对……没有影响”；impact 在这里是名词，用 has；affect 是动词，不能作 have 的宾语。",
+              "id": "b2-u7-l1-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "The maintenance window starts at midnight and should last about thirty minutes.",
+              "options": [
+                "The maintenance window starts at midnight and should last about thirty minutes.",
+                "The maintenance window starts at midday and should last about thirty minutes.",
+                "The maintenance window starts at midnight and should last about thirteen minutes.",
+                "The rollout window starts at midnight and should last about thirty minutes."
+              ],
+              "answer": 0,
+              "explain": "辨音重点：midnight 午夜 / midday 正午；thirty 三十 / thirteen 十三；maintenance / rollout。",
+              "id": "b2-u7-l1-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "We will roll back if the error rate increases.",
+              "translationZh": "如果错误率上升，我们就会回滚。",
+              "hint": "W_ w___ r___ b___ i_ t__ e____ r___ i________.",
+              "explain": "roll back 是动词短语，名词是 rollback；if 条件句用一般现在时表将来。",
+              "id": "b2-u7-l1-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "上线前请确认回滚方案已经准备好。",
+              "answer": "Please make sure the rollback plan is ready before the rollout.",
+              "distractors": [
+                "rolled",
+                "are",
+                "at"
+              ],
+              "explain": "make sure + 从句 表示“确认……”；rollback plan 回滚方案；before the rollout 在上线前。",
+              "id": "b2-u7-l1-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "你在变更评审中介绍上线计划，最专业、清晰的开场是：",
+              "options": [
+                "This change updates the DNS records for the API. It affects about 5% of traffic, and we can roll back in under two minutes.",
+                "We will change something. It is very good. Don't worry.",
+                "The DNS is a system and we like it.",
+                "Maybe it works, maybe it doesn't. Let's try."
+              ],
+              "answer": 0,
+              "explain": "变更说明三要素：改什么、影响谁、怎么回滚。第一项信息完整、可验证。",
+              "id": "b2-u7-l1-e8"
+            },
+            {
+              "type": "speak",
+              "text": "We'll roll out the change to 10% of traffic first, and roll back within two minutes if the error rate increases.",
+              "translationZh": "我们会先把变更灰度到 10% 的流量；如果错误率上升，会在两分钟内回滚。",
+              "tip": "重读 10%、first、two minutes；if 前稍作停顿，roll back 连读，整句保持沉稳、确定。",
+              "id": "b2-u7-l1-e9"
+            }
+          ]
+        },
+        {
+          "id": "b2-u7-l2",
+          "title": "故障复盘",
+          "titleEn": "Blameless postmortem",
+          "goal": "客观描述故障时间线、根因与改进项",
+          "minutes": 7,
+          "icon": "search",
+          "vocab": [
+            {
+              "term": "incident",
+              "ipa": "/ˈɪnsɪdənt/",
+              "pos": "n.",
+              "meaning": "故障事件",
+              "example": "The incident lasted 25 minutes and affected around 300 users.",
+              "exampleZh": "这次故障持续了 25 分钟，影响了大约 300 名用户。"
+            },
+            {
+              "term": "root cause",
+              "ipa": "/ˌruːt ˈkɔːz/",
+              "pos": "n.",
+              "meaning": "根本原因",
+              "example": "The root cause was a missing DNS record.",
+              "exampleZh": "根本原因是一条缺失的 DNS 记录。"
+            },
+            {
+              "term": "mitigate",
+              "ipa": "/ˈmɪtɪɡeɪt/",
+              "pos": "v.",
+              "meaning": "缓解；减轻",
+              "example": "We mitigated the impact by routing traffic to the backup region.",
+              "exampleZh": "我们把流量切到备用区域，缓解了影响。"
+            },
+            {
+              "term": "action item",
+              "ipa": "/ˈækʃn ˈaɪtəm/",
+              "pos": "n.",
+              "meaning": "行动项",
+              "example": "We have added an action item to prevent similar issues.",
+              "exampleZh": "我们新增了一项行动项，防止类似问题再次发生。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "incident",
+                  "zh": "故障事件"
+                },
+                {
+                  "en": "root cause",
+                  "zh": "根本原因"
+                },
+                {
+                  "en": "mitigate",
+                  "zh": "缓解；减轻"
+                },
+                {
+                  "en": "action item",
+                  "zh": "行动项"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "b2-u7-l2-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "The ___: a misconfigured firewall rule blocked traffic between the two subnets.",
+              "options": [
+                "root cause",
+                "action item",
+                "maintenance window",
+                "rollout"
+              ],
+              "answer": 0,
+              "explain": "root cause 根本原因；misconfigured 配置错误的；block traffic 阻断流量。",
+              "promptZh": "根本原因：一条配置错误的防火墙规则阻断了两个子网之间的流量。",
+              "id": "b2-u7-l2-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "We ___ the impact by routing traffic to the backup region within ten minutes.",
+              "options": [
+                "mitigated",
+                "mitigate",
+                "mitigating",
+                "mitigation"
+              ],
+              "answer": 0,
+              "translationZh": "我们在十分钟内把流量切到备用区域，缓解了影响。",
+              "explain": "by doing sth 表示“通过做某事”；within ten minutes 十分钟内；描述已发生的事用过去式。",
+              "audio": "We mitigated the impact by routing traffic to the backup region within ten minutes.",
+              "id": "b2-u7-l2-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "这次故障持续了 25 分钟，影响了大约 300 名用户。",
+              "answer": "The incident lasted 25 minutes and affected around 300 users.",
+              "distractors": [
+                "last",
+                "are",
+                "affecting"
+              ],
+              "explain": "incident 指故障事件；last 作动词“持续”，过去式 lasted；affect 动词“影响”，过去式 affected。25 读 twenty-five，300 读 three hundred。",
+              "id": "b2-u7-l2-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "The incident was caused by a certificate that expired at midnight.",
+              "options": [
+                "The incident was caused by a certificate that expired at midnight.",
+                "The incident was caused by a certificate that expired at midday.",
+                "The incident was caused by a configuration that expired at midnight.",
+                "The incident happened because a certificate was renewed at midnight."
+              ],
+              "answer": 0,
+              "explain": "be caused by 由……引起；certificate 证书；expired 过期；midnight / midday 要分清。",
+              "id": "b2-u7-l2-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "The root cause was a missing DNS record.",
+              "translationZh": "根本原因是一条缺失的 DNS 记录。",
+              "hint": "T__ r___ c____ w__ a m______ D__ r_____.",
+              "explain": "missing 缺失的；root cause 根本原因；DNS 读字母 D-N-S，record 重音在第一音节。",
+              "id": "b2-u7-l2-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我们已经新增了一项行动项，用来防止类似问题再次发生。",
+              "answer": "We have added an action item to prevent similar issues from happening again.",
+              "distractors": [
+                "preventing",
+                "are",
+                "for"
+              ],
+              "explain": "prevent A from doing sth 防止 A 做某事；similar issues 类似问题；现在完成时 have added 表示已完成并影响现在。",
+              "id": "b2-u7-l2-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "复盘会上，你想解释“监控没有及时发现”，同时避免指责个人，最自然的是：",
+              "options": [
+                "Our monitoring didn't catch the issue quickly enough, so we're adding an alert on certificate expiry.",
+                "The ops engineer forgot everything. It's his fault.",
+                "Monitoring is useless and we should remove it.",
+                "We didn't have a problem at all."
+              ],
+              "answer": 0,
+              "explain": "无责复盘（blameless postmortem）聚焦系统和流程，而不是指责个人。第一项同时给出了改进措施。",
+              "id": "b2-u7-l2-e8"
+            },
+            {
+              "type": "speak",
+              "text": "The incident lasted 25 minutes. The root cause was an expired certificate, and we've added an alert to prevent it from happening again.",
+              "translationZh": "故障持续了 25 分钟，根本原因是证书过期。我们已经新增了告警，防止再次发生。",
+              "tip": "重读 lasted、expired certificate、alert；prevent it from happening 连读成 /prɪˈvent ɪt frəm ˈhæpənɪŋ/。",
+              "id": "b2-u7-l2-e9"
+            }
+          ]
+        },
+        {
+          "id": "b2-u7-l3",
+          "title": "架构评审",
+          "titleEn": "Design review",
+          "goal": "陈述方案权衡、风险与建议",
+          "minutes": 7,
+          "icon": "layers",
+          "vocab": [
+            {
+              "term": "trade-off",
+              "ipa": "/ˈtreɪd ɒf/",
+              "pos": "n.",
+              "meaning": "权衡；取舍",
+              "example": "The trade-off is higher latency.",
+              "exampleZh": "代价是更高的延迟。"
+            },
+            {
+              "term": "latency",
+              "ipa": "/ˈleɪtənsi/",
+              "pos": "n.",
+              "meaning": "延迟",
+              "example": "The trade-off is higher latency.",
+              "exampleZh": "代价是更高的延迟。"
+            },
+            {
+              "term": "single point of failure",
+              "ipa": "/ˌsɪŋɡl pɔɪnt əv ˈfeɪljə(r)/",
+              "pos": "n.",
+              "meaning": "单点故障",
+              "example": "Adding a second database replica removes the single point of failure.",
+              "exampleZh": "增加一个数据库副本可以消除单点故障。"
+            },
+            {
+              "term": "resilient",
+              "ipa": "/rɪˈzɪliənt/",
+              "pos": "adj.",
+              "meaning": "有韧性的；可恢复的",
+              "example": "The proposal is more resilient, but it adds about 20 milliseconds of latency.",
+              "exampleZh": "这个方案更有韧性，但会增加约 20 毫秒的延迟。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "trade-off",
+                  "zh": "权衡；取舍"
+                },
+                {
+                  "en": "latency",
+                  "zh": "延迟"
+                },
+                {
+                  "en": "single point of failure",
+                  "zh": "单点故障"
+                },
+                {
+                  "en": "resilient",
+                  "zh": "有韧性的；可恢复的"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "b2-u7-l3-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "This design reduces cost, but the ___ is higher latency.",
+              "options": [
+                "trade-off",
+                "rollback",
+                "incident",
+                "requirement"
+              ],
+              "answer": 0,
+              "explain": "trade-off 表示“权衡、代价”；the trade-off is... 是说明取舍的常用句式。",
+              "promptZh": "这个设计降低了成本，但代价是更高的延迟。",
+              "id": "b2-u7-l3-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "Adding a second database replica removes the ___.",
+              "options": [
+                "single point of failure",
+                "trade-off",
+                "maintenance window",
+                "action item"
+              ],
+              "answer": 0,
+              "translationZh": "增加一个数据库副本可以消除单点故障。",
+              "explain": "replica 副本；remove 消除；single point of failure 单点故障。",
+              "audio": "Adding a second database replica removes the single point of failure.",
+              "id": "b2-u7-l3-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我们建议把缓存放在应用前面，以降低延迟。",
+              "answer": "We recommend putting a cache in front of the application to reduce latency.",
+              "distractors": [
+                "put",
+                "are",
+                "for"
+              ],
+              "explain": "recommend doing sth 建议做某事；in front of 在……前面；to reduce latency 为了降低延迟。",
+              "id": "b2-u7-l3-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "The proposal is more resilient, but it adds about 20 milliseconds of latency.",
+              "options": [
+                "The proposal is more resilient, but it adds about 20 milliseconds of latency.",
+                "The proposal is more resilient, but it adds about 12 milliseconds of latency.",
+                "The proposal is less resilient, but it adds about 20 milliseconds of latency.",
+                "The proposal is more resilient, and it reduces latency by about 20 milliseconds."
+              ],
+              "answer": 0,
+              "explain": "辨音重点：twenty / twelve、adds / reduces、more / less；resilient 重音在 sil。",
+              "id": "b2-u7-l3-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "The trade-off is higher latency.",
+              "translationZh": "代价是更高的延迟。",
+              "hint": "T__ t____-___ i_ h_____ l______.",
+              "explain": "trade-off 重音在后；latency 的 /tən/ 轻读，重音在第一音节。",
+              "id": "b2-u7-l3-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "如果这个组件挂了，整个系统还能正常工作吗？",
+              "answer": "If this component goes down, will the rest of the system keep working?",
+              "distractors": [
+                "go",
+                "does",
+                "for"
+              ],
+              "explain": "go down 表示服务宕机；主语 this component 单数，用 goes；the rest of 表示“其余的”；keep working 继续工作。",
+              "id": "b2-u7-l3-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "评审时你想礼貌地指出方案的风险，最自然的是：",
+              "options": [
+                "I like the direction, but I'm worried about the single point of failure here. Could we add a replica?",
+                "This design is stupid. Start again.",
+                "I don't understand anything, but it's fine.",
+                "There is no risk at all. Let's ship it."
+              ],
+              "answer": 0,
+              "explain": "先肯定方向，再具体指出风险并提出可执行建议，是专业评审的常用结构。",
+              "id": "b2-u7-l3-e8"
+            },
+            {
+              "type": "speak",
+              "text": "The trade-off is higher latency, but the system becomes more resilient because we remove the single point of failure.",
+              "translationZh": "代价是延迟会高一些，但系统会更有韧性，因为我们消除了单点故障。",
+              "tip": "重读 trade-off、higher latency、more resilient、single point of failure；because 前稍停，让因果更清晰。",
+              "id": "b2-u7-l3-e9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "level": "B2",
+      "number": 8,
+      "title": "影响力与职业发展",
+      "titleEn": "Influence & growth",
+      "focus": "演讲、谈判与面试",
+      "description": "用英语做技术分享、处理分歧、参与谈判，并在面试中讲好自己的价值。",
+      "color": "#4F46E5",
+      "tint": "#ECEAFE",
+      "icon": "star",
+      "goals": [
+        "用清晰的结构做技术分享并回答提问",
+        "在分歧和谈判中保持专业并推动共识",
+        "在英文面试中讲好故事与职业规划"
+      ],
+      "minutes": 21,
+      "lessons": [
+        {
+          "id": "b2-u8-l1",
+          "title": "技术演讲",
+          "titleEn": "Present like an engineer",
+          "goal": "组织技术分享、衔接内容并应对提问",
+          "minutes": 7,
+          "icon": "presentation",
+          "vocab": [
+            {
+              "term": "takeaway",
+              "ipa": "/ˈteɪkəweɪ/",
+              "pos": "n.",
+              "meaning": "要点；收获",
+              "example": "Let's look at the key takeaway from this experiment.",
+              "exampleZh": "我们来看看这次实验的关键结论。"
+            },
+            {
+              "term": "walk through",
+              "ipa": "/ˈwɔːk θruː/",
+              "pos": "phr. v.",
+              "meaning": "逐步讲解",
+              "example": "Let me walk through the three key points.",
+              "exampleZh": "让我带大家过一遍三个要点。"
+            },
+            {
+              "term": "slide",
+              "ipa": "/slaɪd/",
+              "pos": "n.",
+              "meaning": "幻灯片",
+              "example": "This slide shows how a request travels from the client to the server.",
+              "exampleZh": "这张幻灯片展示了请求从客户端到服务器的整个过程。"
+            },
+            {
+              "term": "recap",
+              "ipa": "/ˈriːkæp/",
+              "pos": "n.",
+              "meaning": "回顾；小结",
+              "example": "To recap, the new architecture cuts costs by 30%.",
+              "exampleZh": "总结一下，新架构降低了 30% 的成本。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "takeaway",
+                  "zh": "要点；收获"
+                },
+                {
+                  "en": "walk through",
+                  "zh": "逐步讲解"
+                },
+                {
+                  "en": "slide",
+                  "zh": "幻灯片"
+                },
+                {
+                  "en": "recap",
+                  "zh": "回顾；小结"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "b2-u8-l1-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "Before we dive in, let me ___ the three key points.",
+              "options": [
+                "walk through",
+                "walk",
+                "walking",
+                "walks"
+              ],
+              "answer": 0,
+              "explain": "let sb do sth 用动词原形；walk through 表示“逐步讲解”。",
+              "promptZh": "在正式开始前，我先带大家过一遍三个要点。",
+              "id": "b2-u8-l1-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "To ___, the new architecture cuts costs by 30% and improves reliability.",
+              "options": [
+                "recap",
+                "takeaway",
+                "slide",
+                "walk"
+              ],
+              "answer": 0,
+              "translationZh": "总结一下：新架构降低了 30% 的成本，并提升了可靠性。",
+              "explain": "To recap 是演讲收尾的常用表达，意为“总结一下”。",
+              "audio": "To recap, the new architecture cuts costs by thirty percent and improves reliability.",
+              "id": "b2-u8-l1-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "这张幻灯片展示了请求从客户端到服务器的整个过程。",
+              "answer": "This slide shows how a request travels from the client to the server.",
+              "distractors": [
+                "are",
+                "travel",
+                "for"
+              ],
+              "explain": "show how + 从句；from A to B 从 A 到 B；主语 a request 是单数，谓语用 travels。",
+              "id": "b2-u8-l1-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "That brings me to my second point: how we handle failures during a rollout.",
+              "options": [
+                "That brings me to my second point: how we handle failures during a rollout.",
+                "That brings me to my first point: how we handle failures during a rollout.",
+                "That brings me to my second point: how we avoid failures during a rollback.",
+                "That brings me back to my second point: how we handle features during a rollout."
+              ],
+              "answer": 0,
+              "explain": "That brings me to... 是自然的过渡句；辨音重点：second、failures、rollout。",
+              "id": "b2-u8-l1-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "Let's look at the key takeaway from this experiment.",
+              "translationZh": "我们来看看这次实验的关键结论。",
+              "hint": "L__'_ l___ a_ t__ k__ t_______ f___ t___ e_________.",
+              "explain": "key takeaway 核心要点/收获；experiment 重音在第二音节 /ɪkˈsperɪmənt/。",
+              "id": "b2-u8-l1-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "谢谢你的提问。我用一个例子来回答。",
+              "answer": "Thank you for your question. Let me answer it with an example.",
+              "distractors": [
+                "to",
+                "are",
+                "answering"
+              ],
+              "explain": "Thank you for + 名词；Let me + 动词原形；answer it with an example 用一个例子回答。",
+              "id": "b2-u8-l1-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "演讲中有人问了一个你暂时答不上来的问题，最专业的回应是：",
+              "options": [
+                "That's a great question. I don't have the data in front of me, but I'll follow up with you after the session.",
+                "I have no idea. Next question.",
+                "That's a stupid question.",
+                "You should know the answer yourself."
+              ],
+              "answer": 0,
+              "explain": "坦承暂时没有数据，并承诺会后跟进，比硬编答案更专业。follow up with sb 表示“与某人跟进”。",
+              "id": "b2-u8-l1-e8"
+            },
+            {
+              "type": "speak",
+              "text": "That brings me to my key takeaway: small changes, tested early, make the whole system more reliable.",
+              "translationZh": "这就引出了我的核心观点：小步变更、尽早验证，会让整个系统更可靠。",
+              "tip": "重读 key takeaway、small changes、tested early、more reliable；冒号处稍停，三个意群节奏清晰。",
+              "id": "b2-u8-l1-e9"
+            }
+          ]
+        },
+        {
+          "id": "b2-u8-l2",
+          "title": "谈判与分歧",
+          "titleEn": "Disagree without friction",
+          "goal": "礼貌表达不同意见、提出折中并推动共识",
+          "minutes": 7,
+          "icon": "handshake",
+          "vocab": [
+            {
+              "term": "compromise",
+              "ipa": "/ˈkɒmprəmaɪz/",
+              "pos": "n.",
+              "meaning": "折中；妥协",
+              "example": "Can we find a compromise that works for both teams?",
+              "exampleZh": "我们能不能找到一个对两个团队都可行的折中方案？"
+            },
+            {
+              "term": "priority",
+              "ipa": "/praɪˈɒrəti/",
+              "pos": "n.",
+              "meaning": "优先级；优先事项",
+              "example": "Our top priority is stability.",
+              "exampleZh": "我们的首要任务是稳定性。"
+            },
+            {
+              "term": "align",
+              "ipa": "/əˈlaɪn/",
+              "pos": "v.",
+              "meaning": "对齐；达成一致",
+              "example": "We need to align on the acceptance criteria before we sign off.",
+              "exampleZh": "在签字确认前，我们需要对验收标准达成一致。"
+            },
+            {
+              "term": "constraint",
+              "ipa": "/kənˈstreɪnt/",
+              "pos": "n.",
+              "meaning": "限制；约束条件",
+              "example": "Given our time constraint, I'd suggest a phased rollout.",
+              "exampleZh": "考虑到时间限制，我建议分阶段上线。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "compromise",
+                  "zh": "折中；妥协"
+                },
+                {
+                  "en": "priority",
+                  "zh": "优先级；优先事项"
+                },
+                {
+                  "en": "align",
+                  "zh": "对齐；达成一致"
+                },
+                {
+                  "en": "constraint",
+                  "zh": "限制；约束条件"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "b2-u8-l2-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "Time is a real ___. We can't add two more weeks to the schedule.",
+              "options": [
+                "constraint",
+                "compromise",
+                "priority",
+                "alignment"
+              ],
+              "answer": 0,
+              "explain": "constraint 约束条件；schedule 进度安排；add two more weeks 再加两周。",
+              "promptZh": "时间是一个实实在在的约束，我们没法再把进度往后拖两周。",
+              "id": "b2-u8-l2-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "We need to ___ on the acceptance criteria before we sign off.",
+              "options": [
+                "align",
+                "aligning",
+                "alignment",
+                "aligned"
+              ],
+              "answer": 0,
+              "translationZh": "在签字确认前，我们需要对验收标准达成一致。",
+              "explain": "align on sth 就某事达成一致；need to 后接动词原形；sign off 正式确认/签核。",
+              "audio": "We need to align on the acceptance criteria before we sign off.",
+              "id": "b2-u8-l2-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我理解你的优先级，但我们能不能找一个折中方案？",
+              "answer": "I understand your priorities, but could we find a compromise?",
+              "distractors": [
+                "are",
+                "for",
+                "compromising"
+              ],
+              "explain": "find a compromise 找到折中方案；priorities 常用复数表示不同的优先事项；could we + 动词原形，语气委婉。",
+              "id": "b2-u8-l2-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "Our top priority is stability, so we'd rather delay the launch than skip testing.",
+              "options": [
+                "Our top priority is stability, so we'd rather delay the launch than skip testing.",
+                "Our top priority is speed, so we'd rather delay the launch than skip testing.",
+                "Our top priority is stability, so we'd rather skip testing than delay the launch.",
+                "Our main priority is stability, so we'd rather delay the testing than skip the launch."
+              ],
+              "answer": 0,
+              "explain": "top priority 最高优先级；would rather A than B 宁愿 A 而不愿 B；stability 稳定性。",
+              "id": "b2-u8-l2-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "Can we find a compromise that works for both teams?",
+              "translationZh": "我们能不能找到一个对两个团队都可行的折中方案？",
+              "hint": "C__ w_ f___ a c_________ t___ w____ f__ b___ t____?",
+              "explain": "a compromise that works for... 是定语从句；both teams 两个团队都。",
+              "id": "b2-u8-l2-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我不同意这个方案，但我明白你的顾虑。",
+              "answer": "I don't agree with this proposal, but I understand your concern.",
+              "distractors": [
+                "am",
+                "for",
+                "concerned"
+              ],
+              "explain": "agree with + 方案/人；concern 在这里作名词“顾虑”，用 your concern；but 表转折。",
+              "id": "b2-u8-l2-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "同事坚持要在周五上线，但你认为测试时间不够。最专业、最容易达成共识的说法是：",
+              "options": [
+                "I share your goal of launching on Friday. Given our testing constraint, could we launch to 10% of users first and review on Monday?",
+                "No. You are wrong. We can't launch.",
+                "Friday is impossible. I don't want to discuss it.",
+                "Let's launch everything without testing."
+              ],
+              "answer": 0,
+              "explain": "先对齐共同目标（share your goal），再陈述约束并提出可执行的折中方案。",
+              "id": "b2-u8-l2-e8"
+            },
+            {
+              "type": "speak",
+              "text": "I understand where you're coming from, but given our time constraint, I'd suggest a phased rollout instead.",
+              "translationZh": "我理解你的出发点，但考虑到时间限制，我建议改为分阶段上线。",
+              "tip": "where you're coming from 连读自然；重读 time constraint、phased rollout；I'd suggest 语气委婉但坚定。",
+              "id": "b2-u8-l2-e9"
+            }
+          ]
+        },
+        {
+          "id": "b2-u8-l3",
+          "title": "面试与职业规划",
+          "titleEn": "Tell your story",
+          "goal": "在英文面试中讲好项目经历与职业规划",
+          "minutes": 7,
+          "icon": "briefcase",
+          "vocab": [
+            {
+              "term": "strength",
+              "ipa": "/streŋθ/",
+              "pos": "n.",
+              "meaning": "优势；长处",
+              "example": "One of my main strengths is taking ownership.",
+              "exampleZh": "我的一个主要优势是主动担当。"
+            },
+            {
+              "term": "ownership",
+              "ipa": "/ˈəʊnəʃɪp/",
+              "pos": "n.",
+              "meaning": "主人翁意识；担当",
+              "example": "I'd like to take on more ownership in the next role.",
+              "exampleZh": "我希望在下一个岗位上承担更多责任。"
+            },
+            {
+              "term": "opportunity",
+              "ipa": "/ˌɒpəˈtjuːnəti/",
+              "pos": "n.",
+              "meaning": "机会",
+              "example": "This role is a great opportunity to grow as a technical leader.",
+              "exampleZh": "这个岗位是成长为技术负责人的好机会。"
+            },
+            {
+              "term": "roadmap",
+              "ipa": "/ˈrəʊdmæp/",
+              "pos": "n.",
+              "meaning": "路线图；规划",
+              "example": "I want to build a clear roadmap for my career.",
+              "exampleZh": "我想为自己的职业发展制定清晰的规划。"
+            }
+          ],
+          "exercises": [
+            {
+              "type": "match",
+              "pairs": [
+                {
+                  "en": "strength",
+                  "zh": "优势；长处"
+                },
+                {
+                  "en": "ownership",
+                  "zh": "主人翁意识；担当"
+                },
+                {
+                  "en": "opportunity",
+                  "zh": "机会"
+                },
+                {
+                  "en": "roadmap",
+                  "zh": "路线图；规划"
+                }
+              ],
+              "explain": "点击左右两侧的卡片，把意思相同的配成一对。",
+              "id": "b2-u8-l3-e1"
+            },
+            {
+              "type": "choice",
+              "prompt": "One of my main ___ is turning vague requirements into clear action items.",
+              "options": [
+                "strengths",
+                "opportunities",
+                "roadmaps",
+                "constraints"
+              ],
+              "answer": 0,
+              "explain": "one of my main strengths 表示“我的主要优势之一”；turn A into B 把 A 转化为 B；vague 模糊的。",
+              "promptZh": "我的一个主要优势是把模糊的需求拆成清晰的行动项。",
+              "id": "b2-u8-l3-e2"
+            },
+            {
+              "type": "fill",
+              "sentence": "I took ___ of the migration and coordinated it across three teams.",
+              "options": [
+                "ownership",
+                "opportunity",
+                "strength",
+                "roadmap"
+              ],
+              "answer": 0,
+              "translationZh": "我主动承担了这次迁移，并协调了三个团队。",
+              "explain": "take ownership of sth 主动承担某事；coordinate it across teams 跨团队协调。",
+              "audio": "I took ownership of the migration and coordinated it across three teams.",
+              "id": "b2-u8-l3-e3"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "我在上一份工作中负责监控平台的稳定性。",
+              "answer": "In my last role, I was responsible for the stability of the monitoring platform.",
+              "distractors": [
+                "are",
+                "at",
+                "responsibility"
+              ],
+              "explain": "be responsible for 负责；in my last role 在上一份工作中；stability 稳定性。responsibility 是名词，不能直接跟在 was 后。",
+              "id": "b2-u8-l3-e4"
+            },
+            {
+              "type": "choice",
+              "audioOnly": true,
+              "audio": "I'm looking for a role where I can grow as a technical leader while staying close to hands-on engineering.",
+              "options": [
+                "I'm looking for a role where I can grow as a technical leader while staying close to hands-on engineering.",
+                "I'm looking for a role where I can grow as a project manager while staying close to hands-on engineering.",
+                "I'm looking for a role where I can grow as a technical leader while staying away from hands-on engineering.",
+                "I'm looking for a team where I can grow as a technical leader while staying close to hands-on marketing."
+              ],
+              "answer": 0,
+              "explain": "technical leader / project manager；close to / away from；hands-on engineering。",
+              "id": "b2-u8-l3-e5"
+            },
+            {
+              "type": "dictation",
+              "audio": "I'd like to take on more ownership in the next role.",
+              "translationZh": "我希望在下一个岗位上承担更多责任。",
+              "hint": "I'_ l___ t_ t___ o_ m___ o________ i_ t__ n___ r___.",
+              "explain": "would like to do sth；take on more ownership 承担更多责任。",
+              "id": "b2-u8-l3-e6"
+            },
+            {
+              "type": "wordbank",
+              "promptZh": "这次故障让我学会了在压力下清晰沟通。",
+              "answer": "This incident taught me how to communicate clearly under pressure.",
+              "distractors": [
+                "learned",
+                "are",
+                "for"
+              ],
+              "explain": "teach sb how to do sth 教某人如何做某事；teach 的过去式是 taught；under pressure 在压力下。",
+              "id": "b2-u8-l3-e7"
+            },
+            {
+              "type": "choice",
+              "prompt": "面试官问 “What's a project you're proud of?” 下面哪个回答结构最清晰、最有说服力？",
+              "options": [
+                "I led the rollout of a new monitoring system. It cut our detection time from 30 minutes to 3, and I owned the design and the migration.",
+                "I did many projects. They were all good. I worked very hard.",
+                "My team did a project and I helped a little. I don't remember the details.",
+                "I'm proud of my computer because it is expensive."
+              ],
+              "answer": 0,
+              "explain": "用 STAR 思路：背景/任务是什么，你具体做了什么，结果如何量化。第一项有明确动作和量化结果。",
+              "id": "b2-u8-l3-e8"
+            },
+            {
+              "type": "speak",
+              "text": "One of my strengths is taking ownership. In my last project, I led the rollout and cut detection time from 30 minutes to 3.",
+              "translationZh": "我的优势之一是主动担当。在上一个项目中，我主导了上线，把检测时间从 30 分钟缩短到 3 分钟。",
+              "tip": "重读 strengths、ownership、led、30 minutes、3；数字对比处稍作停顿，最后的结果要说得笃定。",
+              "id": "b2-u8-l3-e9"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dailyPhrases": [
+    {
+      "en": "Let's circle back on this after the stand-up.",
+      "zh": "站会结束后我们再回到这个问题。",
+      "scene": "会议讨论"
+    },
+    {
+      "en": "Could you walk me through your setup?",
+      "zh": "你能带我过一遍你的配置吗？",
+      "scene": "同事协作"
+    },
+    {
+      "en": "I'm blocked on access. Could you approve my request?",
+      "zh": "我被权限卡住了，你能审批一下我的申请吗？",
+      "scene": "请求协助"
+    },
+    {
+      "en": "That's a fair point. Let me double-check.",
+      "zh": "你说得有道理，我再核实一下。",
+      "scene": "技术讨论"
+    },
+    {
+      "en": "Can you reproduce the issue on your side?",
+      "zh": "你那边能复现这个问题吗？",
+      "scene": "排障沟通"
+    },
+    {
+      "en": "It works on my machine. Could you share your environment?",
+      "zh": "我本地是正常的。你能分享一下你的环境吗？",
+      "scene": "排障沟通"
+    },
+    {
+      "en": "Let's plan for a rollback in case anything goes wrong.",
+      "zh": "我们规划好回滚方案，以防万一出问题。",
+      "scene": "上线变更"
+    },
+    {
+      "en": "Here's a quick recap of what we agreed on.",
+      "zh": "快速回顾一下我们达成的共识。",
+      "scene": "会议收尾"
+    },
+    {
+      "en": "I'd suggest a phased rollout instead.",
+      "zh": "我建议改为分阶段上线。",
+      "scene": "方案讨论"
+    },
+    {
+      "en": "Thanks for flagging this.",
+      "zh": "感谢你指出这个问题。",
+      "scene": "即时消息"
+    },
+    {
+      "en": "Do you have a minute to look at this issue?",
+      "zh": "你有空帮我看一下这个问题吗？",
+      "scene": "请求协助"
+    },
+    {
+      "en": "Let's align on the priorities first.",
+      "zh": "我们先对齐一下优先级。",
+      "scene": "项目协作"
+    },
+    {
+      "en": "Could you clarify what you mean by \"soon\"?",
+      "zh": "你能明确一下你说的“很快”是多久吗？",
+      "scene": "需求澄清"
+    },
+    {
+      "en": "No worries — take your time and let me know if you need help.",
+      "zh": "没关系，慢慢来，需要帮忙随时告诉我。",
+      "scene": "日常沟通"
+    }
+  ]
+}

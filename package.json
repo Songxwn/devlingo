@@ -1,0 +1,17 @@
+{
+  "name": "devlingo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DevLingo · 写给工程师的英语进阶课 — Duolingo-style English learning PWA on Cloudflare Workers",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
