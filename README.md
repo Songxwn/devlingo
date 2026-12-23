@@ -12,7 +12,7 @@ DevLingo 是一个以**简体中文为母语、面向计算机 / 网络 / Linux 
 
 - **循序渐进的学习路径**：A1 → A2 → B1 → B2 → C1，10 个单元 × 3 节课，按顺序解锁；有基础可在「我的 → 调整学习起点」跳级（较低级别标记为已通过，不计 XP）。
 - **C1 高阶进阶场景**：技术方案评审会、故障应急会议（Incident Bridge）、跨团队对齐会、路线图与优先级评审、高管汇报与电梯演讲、技术谈判与供应商 SLA 评估。
-- **二次元学习搭子「鲸鱼娘」**：戴着鲸鱼兜帽（白肚皮、小鲸鱼眼和喷水柱）、海洋蓝双马尾、鲸尾和终端平板的二次元鲸鱼娘，提供开心 / 欢呼 / 思考三种矢量表情；首页气泡可点击切换台词并朗读英文，复习站有专属台词，课程中实时陪你做题——答对鼓掌、连对欢呼、答错切到思考表情并安慰，结果页根据正确率切换表情和语音气泡。
+- **二次元学习搭子「鲸鱼娘」**：参考鲸鱼女仆形象绘制的 Q 版二次元鲸鱼娘——海洋蓝长卷发与呆毛、白色蕾丝女仆头饰、蓝色蝴蝶结与白色鱼鳍发饰、深蓝女仆裙、白色围裙与喷水小鲸鱼徽章、白色短袜和深蓝鞋，提供开心 / 欢呼 / 思考三种矢量表情；首页气泡可点击切换台词并朗读英文，复习站有专属台词，课程中实时陪你做题——答对鼓掌、连对欢呼、答错切到思考表情并安慰，结果页根据正确率切换表情和语音气泡。
 - **6 种题型，270 道练习，全部支持点读与中文对照**
   - 词汇配对（热身，不计错；点击英文卡片即自动朗读，也可用旁边喇叭重听）
   - 语境选择 / 完成句子（**点击选项即自动朗读英文**，并配中文释义；也可点右侧喇叭单独重听）
@@ -155,7 +155,7 @@ npx wrangler deploy
 
 ```bash
 curl https://<你的域名>/api/health
-# {"ok":true,"service":"devlingo","version":"1.4.0",...}
+# {"ok":true,"service":"devlingo","version":"1.5.0",...}
 ```
 
 也可以直接访问 `/review` 或 `/lesson/a1-u1-l1` 确认 SPA 回退正常。
@@ -204,8 +204,8 @@ curl https://<你的域名>/api/health
 
 ## 维护与二次开发
 
-- **更新静态资源后**：请同步修改 `public/sw.js` 顶部的 `CACHE_VERSION`（当前为 `devlingo-v1.4.0`），否则已安装 PWA 的用户可能继续使用旧缓存一个生命周期。同时如有新文件，加入 `CORE_ASSETS`。
-- **二次元形象素材（鲸鱼娘）**：`public/img/mascot.svg`（开心挥手）、`mascot-cheer.svg`（闭眼欢呼）、`mascot-think.svg`（托腮思考）均为纯 SVG 矢量文件，无外链图片。形象特征为鲸鱼兜帽（白肚皮、小鲸鱼眼、顶部喷水柱）、海洋蓝双马尾、鲸尾、海浪卫衣与终端平板。替换形象时保持 `viewBox="0 0 360 350"` 与透明背景即可直接复用现有布局和头像裁切样式；顶部喷水柱贴近画布上沿，重新生成 PWA 图标时请保留顶部裁切空间。
+- **更新静态资源后**：请同步修改 `public/sw.js` 顶部的 `CACHE_VERSION`（当前为 `devlingo-v1.5.0`），否则已安装 PWA 的用户可能继续使用旧缓存一个生命周期。同时如有新文件，加入 `CORE_ASSETS`。
+- **二次元形象素材（鲸鱼娘）**：`public/img/mascot.svg`（安静微笑）、`mascot-cheer.svg`（闭眼欢呼）、`mascot-think.svg`（歪头思考）均为纯 SVG 矢量文件，无外链图片。形象特征为海洋蓝长卷发与呆毛、白色蕾丝女仆头饰、蓝色蝴蝶结与白色鱼鳍发饰、深蓝女仆裙、白围裙与喷水鲸鱼徽章、白色短袜与深蓝鞋。替换形象时保持 `viewBox="0 0 360 350"` 与透明背景即可直接复用现有布局和头像裁切样式；重新生成 PWA 图标时请保留头饰、蝴蝶结与围裙鲸鱼徽章的裁切空间。
 - **修改课程内容**：直接编辑 `public/data/curriculum.json`。每节课的 `exercises` 按固定顺序包含 `match / choice / fill / wordbank / choice(audioOnly) / dictation / wordbank / choice / speak`；`choice.answer`、`fill.answer` 为选项下标（从 0 开始）；`choice.optionZh`、`fill.optionZh` 是与 `options` 等长的中文翻译；`choice.promptEn` / `choice.promptEnZh` 用于中文情景题干里引用的英文句子；`wordbank.answer` 为目标英文整句，`distractors` 为单个干扰词块；`dictation.hint` 为首字母提示。题目 ID 会自动在加载时按 `lessonId:index` 生成。
   - 新增或删除选项时，请同步维护 `optionZh` 长度；题干里的英文引句建议填入 `promptEn` 与 `promptEnZh`，界面会自动提供点读和中文对照。
   - 目前 `store.js` 的复习种子取「最后一个 wordbank + 最后一个 speak」，间隔重复按 `lessonId:index` 记录；若调整题型顺序，请同步检查 `completeSession` 与 `lesson.js` 的 `finishExercise`。

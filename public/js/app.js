@@ -1787,7 +1787,7 @@ function renderProfile() {
           <input type="file" id="import-file" accept="application/json,.json" hidden>
           <hr class="divider">
           <div class="about-row">
-            <div><strong>DevLingo</strong><span>v1.4.0 · ${summary.totalLessons} 节课 · ${summary.totalExercises} 道练习 · 全量中文对照</span></div>
+            <div><strong>DevLingo</strong><span>v1.5.0 · ${summary.totalLessons} 节课 · ${summary.totalExercises} 道练习 · 全量中文对照</span></div>
             <a class="link-btn" href="https://github.com/Songxwn/devlingo" target="_blank" rel="noopener noreferrer">${icon('external', 15)} GitHub</a>
           </div>
           <p class="muted small">运行在 Cloudflare Workers，支持安装为 PWA，并可在离线时继续打开已缓存的内容。</p>

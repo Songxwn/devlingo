@@ -1,6 +1,6 @@
 {
   "name": "devlingo",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "DevLingo · 写给工程师的英语进阶课 — Duolingo-style English learning PWA on Cloudflare Workers",
   "scripts": {
