@@ -158,7 +158,7 @@ export class LessonSession {
     document.dispatchEvent(new CustomEvent('devlingo:toast', { detail: message }));
   }
 
-  // 小码（Miko）在课程中的实时表情与台词。
+  // 鲸鱼娘在课程中的实时表情与台词。
   setBuddy(mood, text) {
     if (!this.buddyEl || !this.buddyBubble || !this.buddyImg) return;
     const src = mood === 'cheer' ? '/img/mascot-cheer.svg' : (mood === 'think' ? '/img/mascot-think.svg' : '/img/mascot.svg');
@@ -170,16 +170,16 @@ export class LessonSession {
   }
 
   buddyHintFor(ex) {
-    if (!ex) return '小码陪你一起学！';
-    if (ex.type === 'choice' && ex.audioOnly) return '先听录音，再对照中文释义选答案！';
+    if (!ex) return '鲸鱼娘陪你一起学！';
+    if (ex.type === 'choice' && ex.audioOnly) return '先听录音，再选答案；点击选项也会自动朗读英文！';
     switch (ex.type) {
-      case 'choice': return '不确定就先点喇叭，每个选项都能听发音～';
-      case 'fill': return '先读懂句意，再选最合适的词填进去。';
-      case 'wordbank': return '点击词块会朗读单词，拼好后再检查哦。';
+      case 'choice': return '点击选项就会自动朗读英文，也可以点右侧喇叭重听～';
+      case 'fill': return '先读懂句意，点击选项会自动朗读并选中。';
+      case 'wordbank': return '点击词块会拼句并朗读单词，拼好后再检查哦。';
       case 'dictation': return '可以反复听、开慢速，写完再检查。';
       case 'speak': return '先听示范，再点麦克风跟读，别怕说错！';
-      case 'match': return '先配对 4 组词，英文卡片旁的喇叭能听发音～';
-      default: return '小码陪你一起学！';
+      case 'match': return '先配对 4 组词，点击英文卡片会自动朗读～';
+      default: return '鲸鱼娘陪你一起学！';
     }
   }
 
@@ -321,19 +321,19 @@ export class LessonSession {
       st.stats.speakDone = (st.stats.speakDone || 0) + 1;
       store.saveState();
     }
-    // 小码的实时反应
+    // 鲸鱼娘的实时反应
     if (isCorrect && firstTry) {
       if (this.combo >= 4) {
-        this.setBuddy('cheer', `${this.combo} 连对！小码已经燃起来了！`);
+        this.setBuddy('cheer', `${this.combo} 连对！鲸鱼娘已经燃起来了！`);
       } else if (this.combo >= 2) {
-        this.setBuddy('cheer', `${this.combo} 连对！小码为你打 call～`);
+        this.setBuddy('cheer', `${this.combo} 连对！鲸鱼娘为你打 call～`);
       } else {
-        this.setBuddy('happy', pickOne(['答对啦！小码为你鼓掌～', '漂亮！这个表达拿下了。', '就是这样，继续冲！']));
+        this.setBuddy('happy', pickOne(['答对啦！鲸鱼娘为你鼓掌～', '漂亮！这个表达拿下了。', '就是这样，继续冲！']));
       }
     } else if (!isCorrect) {
-      this.setBuddy('think', pickOne(['没关系，看看解析，下一题再来！', '差一点点，这题小码帮你记进复习站了。', '这题有点狡猾，弄懂它你就升级了！']));
+      this.setBuddy('think', pickOne(['没关系，看看解析，下一题再来！', '差一点点，这题鲸鱼娘帮你记进复习站了。', '这题有点狡猾，弄懂它你就升级了！']));
     } else {
-      this.setBuddy('happy', '这次读对啦！小码记下你的进步了～');
+      this.setBuddy('happy', '这次读对啦！鲸鱼娘记下你的进步了～');
     }
     const s = store.getState().settings;
     playSfx(isCorrect ? 'correct' : 'wrong', s.sfx);
@@ -487,7 +487,7 @@ export class LessonSession {
         <div class="options" role="group" aria-label="选项">
           ${ex.options.map((opt, i) => this.optionRowHTML(ex, i)).join('')}
         </div>
-        <p class="options-tip">${icon('volume', 14)} 点击右侧喇叭，可以听每一个选项的英文发音。</p>
+        <p class="options-tip">${icon('volume', 14)} 点击选项会立刻朗读英文；也可以点右侧喇叭重听。</p>
       </div>`;
     if (listening) {
       this.bindAudioControls(ex);
@@ -504,6 +504,8 @@ export class LessonSession {
     if (this.answered || this.answeredLocked || !this.exercise || this.exercise.type !== 'choice') return;
     const ex = this.exercise;
     if (!Number.isInteger(index) || index < 0 || index >= ex.options.length) return;
+    // 点击选项即自动朗读该英文，无需再点喇叭。
+    this.say(ex.options[index], false, true);
     const correct = index === ex.answer;
     this.stage.querySelectorAll('.option').forEach((btn, idx) => {
       const row = btn.closest('.option-row');
@@ -558,7 +560,7 @@ export class LessonSession {
         <div class="options" role="group" aria-label="选项">
           ${ex.options.map((opt, i) => this.optionRowHTML(ex, i, { pressed: 'false' })).join('')}
         </div>
-        <p class="options-tip">${icon('volume', 14)} 点击喇叭听单词发音；选中后点击「检查」查看完整句子和翻译。</p>
+        <p class="options-tip">${icon('volume', 14)} 点击选项会自动朗读单词；选中后点击「检查」查看完整句子和翻译。</p>
       </div>`;
     this.bindSayButtons();
     this.stage.querySelectorAll('.option').forEach((btn) => {
@@ -576,6 +578,8 @@ export class LessonSession {
     const ex = this.exercise;
     if (!Number.isInteger(index) || index < 0 || index >= ex.options.length) return;
     this.selection = index;
+    // 点击选项即自动朗读该单词。
+    this.say(ex.options[index], false, true);
     this.stage.querySelectorAll('.option').forEach((btn, idx) => {
       const on = idx === index;
       const row = btn.closest('.option-row');
@@ -1119,7 +1123,7 @@ export class LessonSession {
       <div class="exercise">
         <div class="exercise-kicker">${icon('layers', 16)} 词汇配对</div>
         <h1 class="exercise-title exercise-title-md">把英文和中文释义配成一对。</h1>
-        <p class="exercise-sub">点击左右两侧的卡片完成配对；点击英文旁的喇叭可以听发音。全部配好后自动进入下一题。</p>
+        <p class="exercise-sub">点击左右两侧的卡片完成配对；点击英文卡片会自动朗读，也可以点旁边的喇叭重听。</p>
         <div class="match-grid">
           <div class="match-col" id="match-left" aria-label="英文">
             ${left.map((item) => `
@@ -1151,6 +1155,10 @@ export class LessonSession {
     const pairId = Number(btn.dataset.pair);
     const side = btn.dataset.side;
     if (this.matchMatched.has(pairId)) return;
+    if (side === 'left') {
+      const pair = this.exercise.pairs[pairId];
+      if (pair) this.say(pair.en, false, true);
+    }
 
     if (!this.matchSelected) {
       this.matchSelected = { btn, pairId, side };
@@ -1338,11 +1346,11 @@ export class LessonSession {
       if (s.perfect) {
         mascotSrc = '/img/mascot-cheer.svg';
         bubbleEn = 'Perfect score! You nailed it!';
-        bubbleZh = '全对！太强啦，小码给你比个心！';
+        bubbleZh = '全对！太强啦，鲸鱼娘给你比个心！';
       } else if (s.accuracy < 0.7) {
         mascotSrc = '/img/mascot-think.svg';
         bubbleEn = "Almost there! Let's review the tricky ones together.";
-        bubbleZh = '就差一点点！小码陪你一起搞定易错点。';
+        bubbleZh = '就差一点点！鲸鱼娘陪你一起搞定易错点。';
       }
     } else if (mode === 'review') {
       if (s.perfect) {
@@ -1409,9 +1417,9 @@ export class LessonSession {
           <div class="result-mascot-wrap">
             <span class="result-spark result-spark-a" aria-hidden="true">${icon('sparkles', 26)}</span>
             <span class="result-spark result-spark-b" aria-hidden="true">${icon('star', 22)}</span>
-            <img class="result-mascot" src="${mascotSrc}" alt="小码为你庆祝" width="220" height="214">
+            <img class="result-mascot" src="${mascotSrc}" alt="鲸鱼娘为你庆祝" width="220" height="214">
           </div>
-          <button class="result-bubble" type="button" data-say="${esc(bubbleEn)}" aria-label="听小码说话：${esc(bubbleEn)}">
+          <button class="result-bubble" type="button" data-say="${esc(bubbleEn)}" aria-label="听鲸鱼娘说话：${esc(bubbleEn)}">
             <span class="mascot-line-en">${esc(bubbleEn)} ${icon('volume', 12)}</span>
             <span class="mascot-line-zh">${esc(bubbleZh)}</span>
           </button>

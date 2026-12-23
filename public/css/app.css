@@ -1794,7 +1794,7 @@ button.phrase-en:hover { color: var(--green-dark); transform: translateX(2px); }
 }
 
 /* ==========================================================================
-   v1.3 · Anime mascot「小码 Miko」layer
+   v1.3 · Anime mascot「鲸鱼娘」layer
    ========================================================================== */
 @keyframes mascotTalk {
   0% { transform: translateY(0) rotate(0) scale(1); }
@@ -1877,7 +1877,7 @@ button.phrase-en:hover { color: var(--green-dark); transform: translateX(2px); }
 }
 .result-bubble:hover { transform: translateY(-3px) rotate(1deg); border-color: #cfe2d1; box-shadow: 0 22px 36px -18px rgba(14, 33, 28, .4); }
 
-/* Lesson buddy (小码 reacts while you study) */
+/* Lesson buddy (鲸鱼娘 reacts while you study) */
 .lesson-buddy-row { display: flex; align-items: center; gap: 9px; max-width: 860px; margin: 0 auto; padding: 0 20px 10px; }
 .buddy-avatar {
   position: relative; flex: none; width: 42px; height: 42px; border: 2px solid #fff; border-radius: 50%; overflow: hidden;
