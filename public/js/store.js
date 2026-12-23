@@ -40,6 +40,31 @@ function blankDaily(date = dateKey()) {
   return { date, xp: 0, lessons: 0, seconds: 0, goalBonus: false };
 }
 
+export const PET_CARE = {
+  feed: { fullness: 24, mood: 6, bond: 2 },
+  clean: { cleanliness: 28, mood: 5, bond: 2 },
+  pinch: { mood: 1, bond: 3 },
+  pat: { mood: 10, bond: 2 },
+};
+
+function defaultPet() {
+  return {
+    fullness: 72,
+    cleanliness: 78,
+    mood: 82,
+    bond: 0,
+    counts: { feed: 0, clean: 0, pinch: 0, pat: 0 },
+    lastTick: Date.now(),
+    lastCareAt: 0,
+  };
+}
+
+function clampStat(value, fallback) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(0, Math.min(100, n));
+}
+
 function createDefaultState() {
   return {
     version: 1,
@@ -64,6 +89,7 @@ function createDefaultState() {
     srs: {},
     vocab: {},
     customWords: [],
+    pet: defaultPet(),
     history: {},
     stats: {
       answers: 0,
@@ -122,6 +148,23 @@ function normalizeState(raw) {
       }))
     : [];
   next.history = src.history && typeof src.history === 'object' && !Array.isArray(src.history) ? src.history : {};
+  const petSrc = src.pet && typeof src.pet === 'object' ? src.pet : {};
+  const petCounts = petSrc.counts && typeof petSrc.counts === 'object' ? petSrc.counts : {};
+  const petDefaults = defaultPet();
+  next.pet = {
+    fullness: clampStat(petSrc.fullness, petDefaults.fullness),
+    cleanliness: clampStat(petSrc.cleanliness, petDefaults.cleanliness),
+    mood: clampStat(petSrc.mood, petDefaults.mood),
+    bond: Number.isFinite(Number(petSrc.bond)) ? Math.max(0, Math.floor(Number(petSrc.bond))) : 0,
+    counts: {
+      feed: Math.max(0, Math.floor(Number(petCounts.feed) || 0)),
+      clean: Math.max(0, Math.floor(Number(petCounts.clean) || 0)),
+      pinch: Math.max(0, Math.floor(Number(petCounts.pinch) || 0)),
+      pat: Math.max(0, Math.floor(Number(petCounts.pat) || 0)),
+    },
+    lastTick: Number.isFinite(Number(petSrc.lastTick)) ? Number(petSrc.lastTick) : petDefaults.lastTick,
+    lastCareAt: Number.isFinite(Number(petSrc.lastCareAt)) ? Number(petSrc.lastCareAt) : 0,
+  };
   const st = src.stats && typeof src.stats === 'object' ? src.stats : {};
   next.stats = { ...base.stats };
   Object.keys(base.stats).forEach((k) => {
@@ -205,6 +248,113 @@ export function settleDaily() {
   }
   if (changed) persist();
   return changed;
+}
+
+// --- Whale girl's room: 鲸鱼娘小屋宠物状态 ---------------------------------------------------
+const PET_DECAY = { fullness: 3, cleanliness: 2.2, mood: 1.4 };
+const PET_FLOORS = { fullness: 8, cleanliness: 8, mood: 10 };
+const PET_TICK_MS = 0.02 * 3600000; // throttle writes: at most one decay tick every ~72s
+const PET_STAT_KEYS = ['fullness', 'cleanliness', 'mood'];
+
+function roundStat(value) {
+  return Math.round(value * 10) / 10;
+}
+
+export function applyPetDecay(now = Date.now()) {
+  const pet = state.pet;
+  if (!pet) return null;
+  const current = Number(now);
+  if (!Number.isFinite(current)) return pet;
+  const last = Number.isFinite(Number(pet.lastTick)) ? Number(pet.lastTick) : current;
+  const elapsed = current - last;
+  if (elapsed < 0) {
+    pet.lastTick = current;
+    return pet;
+  }
+  if (elapsed < PET_TICK_MS) return pet;
+  const hours = elapsed / 3600000;
+  PET_STAT_KEYS.forEach((key) => {
+    const next = Number(pet[key]) - PET_DECAY[key] * hours;
+    pet[key] = roundStat(Math.min(100, Math.max(PET_FLOORS[key], next)));
+  });
+  pet.lastTick = current;
+  persist();
+  return pet;
+}
+
+function petLevelInfo(bond) {
+  let level = 1;
+  while (level < 20 && bond >= 5 * level * (level + 1)) level += 1;
+  const nextLevelTotal = 5 * level * (level + 1);
+  const currentLevelTotal = 5 * (level - 1) * level;
+  const span = Math.max(1, nextLevelTotal - currentLevelTotal);
+  return {
+    level,
+    nextLevelAt: Math.max(0, nextLevelTotal - bond),
+    levelProgress: Math.round(((bond - currentLevelTotal) / span) * 100),
+  };
+}
+
+export function getPetInfo(now = Date.now()) {
+  const pet = applyPetDecay(now);
+  const fullness = Math.round(clampStat(pet.fullness, 0));
+  const cleanliness = Math.round(clampStat(pet.cleanliness, 0));
+  const mood = Math.round(clampStat(pet.mood, 0));
+  const bond = Math.max(0, Math.floor(Number(pet.bond) || 0));
+  const counts = pet.counts || {};
+  const lvl = petLevelInfo(bond);
+  return {
+    fullness,
+    cleanliness,
+    mood,
+    bond,
+    level: lvl.level,
+    nextLevelAt: lvl.nextLevelAt,
+    levelProgress: lvl.levelProgress,
+    counts: {
+      feed: Math.max(0, Math.floor(Number(counts.feed) || 0)),
+      clean: Math.max(0, Math.floor(Number(counts.clean) || 0)),
+      pinch: Math.max(0, Math.floor(Number(counts.pinch) || 0)),
+      pat: Math.max(0, Math.floor(Number(counts.pat) || 0)),
+    },
+    lastCareAt: Number(pet.lastCareAt) || 0,
+    updatedAt: Number(pet.lastTick) || 0,
+  };
+}
+
+export function carePet(action, now = Date.now()) {
+  const care = PET_CARE[action];
+  if (!care) return null;
+  const current = Number.isFinite(Number(now)) ? Number(now) : Date.now();
+  applyPetDecay(current);
+  const pet = state.pet;
+  const beforeBond = Math.max(0, Math.floor(Number(pet.bond) || 0));
+  const beforeLevel = petLevelInfo(beforeBond).level;
+  const gain = {};
+  PET_STAT_KEYS.forEach((key) => {
+    if (!care[key]) return;
+    const prev = clampStat(pet[key], 0);
+    const next = Math.min(100, prev + care[key]);
+    pet[key] = next;
+    gain[key] = Math.round(next - prev);
+  });
+  if (care.bond) {
+    pet.bond = beforeBond + care.bond;
+    gain.bond = care.bond;
+  }
+  pet.lastCareAt = current;
+  pet.lastTick = current;
+  if (pet.counts && Object.prototype.hasOwnProperty.call(pet.counts, action)) {
+    pet.counts[action] = (Number(pet.counts[action]) || 0) + 1;
+  }
+  persist();
+  const info = getPetInfo(current);
+  return {
+    action,
+    gain,
+    info,
+    leveledUp: info.level > beforeLevel,
+  };
 }
 
 export function getDailyInfo() {

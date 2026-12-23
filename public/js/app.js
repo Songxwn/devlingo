@@ -37,6 +37,7 @@ const NAV_ITEMS = [
   { path: '/', label: '学习路径', short: '学习', icon: 'compass' },
   { path: '/review', label: '复习站', short: '复习', icon: 'repeat', badge: 'due' },
   { path: '/vocab', label: '词库', short: '词库', icon: 'book' },
+  { path: '/pet', label: '鲸鱼娘小屋', short: '小屋', icon: 'heart' },
   { path: '/profile', label: '我的', short: '我的', icon: 'user' },
 ];
 
@@ -76,6 +77,69 @@ function mascotBubbleHTML(mood, lineIndex = 0, extraClass = '') {
   const lines = MASCOT_LINES[mood] || MASCOT_LINES.home;
   const line = lines[((lineIndex % lines.length) + lines.length) % lines.length];
   return `<button class="mascot-bubble${extraClass ? ` ${extraClass}` : ''}" type="button" data-action="mascot-talk" data-mood="${esc(mood)}" data-line="${lineIndex}" aria-label="听鲸鱼娘说话：${esc(line.en)}">${mascotLineHTML(line)}</button>`;
+}
+
+// 鲸鱼娘小屋：互动状态、台词与照顾动作。
+const PET_STATES = {
+  idle: {
+    id: 'idle', name: '安静陪伴', desc: '默认状态，温柔地看着你',
+    img: '/img/pet/idle.webp',
+    en: "I'm right here with you. Let's learn something together.", zh: '我就在这里陪着你，一起学点东西吧。',
+  },
+  happy: {
+    id: 'happy', name: '开心', desc: '心情很好，冒出爱心和音符',
+    img: '/img/pet/happy.webp',
+    en: 'I am so happy today! Being with you makes everything better.', zh: '今天好开心！有你在我身边，什么都变好了。',
+  },
+  think: {
+    id: 'think', name: '认真思考', desc: '思考问题时的专注小表情',
+    img: '/img/pet/think.webp',
+    en: 'Hmm, let me think about this for a second...', zh: '唔…让我认真想一想…',
+  },
+  eat: {
+    id: 'eat', name: '干饭时间', desc: '喂食小鱼饭团后出现',
+    img: '/img/pet/eat.webp',
+    en: 'Mmm, the fish rice ball is delicious! Thank you for the treat.', zh: '啊呜——小鱼饭团好好吃！谢谢投喂。',
+  },
+  clean: {
+    id: 'clean', name: '打扫小屋', desc: '拿起小扫帚清理泡泡和灰尘',
+    img: '/img/pet/clean.webp',
+    en: 'Bubbles, bubbles! I love making our little room sparkle.', zh: '泡泡泡泡！我最喜欢把小屋打扫得亮晶晶啦。',
+  },
+  pinch: {
+    id: 'pinch', name: '被捏脸', desc: '脸颊被软软地捏住啦',
+    img: '/img/pet/pinch.webp',
+    en: 'Hey, my cheeks are not mochi... okay, maybe just a little. Hehe.', zh: '唔…我的脸不是年糕啦…好吧，就一点点。嘿嘿。',
+  },
+  pat: {
+    id: 'pat', name: '摸摸头', desc: '被摸头后一脸幸福',
+    img: '/img/pet/pat.webp',
+    en: 'Hehe, your head pats recharge me completely.', zh: '嘿嘿，摸摸头能量已经充满啦。',
+  },
+  sleepy: {
+    id: 'sleepy', name: '困困', desc: '深夜或疲惫时打瞌睡',
+    img: '/img/pet/sleepy.webp',
+    en: "Yawn... I'm a little sleepy. Wake me up if you need me.", zh: '哈欠…我有一点困了，需要我的时候就叫醒我哦。',
+  },
+};
+
+const PET_ACTION_UI = {
+  feed: { state: 'eat', fx: ['🍙', '🐟', '💙', '✨'], sfx: 'correct' },
+  clean: { state: 'clean', fx: ['🫧', '🧹', '✨', '💙'], sfx: 'tap' },
+  pinch: { state: 'pinch', fx: ['👉', '💢', '💗', '✨'], sfx: 'tap' },
+  pat: { state: 'pat', fx: ['💗', '✨', '🥰', '💙'], sfx: 'correct' },
+};
+
+const PET_STAT_LABELS = { fullness: '饱食度', cleanliness: '清洁度', mood: '心情', bond: '亲密度' };
+const PET_STATE_ORDER = ['idle', 'happy', 'think', 'eat', 'clean', 'pinch', 'pat', 'sleepy'];
+
+let petRevertTimer = null;
+
+function clearPetTimer() {
+  if (petRevertTimer) {
+    clearTimeout(petRevertTimer);
+    petRevertTimer = null;
+  }
 }
 
 const ACHIEVEMENTS = [
@@ -237,7 +301,7 @@ async function boot() {
 function showFatal(err) {
   appEl.innerHTML = `
     <div class="fatal-screen">
-      <img class="empty-mascot" src="/img/mascot-think.svg" alt="鲸鱼娘在思考" width="186" height="181">
+      <img class="empty-mascot" src="/img/pet/think.webp" alt="鲸鱼娘在思考" width="190" height="243">
       <span class="eyebrow">CONNECTION LOST · 连接中断</span>
       <h1>课程加载失败</h1>
       <p class="mascot-whisper">鲸鱼娘：课程数据没加载出来，检查一下网络，我们再试一次吧。</p>
@@ -344,6 +408,7 @@ function navigate(path, options = {}) {
 function renderRoute() {
   if (!mainEl) return;
   closeAnyDialog('route');
+  clearPetTimer();
   if (currentCleanup) {
     try { currentCleanup(); } catch (err) { /* noop */ }
     currentCleanup = null;
@@ -382,6 +447,10 @@ function renderRoute() {
     renderVocab();
     updateChrome('/vocab');
     document.title = '词库 · DevLingo';
+  } else if (path === '/pet') {
+    renderPet();
+    updateChrome('/pet');
+    document.title = '鲸鱼娘小屋 · DevLingo';
   } else if (path === '/profile') {
     renderProfile();
     updateChrome('/profile');
@@ -676,6 +745,12 @@ function handleAction(el, event) {
       sayText(lines[next].en, false);
       break;
     }
+    case 'pet-care':
+      performPetCare(el.dataset.care || '');
+      break;
+    case 'pet-preview':
+      previewPetState(el.dataset.state || 'idle');
+      break;
     case 'vocab-filter':
       ui.vocabFilter = el.dataset.filter || 'all';
       refreshVocab();
@@ -806,6 +881,297 @@ function rerenderKeepScroll(fn) {
 }
 
 // =============================================================================================
+// WHALE GIRL'S ROOM · 鲸鱼娘互动小屋
+// =============================================================================================
+function petDefaultState() {
+  const hour = new Date().getHours();
+  return hour >= 23 || hour < 6 ? 'sleepy' : 'idle';
+}
+
+// Default state or a need-aware idle line when one of the stats is low.
+function petIdleStateInfo(pet) {
+  if (petDefaultState() === 'sleepy') return PET_STATES.sleepy;
+  if (pet.fullness <= 28) {
+    return {
+      ...PET_STATES.idle,
+      en: "I'm a little hungry... could I have a fish rice ball?",
+      zh: '我有一点饿了…可以吃个小鱼饭团吗？',
+    };
+  }
+  if (pet.cleanliness <= 28) {
+    return {
+      ...PET_STATES.idle,
+      en: 'Everything feels a little dusty. Shall we clean up?',
+      zh: '感觉灰扑扑的…我们打扫一下好不好？',
+    };
+  }
+  if (pet.mood <= 38) {
+    return {
+      ...PET_STATES.idle,
+      en: 'I could really use a little pat right now.',
+      zh: '我现在好想被摸摸头呀。',
+    };
+  }
+  return PET_STATES.idle;
+}
+
+function petBannerHTML(pet) {
+  let title = '鲸鱼娘在等你来玩';
+  let prompt = '喂食、打扫、捏捏脸、摸摸头，解锁鲸鱼娘的更多表情与可爱反应。';
+  const avatar = '/img/pet/avatar.png';
+  if (pet.fullness < 35) {
+    title = '鲸鱼娘饿得肚子咕咕叫';
+    prompt = '她的小鱼饭团已经准备好啦，去小屋喂她吃饭吧！';
+  } else if (pet.cleanliness < 35) {
+    title = '鲸鱼娘想打扫小屋';
+    prompt = '地上有好多小灰尘，拿起扫帚和她一起把房间变亮晶晶吧。';
+  } else if (pet.mood < 45) {
+    title = '鲸鱼娘想要一个摸摸头';
+    prompt = '摸摸头或者轻轻捏捏脸，鲸鱼娘的心情就会好起来。';
+  }
+  return `
+    <section class="pet-banner" aria-label="鲸鱼娘小屋入口">
+      <div class="pet-banner-art">
+        <span class="pet-banner-ring" aria-hidden="true"></span>
+        <img src="${avatar}" alt="" width="76" height="76">
+        <span class="pet-banner-heart" aria-hidden="true">${icon('heart', 14)}</span>
+      </div>
+      <div class="pet-banner-copy">
+        <span class="eyebrow eyebrow-light">WHALE GIRL'S ROOM · 鲸鱼娘的小屋</span>
+        <h2>${esc(title)}</h2>
+        <p>${esc(prompt)}</p>
+        <div class="pet-banner-stats">
+          <span class="pet-mini-stat"><b>${icon('fish', 14)} 饱食</b><i><em style="width:${pet.fullness}%"></em></i><strong>${pet.fullness}</strong></span>
+          <span class="pet-mini-stat"><b>${icon('sparkles', 14)} 清洁</b><i><em style="width:${pet.cleanliness}%"></em></i><strong>${pet.cleanliness}</strong></span>
+          <span class="pet-mini-stat"><b>${icon('heart', 14)} 亲密度</b><strong>Lv.${pet.level}</strong></span>
+        </div>
+      </div>
+      <a class="btn btn-lime pet-banner-btn" href="/pet" data-link>进入小屋 ${icon('arrow-right', 18)}</a>
+    </section>`;
+}
+
+function petStatHTML(key, pet) {
+  const icons = { fullness: 'fish', cleanliness: 'broom', mood: 'smile' };
+  const labels = { fullness: '饱食度', cleanliness: '清洁度', mood: '心情' };
+  const value = pet[key];
+  return `
+    <div class="pet-stat pet-stat-${key}${value < 30 ? ' is-low' : ''}" data-stat="${key}">
+      <div class="pet-stat-head">
+        <span class="pet-stat-label">${icon(icons[key], 15)} ${labels[key]}</span>
+        <strong id="pet-val-${key}">${value}</strong>
+      </div>
+      <div class="pet-stat-bar"><i id="pet-bar-${key}" style="width:${value}%"></i></div>
+    </div>`;
+}
+
+function renderPet() {
+  clearPetTimer();
+  currentCleanup = clearPetTimer;
+  const pet = store.getPetInfo();
+  const defaultId = petDefaultState();
+  const initialId = defaultId === 'sleepy' ? 'sleepy' : 'idle';
+  const line = petIdleStateInfo(pet);
+  const bubbles = Array.from({ length: 12 }, (_, i) => (
+    `<i style="--x:${(i * 37 + 8) % 94}%;--s:${8 + ((i * 7) % 22)}px;--d:${(7 + ((i * 1.9) % 7)).toFixed(1)}s;--delay:-${((i * 2.3) % 11).toFixed(1)}s;--o:${(0.22 + (i % 4) * 0.12).toFixed(2)}"></i>`
+  )).join('');
+  const actions = [
+    { id: 'feed', icon: 'fish', title: '喂食', sub: '小鱼饭团 +24 饱食' },
+    { id: 'clean', icon: 'broom', title: '打扫', sub: '泡泡清洁 +28 清洁' },
+    { id: 'pinch', icon: 'hand', title: '捏捏脸', sub: '软乎乎 +3 亲密度' },
+    { id: 'pat', icon: 'heart', title: '摸摸头', sub: '治愈 +10 心情' },
+  ];
+
+  mainEl.innerHTML = `
+    <div class="page pet-page">
+      <header class="page-head pet-head">
+        <div>
+          <span class="eyebrow">WHALE GIRL'S ROOM · 鲸鱼娘的小屋</span>
+          <h1>鲸鱼娘的小屋</h1>
+          <p>喂食、打扫、捏捏脸、摸摸头，解锁鲸鱼娘的各种表情与互动反应，慢慢提升亲密度。</p>
+        </div>
+        <div class="pet-head-badges">
+          <span class="pet-bond-badge">${icon('heart', 16)} 亲密度 <strong id="pet-bond-val">${pet.bond}</strong></span>
+          <span class="pet-level-badge" id="pet-level-val">Lv.${pet.level}</span>
+        </div>
+      </header>
+
+      <div class="pet-layout">
+        <section class="pet-stage card" id="pet-stage" data-mood="${initialId}" aria-label="鲸鱼娘互动舞台">
+          <div class="pet-ocean" aria-hidden="true">${bubbles}</div>
+          <button class="pet-speech mascot-bubble" id="pet-speech" type="button" data-action="say" data-say="${esc(line.en)}" aria-label="听鲸鱼娘说话：${esc(line.en)}" title="点击朗读英文">
+            ${mascotLineHTML(line)}
+          </button>
+          <div class="pet-figure-wrap">
+            <span class="pet-halo" aria-hidden="true"></span>
+            <img id="pet-figure" class="pet-figure" src="${PET_STATES[initialId].img}" alt="鲸鱼娘 · ${PET_STATES[initialId].name}" width="640" height="820">
+            <div class="pet-fx" id="pet-fx" aria-hidden="true"></div>
+          </div>
+          <div class="pet-nameplate">
+            <strong>鲸鱼娘</strong>
+            <span id="pet-bond-progress">Lv.${pet.level} · 距离下一级还差 ${pet.nextLevelAt} 点亲密度</span>
+          </div>
+        </section>
+
+        <aside class="pet-care card" aria-label="照顾鲸鱼娘">
+          <div class="card-head">
+            <h3>${icon('heart', 18)} 照顾鲸鱼娘</h3>
+            <span class="card-note">每次互动增加亲密度</span>
+          </div>
+          <div class="pet-stats">
+            ${petStatHTML('fullness', pet)}
+            ${petStatHTML('cleanliness', pet)}
+            ${petStatHTML('mood', pet)}
+          </div>
+          <div class="pet-actions">
+            ${actions.map((a) => `
+              <button class="pet-action pet-action-${a.id}" type="button" data-action="pet-care" data-care="${a.id}">
+                <span class="pet-action-icon">${icon(a.icon, 24)}</span>
+                <span class="pet-action-copy"><strong>${a.title}</strong><small>${a.sub}</small></span>
+              </button>`).join('')}
+          </div>
+          <p class="pet-tip">${icon('lightbulb', 14)} 鲸鱼娘会随着时间慢慢饿、变脏、心情下降；常来小屋看看她，互动还会升级亲密度等级。</p>
+          <div class="pet-care-counts">
+            <span>${icon('fish', 14)} 喂食 <b id="pet-count-feed">${pet.counts.feed}</b> 次</span>
+            <span>${icon('broom', 14)} 打扫 <b id="pet-count-clean">${pet.counts.clean}</b> 次</span>
+            <span>${icon('hand', 14)} 捏脸 <b id="pet-count-pinch">${pet.counts.pinch}</b> 次</span>
+            <span>${icon('heart', 14)} 摸头 <b id="pet-count-pat">${pet.counts.pat}</b> 次</span>
+          </div>
+        </aside>
+      </div>
+
+      <section class="pet-gallery-sec">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">EXPRESSIONS & INTERACTIONS</span>
+            <h2>表情与互动图鉴</h2>
+          </div>
+          <span class="count-pill">${PET_STATE_ORDER.length} 种状态</span>
+        </div>
+        <div class="pet-gallery">
+          ${PET_STATE_ORDER.map((id) => {
+            const st = PET_STATES[id];
+            return `
+              <button class="pet-card${id === initialId ? ' is-active' : ''}" type="button" data-action="pet-preview" data-state="${id}">
+                <span class="pet-card-img"><img src="${st.img}" alt="鲸鱼娘 · ${esc(st.name)}" loading="lazy" width="320" height="410"></span>
+                <span class="pet-card-copy"><strong>${st.name}</strong><small>${st.desc}</small></span>
+              </button>`;
+          }).join('')}
+        </div>
+      </section>
+    </div>`;
+}
+
+function updatePetStatsDom(pet) {
+  ['fullness', 'cleanliness', 'mood'].forEach((key) => {
+    const bar = document.getElementById(`pet-bar-${key}`);
+    const val = document.getElementById(`pet-val-${key}`);
+    const box = document.querySelector(`.pet-stat[data-stat="${key}"]`);
+    if (bar) bar.style.width = `${pet[key]}%`;
+    if (val) val.textContent = String(pet[key]);
+    if (box) box.classList.toggle('is-low', pet[key] < 30);
+  });
+  const bond = document.getElementById('pet-bond-val');
+  const level = document.getElementById('pet-level-val');
+  const progress = document.getElementById('pet-bond-progress');
+  if (bond) bond.textContent = String(pet.bond);
+  if (level) level.textContent = `Lv.${pet.level}`;
+  if (progress) progress.textContent = `Lv.${pet.level} · 距离下一级还差 ${pet.nextLevelAt} 点亲密度`;
+  ['feed', 'clean', 'pinch', 'pat'].forEach((key) => {
+    const el = document.getElementById(`pet-count-${key}`);
+    if (el) el.textContent = String(pet.counts[key]);
+  });
+}
+
+function setPetStage(stateId, line) {
+  const st = PET_STATES[stateId] || PET_STATES.idle;
+  const useLine = line || st;
+  const stage = document.getElementById('pet-stage');
+  const figure = document.getElementById('pet-figure');
+  const speech = document.getElementById('pet-speech');
+  if (!stage || !figure) return;
+  figure.src = st.img;
+  figure.alt = `鲸鱼娘 · ${st.name}`;
+  figure.classList.remove('is-switching');
+  void figure.offsetWidth;
+  figure.classList.add('is-switching');
+  if (speech) {
+    speech.dataset.say = useLine.en;
+    speech.setAttribute('aria-label', `听鲸鱼娘说话：${useLine.en}`);
+    speech.innerHTML = mascotLineHTML(useLine);
+    speech.classList.remove('is-pop');
+    void speech.offsetWidth;
+    speech.classList.add('is-pop');
+  }
+  stage.dataset.mood = stateId;
+  stage.classList.remove('is-reacting');
+  void stage.offsetWidth;
+  stage.classList.add('is-reacting');
+  document.querySelectorAll('.pet-gallery .pet-card').forEach((card) => {
+    card.classList.toggle('is-active', card.dataset.state === stateId);
+  });
+}
+
+function showPetFx(items) {
+  const layer = document.getElementById('pet-fx');
+  if (!layer) return;
+  items.forEach((text, i) => {
+    const el = document.createElement('span');
+    const isGain = /^[+＋]/.test(text);
+    el.className = `pet-fx-item${isGain ? ' is-gain' : ''}`;
+    el.textContent = text;
+    el.style.left = `${32 + ((i * 17 + Math.random() * 14) % 42)}%`;
+    el.style.top = '46%';
+    el.style.setProperty('--fx-x', `${Math.round((Math.random() * 2 - 1) * 90)}px`);
+    el.style.animationDelay = `${(i * 0.07).toFixed(2)}s`;
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 1900);
+  });
+}
+
+function returnPetToIdle() {
+  if (normalizePath(location.pathname) !== '/pet' || !document.getElementById('pet-stage')) return;
+  const latest = store.getPetInfo();
+  setPetStage(petDefaultState() === 'sleepy' ? 'sleepy' : 'idle', petIdleStateInfo(latest));
+}
+
+function performPetCare(action) {
+  const cfg = PET_ACTION_UI[action];
+  if (!cfg) return;
+  const result = store.carePet(action);
+  if (!result) return;
+  const info = result.info;
+  const st = PET_STATES[cfg.state];
+  const gainTexts = Object.keys(result.gain)
+    .filter((key) => result.gain[key] > 0)
+    .map((key) => `+${result.gain[key]} ${PET_STAT_LABELS[key] || key}`);
+  if (normalizePath(location.pathname) !== '/pet' || !document.getElementById('pet-stage')) return;
+  updatePetStatsDom(info);
+  setPetStage(cfg.state, st);
+  showPetFx([...cfg.fx, ...gainTexts, ...(result.leveledUp ? [`Lv.${info.level} 升级啦`] : [])]);
+  playSfx(cfg.sfx, store.getState().settings.sfx);
+  sayText(st.en, false);
+  clearPetTimer();
+  petRevertTimer = setTimeout(() => {
+    petRevertTimer = null;
+    returnPetToIdle();
+  }, 3400);
+}
+
+function previewPetState(stateId) {
+  const st = PET_STATES[stateId];
+  const stage = document.getElementById('pet-stage');
+  if (!st || !stage) return;
+  clearPetTimer();
+  setPetStage(stateId, st);
+  playSfx('tap', store.getState().settings.sfx);
+  stage.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+  petRevertTimer = setTimeout(() => {
+    petRevertTimer = null;
+    returnPetToIdle();
+  }, 5200);
+}
+
+// =============================================================================================
 // HOME / LEARNING PATH
 // =============================================================================================
 function renderHome() {
@@ -815,10 +1181,12 @@ function renderHome() {
   const due = store.getDueCount();
   const phrase = getDailyPhrase();
   const summary = getStatsSummary();
+  const pet = store.getPetInfo();
 
   mainEl.innerHTML = `
     <div class="page home-page">
       ${heroHTML(active, daily, state)}
+      ${petBannerHTML(pet)}
       <div class="home-grid">
         <div class="home-main">
           <div class="section-head">
@@ -906,7 +1274,7 @@ function heroHTML(active, daily, state) {
         <span class="hero-orbit hero-orbit-a" aria-hidden="true"></span>
         <span class="hero-orbit hero-orbit-b" aria-hidden="true"></span>
         ${mascotBubbleHTML('home', 0, 'hero-bubble')}
-        <img class="hero-mascot" src="/img/mascot.svg" alt="鲸鱼娘，DevLingo 的二次元学习搭子" width="340" height="331">
+        <img class="hero-mascot" src="/img/pet/idle.webp" alt="鲸鱼娘，DevLingo 的二次元学习搭子" width="330" height="423">
         <span class="hero-nameplate" aria-hidden="true">鲸鱼娘<small>你的二次元学习搭子</small></span>
         <span class="float-chip chip-a" aria-hidden="true"><span class="live-dot"></span> ping · 延迟 12 ms</span>
         <span class="float-chip chip-b" aria-hidden="true">${icon('check-circle', 15)} LGTM · 可以合并</span>
@@ -1287,7 +1655,7 @@ function renderReview() {
         </div>
         <div class="page-head-art">
           ${mascotBubbleHTML(dueCount > 0 ? 'review' : 'review-empty', 0, 'review-bubble')}
-          <img class="page-head-mascot" src="/img/mascot-think.svg" alt="鲸鱼娘正在思考复习计划" width="140" height="136">
+          <img class="page-head-mascot" src="/img/pet/think.webp" alt="鲸鱼娘正在思考复习计划" width="118" height="151">
         </div>
       </header>
       <section class="review-hero">
@@ -1475,7 +1843,7 @@ function renderVocabList() {
     const filtered = filter !== 'all' || query;
     listEl.innerHTML = `
       <div class="empty-state card">
-        <img class="empty-mascot" src="/img/mascot-think.svg" alt="鲸鱼娘在思考" width="132" height="128">
+        <img class="empty-mascot" src="/img/pet/think.webp" alt="鲸鱼娘在思考" width="132" height="169">
         <h3>${filtered ? '没有找到匹配的词' : '词库还是空的'}</h3>
         <p class="mascot-whisper">鲸鱼娘：${filtered ? '没找到匹配的词，换个关键词，或者清除筛选再试试？' : '词库空空的，先去学一课，或者添加自己的生词吧！'}</p>
         ${filtered ? `<button class="btn btn-secondary" type="button" data-action="vocab-clear">${icon('refresh', 16)} 清除筛选</button>` : ''}
@@ -1787,7 +2155,7 @@ function renderProfile() {
           <input type="file" id="import-file" accept="application/json,.json" hidden>
           <hr class="divider">
           <div class="about-row">
-            <div><strong>DevLingo</strong><span>v1.5.0 · ${summary.totalLessons} 节课 · ${summary.totalExercises} 道练习 · 全量中文对照</span></div>
+            <div><strong>DevLingo</strong><span>v2.0.0 · ${summary.totalLessons} 节课 · ${summary.totalExercises} 道练习 · 鲸鱼娘小屋互动</span></div>
             <a class="link-btn" href="https://github.com/Songxwn/devlingo" target="_blank" rel="noopener noreferrer">${icon('external', 15)} GitHub</a>
           </div>
           <p class="muted small">运行在 Cloudflare Workers，支持安装为 PWA，并可在离线时继续打开已缓存的内容。</p>
@@ -1861,7 +2229,7 @@ function renderNotFound() {
   mainEl.innerHTML = `
     <div class="page notfound-page">
       <div class="card empty-state">
-        <img class="empty-mascot" src="/img/mascot-think.svg" alt="鲸鱼娘在思考" width="176" height="171">
+        <img class="empty-mascot" src="/img/pet/think.webp" alt="鲸鱼娘在思考" width="176" height="226">
         <span class="eyebrow">404 · WRONG TURN · 走错机房</span>
         <h1>这里好像走错机房了</h1>
         <p class="mascot-whisper">鲸鱼娘：这个地址不在课程地图里，我带你回学习路径吧。</p>

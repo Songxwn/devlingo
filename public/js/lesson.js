@@ -94,7 +94,7 @@ export class LessonSession {
             <div class="lesson-combo" id="lesson-combo"></div>
           </div>
           <div class="lesson-buddy-row" id="lesson-buddy">
-            <span class="buddy-avatar"><img id="buddy-img" src="/img/mascot.svg" alt=""></span>
+            <span class="buddy-avatar"><img id="buddy-img" src="/img/pet/avatar.png" alt=""></span>
             <span class="buddy-bubble" id="buddy-bubble" role="status" aria-live="polite">先看题，点喇叭听发音～</span>
           </div>
         </header>
@@ -161,7 +161,7 @@ export class LessonSession {
   // 鲸鱼娘在课程中的实时表情与台词。
   setBuddy(mood, text) {
     if (!this.buddyEl || !this.buddyBubble || !this.buddyImg) return;
-    const src = mood === 'cheer' ? '/img/mascot-cheer.svg' : (mood === 'think' ? '/img/mascot-think.svg' : '/img/mascot.svg');
+    const src = mood === 'cheer' ? '/img/pet/happy.webp' : (mood === 'think' ? '/img/pet/think.webp' : '/img/pet/avatar.png');
     if (this.buddyImg.getAttribute('src') !== src) this.buddyImg.setAttribute('src', src);
     this.buddyBubble.textContent = text;
     this.buddyEl.classList.remove('is-pop');
@@ -1339,22 +1339,22 @@ export class LessonSession {
       primaryPath = '/review';
     }
 
-    let mascotSrc = '/img/mascot.svg';
+    let mascotSrc = '/img/pet/idle.webp';
     let bubbleEn = "Great job! Let's keep the streak going!";
     let bubbleZh = '干得漂亮！错题交给复习站，我们继续冲！';
     if (mode === 'normal') {
       if (s.perfect) {
-        mascotSrc = '/img/mascot-cheer.svg';
+        mascotSrc = '/img/pet/happy.webp';
         bubbleEn = 'Perfect score! You nailed it!';
         bubbleZh = '全对！太强啦，鲸鱼娘给你比个心！';
       } else if (s.accuracy < 0.7) {
-        mascotSrc = '/img/mascot-think.svg';
+        mascotSrc = '/img/pet/think.webp';
         bubbleEn = "Almost there! Let's review the tricky ones together.";
         bubbleZh = '就差一点点！鲸鱼娘陪你一起搞定易错点。';
       }
     } else if (mode === 'review') {
       if (s.perfect) {
-        mascotSrc = '/img/mascot-cheer.svg';
+        mascotSrc = '/img/pet/happy.webp';
         bubbleEn = 'Review complete! Your memory is getting stronger.';
         bubbleZh = '复习全对！记忆又牢固了一点。';
       } else {
@@ -1362,7 +1362,7 @@ export class LessonSession {
         bubbleZh = '复习完成！易错点很快会再见，直到记牢。';
       }
     } else if (s.perfect) {
-      mascotSrc = '/img/mascot-cheer.svg';
+      mascotSrc = '/img/pet/happy.webp';
       bubbleEn = "Practice makes progress. You're on fire!";
       bubbleZh = '巩固全对！保持这个手感！';
     } else {
@@ -1417,7 +1417,7 @@ export class LessonSession {
           <div class="result-mascot-wrap">
             <span class="result-spark result-spark-a" aria-hidden="true">${icon('sparkles', 26)}</span>
             <span class="result-spark result-spark-b" aria-hidden="true">${icon('star', 22)}</span>
-            <img class="result-mascot" src="${mascotSrc}" alt="鲸鱼娘为你庆祝" width="220" height="214">
+            <img class="result-mascot" src="${mascotSrc}" alt="鲸鱼娘为你庆祝" width="212" height="272">
           </div>
           <button class="result-bubble" type="button" data-say="${esc(bubbleEn)}" aria-label="听鲸鱼娘说话：${esc(bubbleEn)}">
             <span class="mascot-line-en">${esc(bubbleEn)} ${icon('volume', 12)}</span>

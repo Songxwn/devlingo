@@ -12,7 +12,8 @@ DevLingo 是一个以**简体中文为母语、面向计算机 / 网络 / Linux 
 
 - **循序渐进的学习路径**：A1 → A2 → B1 → B2 → C1，10 个单元 × 3 节课，按顺序解锁；有基础可在「我的 → 调整学习起点」跳级（较低级别标记为已通过，不计 XP）。
 - **C1 高阶进阶场景**：技术方案评审会、故障应急会议（Incident Bridge）、跨团队对齐会、路线图与优先级评审、高管汇报与电梯演讲、技术谈判与供应商 SLA 评估。
-- **二次元学习搭子「鲸鱼娘」**：参考鲸鱼女仆形象绘制的 Q 版二次元鲸鱼娘——海洋蓝长卷发与呆毛、白色蕾丝女仆头饰、蓝色蝴蝶结与白色鱼鳍发饰、深蓝女仆裙、白色围裙与喷水小鲸鱼徽章、白色短袜和深蓝鞋，提供开心 / 欢呼 / 思考三种矢量表情；首页气泡可点击切换台词并朗读英文，复习站有专属台词，课程中实时陪你做题——答对鼓掌、连对欢呼、答错切到思考表情并安慰，结果页根据正确率切换表情和语音气泡。
+- **鲸鱼娘形象 1:1 还原参考图**：以用户上传的鲸鱼女仆插画为唯一底稿，直接抠出透明角色（不重画、不抽象简化）——海洋蓝长卷发与呆毛、白色蕾丝女仆头饰、两侧蓝色蝴蝶结与白色鱼鳍发饰、深蓝长袖女仆裙、白色荷叶领与蕾丝围裙（喷水蓝鲸徽章）、白色短袜和深蓝玛丽珍鞋；在 1:1 底图上叠加道具与特效，提供 **安静陪伴 / 开心 / 认真思考 / 干饭时间 / 打扫小屋 / 被捏脸 / 摸摸头 / 困困** 8 种状态（`public/img/pet/*.webp`）。首页气泡可点击切换台词并朗读英文，复习站有专属台词，课程中实时陪你做题——答对开心、连对欢呼、答错切到思考表情并安慰，结果页根据正确率切换表情和语音气泡。
+- **鲸鱼娘小屋（`/pet`）互动养成**：可以**喂食**（小鱼饭团）、**打扫**（泡泡与小扫帚）、**捏捏脸**、**摸摸头**；饱食度、清洁度、心情会随时间缓慢下降，互动会即时补充数值并增加亲密度、提升等级；点击 8 张「表情与互动图鉴」卡片可预览对应状态并播放英文台词；首页有鲸鱼娘小屋入口横幅，会提示她当前的需求（饿了 / 想打扫 / 想要摸摸头），深夜 23:00–06:00 会自动进入困困状态。
 - **6 种题型，270 道练习，全部支持点读与中文对照**
   - 词汇配对（热身，不计错；点击英文卡片即自动朗读，也可用旁边喇叭重听）
   - 语境选择 / 完成句子（**点击选项即自动朗读英文**，并配中文释义；也可点右侧喇叭单独重听）
@@ -37,6 +38,7 @@ DevLingo 是一个以**简体中文为母语、面向计算机 / 网络 / Linux 
   - 结果页：动态正确率圆环、XP / 宝石 / 用时、今日目标进度、带中文释义的可点读新词、彩纸庆祝
   - 动态光晕极光背景、旋转轨道与二次元吉祥物、可点击对话气泡、卡片悬浮抬升、按钮扫光、当前节点脉冲轨道、渐变标题、12 枚成就徽章（含「高阶沟通者」「会议掌控者」）、近 7 天学习柱状图
   - 加载页、404、加载失败页、词库空状态、复习站和结果页均有「鲸鱼娘」陪伴与台词，课程顶部的「鲸鱼娘学习搭子」会随答题实时切换表情和气泡
+  - 鲸鱼娘小屋有海洋气泡舞台、可点击朗读的双语气泡、动态数值条、四个互动按钮、飘浮道具 / 数值特效与 8 张状态图鉴卡片
 - **智能复习站**
   - 基于 Leitner 间隔重复：答对后间隔 1 → 3 → 7 → 14 → 30 → 60 天
   - 课内错题立即进入复习队列；每课的重点输出题次日进入复习
@@ -82,9 +84,9 @@ DevLingo 是一个以**简体中文为母语、面向计算机 / 网络 / Linux 
 ├── public/index.html           单页外壳 + 加载占位 + 无 JS 提示
 ├── public/css/app.css          完整设计系统与响应式样式（无 UI 框架）
 ├── public/js/
-│   ├── app.js                  路由、壳层、学习路径、复习站、词库、我的
+│   ├── app.js                  路由、壳层、学习路径、鲸鱼娘小屋、复习站、词库、我的
 │   ├── lesson.js               学习引擎（6 种题型、反馈、成绩页）
-│   ├── store.js                进度 / 经验 / 连续天数 / 间隔重复 / 设置
+│   ├── store.js                进度 / 经验 / 连续天数 / 间隔重复 / 设置 / 鲸鱼娘照顾状态
 │   ├── curriculum.js           课程查询与索引
 │   ├── speech.js               TTS、语音识别、WebAudio 提示音
 │   ├── utils.js                答案标准化、LCS 口语评分等
@@ -92,7 +94,7 @@ DevLingo 是一个以**简体中文为母语、面向计算机 / 网络 / Linux 
 ├── public/data/curriculum.json 课程与每日一句数据（静态 JSON）
 ├── public/sw.js                Service Worker 离线缓存
 ├── public/manifest.webmanifest PWA 清单 + PNG/SVG 图标
-└── public/img/mascot*.svg      二次元学习搭子「鲸鱼娘」：开心 / 欢呼 / 思考三种表情
+└── public/img/pet/             鲸鱼娘 1:1 参考图抠像 + 8 种状态 WebP + 头像 PNG
 
 Cloudflare Worker（src/worker.js）
 ├── /api/*      JSON API（/api/health、/api/version）
@@ -100,7 +102,7 @@ Cloudflare Worker（src/worker.js）
 ```
 
 - **无需构建、无第三方运行时依赖**：没有 React/Vue/打包器/外链字体或 CDN；HTML、CSS、原生 ES Modules 直接部署。
-- **Cloudflare 配置**（[`wrangler.toml`](wrangler.toml)）：`[assets]` 指向 `./public`，绑定 `ASSETS`，`not_found_handling = "single-page-application"`，`run_worker_first = true`，因此 `/review`、`/vocab`、`/lesson/a1-u1-l1` 等前端路由可直接刷新或分享。
+- **Cloudflare 配置**（[`wrangler.toml`](wrangler.toml)）：`[assets]` 指向 `./public`，绑定 `ASSETS`，`not_found_handling = "single-page-application"`，`run_worker_first = true`，因此 `/review`、`/vocab`、`/pet`、`/lesson/a1-u1-l1` 等前端路由可直接刷新或分享。
 - **语音**：`SpeechSynthesis` 负责朗读，`webkitSpeechRecognition / SpeechRecognition` 负责跟读识别；提示音用 WebAudio 合成，无任何音频文件或云端 TTS 费用。
 - **数据**：全部学习状态存在浏览器 `localStorage` 的 `devlingo:state:v1` 键中；换设备请用「我的 → 导出学习数据」。
 
@@ -155,7 +157,7 @@ npx wrangler deploy
 
 ```bash
 curl https://<你的域名>/api/health
-# {"ok":true,"service":"devlingo","version":"1.5.0",...}
+# {"ok":true,"service":"devlingo","version":"2.0.0",...}
 ```
 
 也可以直接访问 `/review` 或 `/lesson/a1-u1-l1` 确认 SPA 回退正常。
@@ -172,9 +174,10 @@ curl https://<你的域名>/api/health
    - 听写支持重播、慢速、中文提示和首字母提示
    - 跟读先听示范，再点麦克风朗读；识别不理想可「再试一次」或「仍然继续」
    - `Esc` 或左上角 × 退出（会二次确认）；退出后错题仍会保留在复习站
-3. 有基础的学习者：首页「调整学习起点」或「我的 → 调整学习起点」，选择 A2 / B1 / B2 即可跳过较低级别（标记为已通过，不计 XP，不收集词汇）。起点只能向上调整，想从头开始请重置学习数据。
-4. 换设备：在「我的 → 数据与备份」导出 JSON，在新设备导入即可。
-5. 麦克风权限：跟读首次使用时会请求权限；如误点拒绝，可在浏览器地址栏的站点设置里重新允许，或使用自评。
+3. 鲸鱼娘小屋：点击侧边栏 / 底部导航的「小屋」，或首页的鲸鱼娘入口横幅进入 `/pet`。点「喂食 / 打扫 / 捏捏脸 / 摸摸头」与鲸鱼娘互动，数值条和亲密度会立即更新并播放英文台词；点下方「表情与互动图鉴」卡片可以预览 8 种状态；点舞台上的气泡会朗读当前英文台词。鲸鱼娘的状态与学习进度一起保存在本机。
+4. 有基础的学习者：首页「调整学习起点」或「我的 → 调整学习起点」，选择 A2 / B1 / B2 即可跳过较低级别（标记为已通过，不计 XP，不收集词汇）。起点只能向上调整，想从头开始请重置学习数据。
+5. 换设备：在「我的 → 数据与备份」导出 JSON，在新设备导入即可。
+6. 麦克风权限：跟读首次使用时会请求权限；如误点拒绝，可在浏览器地址栏的站点设置里重新允许，或使用自评。
 
 ---
 
@@ -191,7 +194,7 @@ curl https://<你的域名>/api/health
 │   ├── css/app.css
 │   ├── data/curriculum.json
 │   ├── icons/
-│   ├── img/mascot.svg, mascot-cheer.svg, mascot-think.svg
+│   ├── img/pet/*.webp, avatar.png
 │   └── js/{app,lesson,store,curriculum,speech,utils,icons}.js
 ├── src/worker.js                  # Worker 入口：/api/* + ASSETS + SPA 回退 + 安全响应头
 ├── wrangler.toml
@@ -204,8 +207,9 @@ curl https://<你的域名>/api/health
 
 ## 维护与二次开发
 
-- **更新静态资源后**：请同步修改 `public/sw.js` 顶部的 `CACHE_VERSION`（当前为 `devlingo-v1.5.0`），否则已安装 PWA 的用户可能继续使用旧缓存一个生命周期。同时如有新文件，加入 `CORE_ASSETS`。
-- **二次元形象素材（鲸鱼娘）**：`public/img/mascot.svg`（安静微笑）、`mascot-cheer.svg`（闭眼欢呼）、`mascot-think.svg`（歪头思考）均为纯 SVG 矢量文件，无外链图片。形象特征为海洋蓝长卷发与呆毛、白色蕾丝女仆头饰、蓝色蝴蝶结与白色鱼鳍发饰、深蓝女仆裙、白围裙与喷水鲸鱼徽章、白色短袜与深蓝鞋。替换形象时保持 `viewBox="0 0 360 350"` 与透明背景即可直接复用现有布局和头像裁切样式；重新生成 PWA 图标时请保留头饰、蝴蝶结与围裙鲸鱼徽章的裁切空间。
+- **更新静态资源后**：请同步修改 `public/sw.js` 顶部的 `CACHE_VERSION`（当前为 `devlingo-v2.0.0`），并同步更新 `src/worker.js`、`package.json` 和页面「关于」中的版本号，否则已安装 PWA 的用户可能继续使用旧缓存一个生命周期。同时如有新文件，加入 `CORE_ASSETS`。
+- **鲸鱼娘形象素材**：`public/img/pet/` 下的 `idle / happy / think / eat / clean / pinch / pat / sleepy.webp` 均为 640×820 透明背景，`avatar.png` 为 320×320 头像。它们**不是重画的抽象 SVG**，而是先把用户提供的鲸鱼女仆参考图抠成透明角色（1:1 底图），再用 SVG 道具与特效叠加生成：`happy` 叠加腮红、爱心、星星与音符；`think` 叠加思考气泡与问号；`eat` 叠加小鱼饭团与餐具；`clean` 叠加扫帚、泡泡与闪光；`pinch` 叠加从两侧伸入的捏脸小手与挤压线；`pat` 叠加头顶摸头的手与爱心；`sleepy` 叠加 Zzz 与月亮。因为当前环境无法调用 AI 重绘表情，角色五官沿用参考图原貌，情绪通过腮红、道具、手部与特效表达；替换时保持 640×820 透明画布即可复用现有布局。`public/icons/` 下的 PWA 图标同样由该参考图角色头部裁切生成。
+- **鲸鱼娘照顾数值**：逻辑在 `public/js/store.js` 的 `applyPetDecay / getPetInfo / carePet`，动作加成在 `PET_CARE`，衰减为每小时饱食 -3、清洁 -2.2、心情 -1.4（下限 8 / 8 / 10）；页面与状态映射在 `public/js/app.js` 的 `PET_STATES / PET_ACTION_UI / renderPet`。交互 3.4 秒后会回到默认状态（深夜为困困）。
 - **修改课程内容**：直接编辑 `public/data/curriculum.json`。每节课的 `exercises` 按固定顺序包含 `match / choice / fill / wordbank / choice(audioOnly) / dictation / wordbank / choice / speak`；`choice.answer`、`fill.answer` 为选项下标（从 0 开始）；`choice.optionZh`、`fill.optionZh` 是与 `options` 等长的中文翻译；`choice.promptEn` / `choice.promptEnZh` 用于中文情景题干里引用的英文句子；`wordbank.answer` 为目标英文整句，`distractors` 为单个干扰词块；`dictation.hint` 为首字母提示。题目 ID 会自动在加载时按 `lessonId:index` 生成。
   - 新增或删除选项时，请同步维护 `optionZh` 长度；题干里的英文引句建议填入 `promptEn` 与 `promptEnZh`，界面会自动提供点读和中文对照。
   - 目前 `store.js` 的复习种子取「最后一个 wordbank + 最后一个 speak」，间隔重复按 `lessonId:index` 记录；若调整题型顺序，请同步检查 `completeSession` 与 `lesson.js` 的 `finishExercise`。

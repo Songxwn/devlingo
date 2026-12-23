@@ -1,5 +1,5 @@
 /* DevLingo service worker · bump CACHE_VERSION whenever static files change. */
-const CACHE_VERSION = 'devlingo-v1.5.0';
+const CACHE_VERSION = 'devlingo-v2.0.0';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -14,9 +14,15 @@ const CORE_ASSETS = [
   '/data/curriculum.json',
   '/manifest.webmanifest',
   '/favicon.svg',
-  '/img/mascot.svg',
-  '/img/mascot-cheer.svg',
-  '/img/mascot-think.svg',
+  '/img/pet/avatar.png',
+  '/img/pet/idle.webp',
+  '/img/pet/happy.webp',
+  '/img/pet/think.webp',
+  '/img/pet/eat.webp',
+  '/img/pet/clean.webp',
+  '/img/pet/pinch.webp',
+  '/img/pet/pat.webp',
+  '/img/pet/sleepy.webp',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/icon-maskable-512.png',

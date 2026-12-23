@@ -20,6 +20,7 @@
   "shortcuts": [
     { "name": "学习路径", "short_name": "学习", "url": "/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "复习站", "short_name": "复习", "url": "/review", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "词库", "short_name": "词库", "url": "/vocab", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+    { "name": "词库", "short_name": "词库", "url": "/vocab", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "鲸鱼娘小屋", "short_name": "小屋", "url": "/pet", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }
