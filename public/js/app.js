@@ -49,6 +49,35 @@ const TYPE_LABELS = {
   match: '词汇配对',
 };
 
+// 小码（Miko）的台词：点击气泡会切换台词并朗读英文。
+const MASCOT_LINES = {
+  home: [
+    { en: "Let's level up together!", zh: '今天也一起升级吧！' },
+    { en: 'Small steps every day.', zh: '每天进步一点点。' },
+    { en: 'One quick lesson first?', zh: '先来一节短课热热身？' },
+    { en: 'Stay curious, read the logs.', zh: '保持好奇，先看日志。' },
+  ],
+  review: [
+    { en: "Let's make it stick!", zh: '把易错点记牢吧！' },
+    { en: 'Review now, remember longer.', zh: '现在复习，记得更久。' },
+    { en: 'One card at a time. You got this!', zh: '一题一题来，你可以的！' },
+  ],
+  'review-empty': [
+    { en: 'All clear! Want a quick practice?', zh: '复习清空啦，来组随机巩固？' },
+    { en: 'A little practice keeps it sharp.', zh: '练一练，保持手感。' },
+  ],
+};
+
+function mascotLineHTML(line) {
+  return `<span class="mascot-line-en">${esc(line.en)} ${icon('volume', 12)}</span><span class="mascot-line-zh">${esc(line.zh)}</span>`;
+}
+
+function mascotBubbleHTML(mood, lineIndex = 0, extraClass = '') {
+  const lines = MASCOT_LINES[mood] || MASCOT_LINES.home;
+  const line = lines[((lineIndex % lines.length) + lines.length) % lines.length];
+  return `<button class="mascot-bubble${extraClass ? ` ${extraClass}` : ''}" type="button" data-action="mascot-talk" data-mood="${esc(mood)}" data-line="${lineIndex}" aria-label="听小码说话：${esc(line.en)}">${mascotLineHTML(line)}</button>`;
+}
+
 const ACHIEVEMENTS = [
   { id: 'first', title: '初次登场', desc: '完成第一节课', icon: 'rocket', test: (s) => s.completedCount >= 1 },
   { id: 'five', title: '渐入佳境', desc: '完成 5 节课', icon: 'layers', test: (s) => s.completedCount >= 5 },
@@ -208,9 +237,10 @@ async function boot() {
 function showFatal(err) {
   appEl.innerHTML = `
     <div class="fatal-screen">
-      <img src="/img/mascot.svg" alt="" width="180" height="158">
-      <span class="eyebrow">CONNECTION LOST</span>
+      <img class="empty-mascot" src="/img/mascot-think.svg" alt="小码在思考" width="186" height="181">
+      <span class="eyebrow">CONNECTION LOST · 连接中断</span>
       <h1>课程加载失败</h1>
+      <p class="mascot-whisper">小码：课程数据没加载出来，检查一下网络，我们再试一次吧。</p>
       <p>${esc(err && err.message ? err.message : '请检查网络连接后重试。')}</p>
       <button class="btn btn-primary btn-lg" type="button" onclick="location.reload()">${icon('refresh', 18)} 重新加载</button>
     </div>`;
@@ -626,6 +656,26 @@ function handleAction(el, event) {
     case 'say-slow':
       sayText(el.dataset.say || '', true);
       break;
+    case 'mascot-talk': {
+      const mood = el.dataset.mood || 'home';
+      const lines = MASCOT_LINES[mood] || MASCOT_LINES.home;
+      const next = (Number(el.dataset.line || 0) + 1) % lines.length;
+      el.dataset.line = String(next);
+      el.innerHTML = mascotLineHTML(lines[next]);
+      el.setAttribute('aria-label', `听小码说话：${lines[next].en}`);
+      el.classList.remove('is-pop');
+      void el.offsetWidth;
+      el.classList.add('is-pop');
+      const art = el.closest('.hero-art') || el.closest('.page-head-art');
+      if (art) {
+        art.classList.remove('is-talking');
+        void art.offsetWidth;
+        art.classList.add('is-talking');
+        setTimeout(() => art.classList.remove('is-talking'), 760);
+      }
+      sayText(lines[next].en, false);
+      break;
+    }
     case 'vocab-filter':
       ui.vocabFilter = el.dataset.filter || 'all';
       refreshVocab();
@@ -851,14 +901,15 @@ function heroHTML(active, daily, state) {
           <span class="hero-progress-bar"><i style="width:${completedPct}%"></i></span>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-blob"></div>
-        <span class="hero-orbit hero-orbit-a"></span>
-        <span class="hero-orbit hero-orbit-b"></span>
-        <img class="hero-mascot" src="/img/mascot.svg" alt="" width="320" height="282">
-        <span class="float-chip chip-a"><span class="live-dot"></span> ping · 延迟 12 ms</span>
-        <span class="float-chip chip-b">${icon('check-circle', 15)} LGTM · 可以合并</span>
-        <span class="float-chip chip-c">PR · 已通过审核</span>
+      <div class="hero-art">
+        <div class="hero-blob" aria-hidden="true"></div>
+        <span class="hero-orbit hero-orbit-a" aria-hidden="true"></span>
+        <span class="hero-orbit hero-orbit-b" aria-hidden="true"></span>
+        ${mascotBubbleHTML('home', 0, 'hero-bubble')}
+        <img class="hero-mascot" src="/img/mascot.svg" alt="小码 Miko，DevLingo 的二次元技术少女学习搭子" width="340" height="331">
+        <span class="hero-nameplate" aria-hidden="true">小码 · Miko<small>你的二次元学习搭子</small></span>
+        <span class="float-chip chip-a" aria-hidden="true"><span class="live-dot"></span> ping · 延迟 12 ms</span>
+        <span class="float-chip chip-b" aria-hidden="true">${icon('check-circle', 15)} LGTM · 可以合并</span>
       </div>
     </section>`;
 }
@@ -1234,7 +1285,10 @@ function renderReview() {
           <h1>复习站</h1>
           <p>基于遗忘曲线，把易错表达练到条件反射。</p>
         </div>
-        <img class="page-head-mascot" src="/img/mascot.svg" alt="" width="136" height="120">
+        <div class="page-head-art">
+          ${mascotBubbleHTML(dueCount > 0 ? 'review' : 'review-empty', 0, 'review-bubble')}
+          <img class="page-head-mascot" src="/img/mascot-think.svg" alt="小码正在思考复习计划" width="140" height="136">
+        </div>
       </header>
       <section class="review-hero">
         <div class="review-hero-copy">
@@ -1421,9 +1475,9 @@ function renderVocabList() {
     const filtered = filter !== 'all' || query;
     listEl.innerHTML = `
       <div class="empty-state card">
-        <span class="empty-state-icon">${icon('search', 28)}</span>
+        <img class="empty-mascot" src="/img/mascot-think.svg" alt="小码在思考" width="132" height="128">
         <h3>${filtered ? '没有找到匹配的词' : '词库还是空的'}</h3>
-        <p>${filtered ? '换一个关键词，或清除筛选条件再试试。' : '完成课程或添加生词后，它们会出现在这里。'}</p>
+        <p class="mascot-whisper">小码：${filtered ? '没找到匹配的词，换个关键词，或者清除筛选再试试？' : '词库空空的，先去学一课，或者添加自己的生词吧！'}</p>
         ${filtered ? `<button class="btn btn-secondary" type="button" data-action="vocab-clear">${icon('refresh', 16)} 清除筛选</button>` : ''}
       </div>`;
     return;
@@ -1733,7 +1787,7 @@ function renderProfile() {
           <input type="file" id="import-file" accept="application/json,.json" hidden>
           <hr class="divider">
           <div class="about-row">
-            <div><strong>DevLingo</strong><span>v1.2.0 · ${summary.totalLessons} 节课 · ${summary.totalExercises} 道练习 · 全量中文对照</span></div>
+            <div><strong>DevLingo</strong><span>v1.3.0 · ${summary.totalLessons} 节课 · ${summary.totalExercises} 道练习 · 全量中文对照</span></div>
             <a class="link-btn" href="https://github.com/Songxwn/devlingo" target="_blank" rel="noopener noreferrer">${icon('external', 15)} GitHub</a>
           </div>
           <p class="muted small">运行在 Cloudflare Workers，支持安装为 PWA，并可在离线时继续打开已缓存的内容。</p>
@@ -1807,10 +1861,10 @@ function renderNotFound() {
   mainEl.innerHTML = `
     <div class="page notfound-page">
       <div class="card empty-state">
-        <img src="/img/mascot.svg" alt="" width="180" height="158">
-        <span class="eyebrow">404 · WRONG TURN</span>
+        <img class="empty-mascot" src="/img/mascot-think.svg" alt="小码在思考" width="176" height="171">
+        <span class="eyebrow">404 · WRONG TURN · 走错机房</span>
         <h1>这里好像走错机房了</h1>
-        <p>页面不存在，回到学习路径继续升级吧。</p>
+        <p class="mascot-whisper">小码：这个地址不在课程地图里，我带你回学习路径吧。</p>
         <a class="btn btn-primary btn-lg" href="/" data-link>${icon('home', 18)} 返回学习路径</a>
       </div>
     </div>`;

@@ -93,6 +93,10 @@ export class LessonSession {
             </div>
             <div class="lesson-combo" id="lesson-combo"></div>
           </div>
+          <div class="lesson-buddy-row" id="lesson-buddy">
+            <span class="buddy-avatar"><img id="buddy-img" src="/img/mascot.svg" alt=""></span>
+            <span class="buddy-bubble" id="buddy-bubble" role="status" aria-live="polite">先看题，点喇叭听发音～</span>
+          </div>
         </header>
         <div class="lesson-stage" id="lesson-stage"></div>
         <footer class="lesson-footer" id="lesson-footer"></footer>
@@ -105,6 +109,9 @@ export class LessonSession {
     this.progressMarks = this.root.querySelector('#lesson-progress-marks');
     this.progressThumb = this.root.querySelector('#lesson-progress-thumb');
     this.comboEl = this.root.querySelector('#lesson-combo');
+    this.buddyEl = this.root.querySelector('#lesson-buddy');
+    this.buddyImg = this.root.querySelector('#buddy-img');
+    this.buddyBubble = this.root.querySelector('#buddy-bubble');
     this.closeBtn = this.root.querySelector('#lesson-close');
     this.closeBtn.addEventListener('click', () => this.requestExit());
     const total = Math.max(1, this.items.length);
@@ -149,6 +156,31 @@ export class LessonSession {
 
   notify(message) {
     document.dispatchEvent(new CustomEvent('devlingo:toast', { detail: message }));
+  }
+
+  // 小码（Miko）在课程中的实时表情与台词。
+  setBuddy(mood, text) {
+    if (!this.buddyEl || !this.buddyBubble || !this.buddyImg) return;
+    const src = mood === 'cheer' ? '/img/mascot-cheer.svg' : (mood === 'think' ? '/img/mascot-think.svg' : '/img/mascot.svg');
+    if (this.buddyImg.getAttribute('src') !== src) this.buddyImg.setAttribute('src', src);
+    this.buddyBubble.textContent = text;
+    this.buddyEl.classList.remove('is-pop');
+    void this.buddyEl.offsetWidth;
+    this.buddyEl.classList.add('is-pop');
+  }
+
+  buddyHintFor(ex) {
+    if (!ex) return '小码陪你一起学！';
+    if (ex.type === 'choice' && ex.audioOnly) return '先听录音，再对照中文释义选答案！';
+    switch (ex.type) {
+      case 'choice': return '不确定就先点喇叭，每个选项都能听发音～';
+      case 'fill': return '先读懂句意，再选最合适的词填进去。';
+      case 'wordbank': return '点击词块会朗读单词，拼好后再检查哦。';
+      case 'dictation': return '可以反复听、开慢速，写完再检查。';
+      case 'speak': return '先听示范，再点麦克风跟读，别怕说错！';
+      case 'match': return '先配对 4 组词，英文卡片旁的喇叭能听发音～';
+      default: return '小码陪你一起学！';
+    }
   }
 
   // --- Audio helpers -------------------------------------------------------------------------
@@ -240,6 +272,7 @@ export class LessonSession {
     this.exercise = this.item.exercise;
     this.stage.scrollTop = 0;
     this.updateHeader();
+    this.setBuddy('happy', this.buddyHintFor(this.exercise));
 
     const ex = this.exercise;
     switch (ex.type) {
@@ -287,6 +320,20 @@ export class LessonSession {
       const st = store.getState();
       st.stats.speakDone = (st.stats.speakDone || 0) + 1;
       store.saveState();
+    }
+    // 小码的实时反应
+    if (isCorrect && firstTry) {
+      if (this.combo >= 4) {
+        this.setBuddy('cheer', `${this.combo} 连对！小码已经燃起来了！`);
+      } else if (this.combo >= 2) {
+        this.setBuddy('cheer', `${this.combo} 连对！小码为你打 call～`);
+      } else {
+        this.setBuddy('happy', pickOne(['答对啦！小码为你鼓掌～', '漂亮！这个表达拿下了。', '就是这样，继续冲！']));
+      }
+    } else if (!isCorrect) {
+      this.setBuddy('think', pickOne(['没关系，看看解析，下一题再来！', '差一点点，这题小码帮你记进复习站了。', '这题有点狡猾，弄懂它你就升级了！']));
+    } else {
+      this.setBuddy('happy', '这次读对啦！小码记下你的进步了～');
     }
     const s = store.getState().settings;
     playSfx(isCorrect ? 'correct' : 'wrong', s.sfx);
@@ -874,6 +921,7 @@ export class LessonSession {
       transcript.hidden = false;
       transcript.textContent = '…';
     }
+    this.setBuddy('happy', '我在听，放轻松读出来～');
 
     rec.onresult = (event) => {
       if (this.recognition !== rec) return;
@@ -1007,6 +1055,7 @@ export class LessonSession {
       });
     } else {
       this.hadMistake = true;
+      this.setBuddy('think', '再试一次，放慢一点，你可以的！');
       if (labelEl) labelEl.textContent = '还差一点，点击「再试一次」继续';
       this.feedback({
         correct: false,
@@ -1282,6 +1331,37 @@ export class LessonSession {
       primaryPath = '/review';
     }
 
+    let mascotSrc = '/img/mascot.svg';
+    let bubbleEn = "Great job! Let's keep the streak going!";
+    let bubbleZh = '干得漂亮！错题交给复习站，我们继续冲！';
+    if (mode === 'normal') {
+      if (s.perfect) {
+        mascotSrc = '/img/mascot-cheer.svg';
+        bubbleEn = 'Perfect score! You nailed it!';
+        bubbleZh = '全对！太强啦，小码给你比个心！';
+      } else if (s.accuracy < 0.7) {
+        mascotSrc = '/img/mascot-think.svg';
+        bubbleEn = "Almost there! Let's review the tricky ones together.";
+        bubbleZh = '就差一点点！小码陪你一起搞定易错点。';
+      }
+    } else if (mode === 'review') {
+      if (s.perfect) {
+        mascotSrc = '/img/mascot-cheer.svg';
+        bubbleEn = 'Review complete! Your memory is getting stronger.';
+        bubbleZh = '复习全对！记忆又牢固了一点。';
+      } else {
+        bubbleEn = "Nice review! We'll see those tricky ones again soon.";
+        bubbleZh = '复习完成！易错点很快会再见，直到记牢。';
+      }
+    } else if (s.perfect) {
+      mascotSrc = '/img/mascot-cheer.svg';
+      bubbleEn = "Practice makes progress. You're on fire!";
+      bubbleZh = '巩固全对！保持这个手感！';
+    } else {
+      bubbleEn = 'Practice makes progress. See you tomorrow!';
+      bubbleZh = '保持手感，明天继续！';
+    }
+
     const goalLine = s.goalMet
       ? `今日目标达成，额外获得 ${s.goalBonus} 颗宝石！`
       : (s.daily.met
@@ -1329,8 +1409,12 @@ export class LessonSession {
           <div class="result-mascot-wrap">
             <span class="result-spark result-spark-a" aria-hidden="true">${icon('sparkles', 26)}</span>
             <span class="result-spark result-spark-b" aria-hidden="true">${icon('star', 22)}</span>
-            <img class="result-mascot" src="/img/mascot.svg" alt="" width="220" height="194">
+            <img class="result-mascot" src="${mascotSrc}" alt="小码为你庆祝" width="220" height="214">
           </div>
+          <button class="result-bubble" type="button" data-say="${esc(bubbleEn)}" aria-label="听小码说话：${esc(bubbleEn)}">
+            <span class="mascot-line-en">${esc(bubbleEn)} ${icon('volume', 12)}</span>
+            <span class="mascot-line-zh">${esc(bubbleZh)}</span>
+          </button>
           <span class="eyebrow">${mode === 'normal' ? 'LESSON COMPLETE · 课程完成' : 'SESSION COMPLETE · 练习完成'}</span>
           <h1 class="result-title">${esc(title)}</h1>
           <p class="result-message">${esc(message)}</p>
@@ -1380,9 +1464,7 @@ export class LessonSession {
     retryBtn.addEventListener('click', () => this.onRetry());
     const homeBtn = this.screen.querySelector('#result-home');
     if (homeBtn) homeBtn.addEventListener('click', () => this.onNavigate('/'));
-    this.screen.querySelectorAll('.word-chip').forEach((chip) => {
-      chip.addEventListener('click', () => this.say(chip.dataset.say || ''));
-    });
+    this.bindSayButtons(this.screen);
     setTimeout(() => {
       if (!this.destroyed && document.body.contains(primaryBtn)) {
         try { primaryBtn.focus({ preventScroll: true }); } catch (err) { /* noop */ }

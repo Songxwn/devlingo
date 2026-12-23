@@ -1784,9 +1784,156 @@ button.phrase-en:hover { color: var(--green-dark); transform: translateX(2px); }
   .hero-blob, .hero-orbit, .hero-em, .app-main, .hero, .unit-head, .review-hero, .progress-shine,
   .lesson-progress-thumb, .lesson-progress-thumb::after, .goal-ring-wrap::before, .page-head-mascot,
   .result-mascot-wrap, .result-spark, .result-ring, .feedback-icon, .combo-pill, .tab-link.is-active .tab-icon,
-  .audio-wave i, .path-node.is-current::before, .path-node.is-current .node-btn::after {
+  .audio-wave i, .path-node.is-current::before, .path-node.is-current .node-btn::after,
+  .boot-mascot, .empty-mascot, .buddy-avatar, .buddy-bubble, .mascot-bubble, .hero-art.is-talking .hero-mascot,
+  .page-head-art.is-talking .page-head-mascot {
     animation: none !important;
   }
   .progress-shine, .hero-orbit { display: none; }
   .confetti-layer { display: none; }
+}
+
+/* ==========================================================================
+   v1.3 · Anime mascot「小码 Miko」layer
+   ========================================================================== */
+@keyframes mascotTalk {
+  0% { transform: translateY(0) rotate(0) scale(1); }
+  28% { transform: translateY(-8px) rotate(-4deg) scale(1.04); }
+  60% { transform: translateY(-10px) rotate(4deg) scale(1.05); }
+  100% { transform: translateY(0) rotate(0) scale(1); }
+}
+@keyframes bubblePop {
+  0% { transform: scale(.9) rotate(-2deg); }
+  60% { transform: scale(1.05) rotate(1deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes buddyPop {
+  0% { transform: scale(.8) rotate(-8deg); }
+  60% { transform: scale(1.12) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* Boot & empty mascots */
+.boot-screen { gap: 8px; }
+.boot-mascot { width: 138px; height: auto; filter: drop-shadow(0 14px 18px rgba(9, 40, 30, .18)); animation: mascotFloat 3.2s ease-in-out infinite; }
+.empty-mascot { display: block; width: 140px; height: auto; margin: 0 auto 2px; filter: drop-shadow(0 18px 20px rgba(14, 33, 28, .16)); animation: floatySoft 5.4s ease-in-out infinite; }
+.empty-state .mascot-whisper, .fatal-screen .mascot-whisper { color: var(--text-2); font-weight: 600; }
+.fatal-screen .empty-mascot { width: 172px; margin-bottom: 0; }
+.fatal-screen .mascot-whisper { margin-bottom: 0; }
+.notfound-page .empty-state img.empty-mascot { width: 172px; margin-bottom: 2px; }
+
+/* Speech bubbles */
+.mascot-bubble {
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 9px 12px;
+  border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; background: #fff; text-align: left;
+  font-family: inherit; cursor: pointer; box-shadow: var(--shadow-card);
+  transition: transform .22s cubic-bezier(.2, 1.4, .3, 1), box-shadow .22s, border-color .22s;
+}
+.mascot-bubble:hover { transform: translateY(-3px) rotate(-1.2deg); border-color: #cfe2d1; box-shadow: 0 20px 34px -22px rgba(14, 33, 28, .45); }
+.mascot-bubble.is-pop { animation: bubblePop .4s cubic-bezier(.2, 1.4, .3, 1); }
+.mascot-line-en { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-en); font-style: italic; font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+.mascot-line-en .icon { flex: none; color: var(--green); }
+.mascot-line-zh { font-size: 11.5px; font-weight: 600; line-height: 1.45; color: var(--muted); }
+
+/* Hero mascot composition */
+.hero-art { height: 286px; }
+.hero-mascot { width: min(100%, 306px); animation: mascotFloat 5.8s ease-in-out infinite; filter: drop-shadow(0 22px 22px rgba(3, 19, 15, .42)); }
+.hero-blob { width: 278px; height: 278px; }
+.hero-orbit-a { width: 300px; height: 300px; margin: -150px 0 0 -150px; }
+.hero-orbit-b { width: 352px; height: 352px; margin: -176px 0 0 -176px; }
+.hero-art.is-talking .hero-mascot { animation: mascotTalk .76s cubic-bezier(.2, 1.4, .3, 1); }
+.hero-bubble {
+  position: absolute; top: 2px; left: -10px; z-index: 4; width: max-content; max-width: 176px; padding: 9px 11px;
+  border: 0; border-radius: 16px 16px 16px 4px; background: #fff; box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .5);
+}
+.hero-bubble .mascot-line-en { font-size: 12.5px; }
+.hero-bubble .mascot-line-zh { font-size: 11px; }
+.hero-bubble:hover { box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .55); }
+.hero-nameplate {
+  position: absolute; right: -4px; bottom: 6px; z-index: 4; display: flex; flex-direction: column; align-items: flex-end; gap: 0;
+  padding: 6px 10px; border: 1px solid rgba(200, 243, 107, .28); border-radius: 12px;
+  background: rgba(8, 26, 21, .74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .02em; line-height: 1.3; white-space: nowrap; pointer-events: none;
+}
+.hero-nameplate small { margin-top: 1px; font-size: 10px; font-weight: 600; color: rgba(220, 240, 230, .72); }
+.hero-art .chip-a { top: auto; bottom: 4px; left: -4px; }
+.hero-art .chip-b { top: 54px; right: -8px; }
+
+/* Review page-head companion */
+.page-head-art { position: relative; flex: none; display: flex; align-items: flex-end; gap: 8px; }
+.page-head-art .page-head-mascot { width: 138px; height: auto; filter: drop-shadow(0 12px 12px rgba(14, 33, 28, .16)); animation: mascotFloat 5.8s ease-in-out infinite; }
+.review-bubble { max-width: 196px; margin-bottom: 20px; border-radius: 16px 16px 4px 16px; }
+.page-head-art.is-talking .page-head-mascot { animation: mascotTalk .76s cubic-bezier(.2, 1.4, .3, 1); }
+
+/* Result page companion */
+.result-mascot-wrap { width: 224px; height: 206px; margin: -8px auto 4px; }
+.result-mascot { width: 204px; }
+.result-bubble {
+  position: absolute; top: 64px; left: 50%; z-index: 4; width: 198px; margin-left: 96px; padding: 10px 12px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
+  border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; background: #fff; color: inherit; font-family: inherit; cursor: pointer;
+  box-shadow: 0 16px 32px -18px rgba(14, 33, 28, .32);
+  transition: transform .22s cubic-bezier(.2, 1.4, .3, 1), box-shadow .22s, border-color .22s;
+}
+.result-bubble:hover { transform: translateY(-3px) rotate(1deg); border-color: #cfe2d1; box-shadow: 0 22px 36px -18px rgba(14, 33, 28, .4); }
+
+/* Lesson buddy (小码 reacts while you study) */
+.lesson-buddy-row { display: flex; align-items: center; gap: 9px; max-width: 860px; margin: 0 auto; padding: 0 20px 10px; }
+.buddy-avatar {
+  position: relative; flex: none; width: 42px; height: 42px; border: 2px solid #fff; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 35% 25%, #2a8b75, #0f3b32 72%);
+  box-shadow: 0 4px 12px -4px rgba(14, 33, 28, .35), 0 0 0 2px rgba(200, 243, 107, .45);
+}
+.buddy-avatar img { position: absolute; left: 50%; top: 44%; width: 176%; height: auto; max-width: none; transform: translate(-50%, -42%); }
+.buddy-bubble {
+  display: inline-block; max-width: min(100%, 580px); padding: 6px 12px;
+  border: 1px solid var(--line); border-radius: 999px 999px 999px 6px; background: #fff;
+  box-shadow: 0 8px 18px -14px rgba(14, 33, 28, .35);
+  color: var(--text-2); font-size: 12.5px; font-weight: 600; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lesson-buddy-row.is-pop .buddy-avatar { animation: buddyPop .45s cubic-bezier(.2, 1.5, .4, 1); }
+.lesson-buddy-row.is-pop .buddy-bubble { animation: bubblePop .4s cubic-bezier(.2, 1.4, .3, 1); }
+
+@media (max-width: 1040px) {
+  .hero-art { height: 232px; }
+  .hero-mascot { width: 232px; }
+  .hero-art .chip-b { top: 34px; }
+}
+
+@media (max-width: 760px) {
+  .review-bubble { display: none; }
+  .page-head-art .page-head-mascot { width: 112px; }
+}
+
+@media (max-width: 680px) {
+  .hero-art { height: 214px; }
+  .hero-mascot { width: 212px; }
+  .hero-blob { width: 200px; height: 200px; }
+  .hero-orbit-a { width: 208px; height: 208px; margin: -104px 0 0 -104px; }
+  .hero-orbit-b { width: 246px; height: 246px; margin: -123px 0 0 -123px; }
+  .hero-bubble { top: 0; left: 0; max-width: 150px; padding: 8px 10px; }
+  .hero-nameplate { right: 0; bottom: 2px; font-size: 11px; padding: 5px 8px; }
+  .hero-nameplate small { font-size: 9.5px; }
+  .hero-art .chip-b { top: 38px; right: 0; font-size: 10.5px; }
+  .hero-art .chip-a { left: 0; bottom: 4px; font-size: 10.5px; }
+  .page-head-art .page-head-mascot { width: 96px; }
+  .empty-mascot { width: 118px; }
+  .notfound-page .empty-state img.empty-mascot { width: 142px; }
+  .fatal-screen .empty-mascot { width: 148px; }
+
+  .lesson-buddy-row { gap: 7px; padding: 0 12px 8px; }
+  .buddy-avatar { width: 36px; height: 36px; }
+  .buddy-bubble { max-width: calc(100% - 46px); padding: 5px 10px; font-size: 11.5px; }
+
+  .result-mascot-wrap { width: 184px; height: 178px; margin: -4px auto 4px; }
+  .result-mascot { width: 170px; }
+  .result-bubble { position: static; width: auto; max-width: 300px; margin: 0 auto 12px; padding: 9px 11px; }
+  .result-bubble .mascot-line-en { font-size: 13px; }
+}
+
+@media (max-width: 480px) {
+  .hero-art { height: 200px; }
+  .hero-mascot { width: 196px; }
+  .hero-art .float-chip { display: none; }
+  .hero-bubble { max-width: 156px; }
 }
